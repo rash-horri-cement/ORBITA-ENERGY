@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173d32"><title>ORBITA ENERGY | مرکز هوشمندی هلدینگ</title>
+<meta name="theme-color" content="#123b56"><title>ORBITA ENERGY | مرکز هوشمندی هلدینگ</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f3f6f3;--surface:#fff;--ink:#172b24;--muted:#75847d;--line:#e4ebe6;--green:#47785b;--deep:#173d32;--mint:#e8f1eb;--lime:#b6d5bd;--amber:#c18b3b;--red:#c65e57;--blue:#5c8798;--shadow:0 8px 26px #173d320b}
@@ -13,7 +13,55 @@
 @media(max-width:720px){.modal-kpis,.modulegrid{grid-template-columns:1fr}.company-modal{padding:10px}.modalbox{padding:15px}}
 
 .process-flow{display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding:8px 2px 14px;direction:rtl}.process-node{flex:1 0 135px;min-height:130px;border:1px solid #dce8df;border-radius:11px;background:linear-gradient(180deg,#fbfdfb,#f2f7f3);padding:12px;display:flex;flex-direction:column;gap:8px}.process-index{font-size:10px;color:#72947b;font-weight:800}.process-node b{font-size:11px;line-height:1.7}.process-node small{font-size:9px;color:var(--muted);line-height:1.7}.process-node .status{margin-top:auto;align-self:flex-start}.process-link{align-self:center;color:#71917a;font-size:17px;font-weight:700;flex:0 0 12px}.process-foot{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:10px}
-</style></head>
+</style>
+<style id="orbita-energy-theme">
+:root{
+ --bg:#f2f6f9;--surface:#ffffff;--ink:#183142;--muted:#718493;--line:#dce6ed;
+ --green:#287da5;--deep:#123b56;--mint:#e7f1f7;--lime:#a9d2e6;
+ --amber:#d5a12d;--red:#c65e57;--blue:#287da5;
+ --shadow:0 8px 26px #123b560d;
+}
+body{background:var(--bg);color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#123b56 0%,#0d3048 100%)}
+.brandmark{border-color:#e4bd55;color:#f0ca62}
+.brand small{color:#b8d0df}
+.navlabel{color:#91b4c9}
+.nav button{color:#d0e0e9}
+.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}
+.nav button.active{box-shadow:inset -3px 0 #e7bd4c}
+.sidefoot{color:#a9c2d1}
+.topbar{background:#fff}
+.demo{background:#fff7df;color:#89671c;border-color:#efdfb1}
+.avatar,.kicon,.companyicon{background:#e7f1f7;color:#287da5}
+.value{color:#183d55}
+.trend{color:#287da5}
+.bar{background:linear-gradient(180deg,#65b0d1,#1e668f)}
+.bar.alt{background:linear-gradient(180deg,#f2d783,#d5a12d)}
+.dot{background:#287da5}
+.dot.alt{background:#e0b84c}
+.donut{background:conic-gradient(#287da5 0 72%,#83bdd7 72% 91%,#e4bd55 91% 97%,#e8edf1 97%)}
+.plant .progress i{background:#287da5}
+.progress i.warn{background:#d5a12d}
+.table th{background:#f1f6f9}
+.tag{background:#e7f1f7;color:#246b90}
+.tag.warn{background:#fff5dc;color:#956d19}
+.tag.red{background:#fcebea;color:#b64e49}
+.alert{border-right-color:#d5a12d;background:#fff9e9;color:#806326}
+.emptyhint{border-color:#c8d9e4}
+.company:focus{outline-color:#d5a12d}
+.company-modal{background:#102f45b8}
+.closemodal{background:#f1f6f9}
+.modalnote{background:#f1f6f9}
+.process-node{border-color:#d5e3eb;background:linear-gradient(180deg,#fbfdff,#edf4f8)}
+.process-index{color:#287da5}
+.process-link{color:#d1a02f}
+.process-foot .dot{background:#287da5}
+.status{background:#e8f3eb;color:#39734d}
+.status.warn{background:#fff3df;color:#a7752b}
+.status.off{background:#fcebea;color:#b64e49}
+@media(max-width:720px){.sidebar{background:linear-gradient(180deg,#123b56 0%,#0d3048 100%)}}
+</style>
+</head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
 <div class="navlabel">مدیریت هلدینگ</div><nav class="nav">
