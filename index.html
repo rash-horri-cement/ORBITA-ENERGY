@@ -262,6 +262,77 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 @media(max-width:1050px){.monitor-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.topright{gap:7px}.demo{display:none}.top-popover{left:-45px;width:min(290px,calc(100vw - 24px))}.monitor-head{align-items:flex-start;flex-direction:column}.monitor-tools{width:100%;justify-content:space-between}.monitor-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-grid{grid-template-columns:1fr}.monitor-process,.monitor-wide{grid-column:auto}.monitor-alert-row{grid-template-columns:55px 1fr}.monitor-alert-row small{grid-column:2}.monitor-company{grid-template-columns:1fr auto}.monitor-company strong{grid-column:1/-1}.monitor-fullscreen .content{padding:10px}}
 </style>
 <style id="orbita-monitor-room-launch">.monitor-launch-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid #b98c25;background:linear-gradient(135deg,#f3cf69,#dca82e);color:#15283a;border-radius:9px;padding:8px 12px;font:inherit;font-size:10px;font-weight:800;box-shadow:0 3px 12px #06172b20}.monitor-launch-btn:hover{filter:brightness(1.06)}.monitor-launch-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:720px){.monitor-launch-btn{padding:8px 9px;font-size:9px}.monitor-launch-btn span{display:inline}}@media(max-width:420px){.monitor-launch-btn span{max-width:76px;white-space:normal;line-height:1.35}}</style>
+<style id="orbita-monitor-wall-fit">
+/* Executive wall: one landscape canvas, no scrolling */
+#monitor:fullscreen{
+ width:100vw!important;height:100vh!important;max-height:100vh!important;overflow:hidden!important;
+ box-sizing:border-box!important;margin:0!important;padding:10px 16px!important;
+ display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+ grid-template-rows:42px 27px 76px minmax(112px,1.05fr) minmax(118px,1fr) minmax(130px,1.08fr) 14px!important;
+ gap:7px!important;background:#06172B!important;color:#edf5f8!important;
+}
+#monitor:fullscreen .monitor-head{grid-column:1/-1;grid-row:1;margin:0;min-width:0;align-items:center}
+#monitor:fullscreen .monitor-head h1{font-size:clamp(16px,1.45vw,23px);margin:0;color:#f4f8fa}
+#monitor:fullscreen .monitor-head p{font-size:clamp(8px,.68vw,11px);margin-top:3px;color:#a8c4d2}
+#monitor:fullscreen .monitor-eyebrow{font-size:8px;color:#E8B63E}
+#monitor:fullscreen .monitor-clock{font-size:clamp(13px,1.1vw,18px);color:#ffd34d}
+#monitor:fullscreen .monitor-tools .action-btn{padding:7px 11px;font-size:9px}
+#monitor:fullscreen .monitor-statusline{grid-column:1/-1;grid-row:2;margin:0;padding:5px 10px;min-height:0;gap:18px;border-radius:7px;font-size:9px;background:#0b2b43;border-color:#1d506b;color:#b7d1df}
+#monitor:fullscreen .monitor-kpis{grid-column:1/-1;grid-row:3;margin:0;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#monitor:fullscreen .monitor-kpi{padding:7px 11px;border-radius:8px;background:#0b2b43;border-color:#1d506b;display:flex;flex-direction:column;justify-content:center}
+#monitor:fullscreen .monitor-kpi small{font-size:clamp(8px,.65vw,10px);color:#a8c4d2}
+#monitor:fullscreen .monitor-kpi b{font-size:clamp(17px,1.65vw,25px);margin:3px 0;color:#f3f8fa}
+#monitor:fullscreen .monitor-kpi em,#monitor:fullscreen .monitor-kpi span{font-size:clamp(7px,.58vw,9px);color:#b7d1df}
+#monitor:fullscreen .monitor-grid{display:contents}
+#monitor:fullscreen .monitor-panel,#monitor:fullscreen #historicalTrends{min-width:0;min-height:0;overflow:hidden;padding:8px 10px;border-radius:8px;background:#0b2b43;border-color:#1d506b;color:#eaf4f8}
+#monitor:fullscreen .monitor-process{grid-column:1/-1;grid-row:4}
+#monitor:fullscreen .monitor-grid>.monitor-panel:nth-child(2){grid-column:1/5;grid-row:5}
+#monitor:fullscreen .monitor-grid>.monitor-panel:nth-child(3){grid-column:5/9;grid-row:5}
+#monitor:fullscreen .monitor-grid>.monitor-panel:nth-child(4){grid-column:9/13;grid-row:5}
+#monitor:fullscreen .monitor-grid>.monitor-panel:nth-child(5){grid-column:1/5;grid-row:6}
+#monitor:fullscreen #historicalTrends{grid-column:5/13;grid-row:6}
+#monitor:fullscreen .monitor-panel-head{margin-bottom:6px;gap:6px}
+#monitor:fullscreen .monitor-panel-head h3{font-size:clamp(9px,.8vw,12px);color:#f3f8fa}
+#monitor:fullscreen .monitor-panel-head>span{font-size:8px;color:#a8c4d2}
+#monitor:fullscreen .monitor-flow{height:calc(100% - 23px);overflow:hidden;gap:4px;padding:2px 0}
+#monitor:fullscreen .monitor-node{flex:1 1 0;min-width:0;min-height:0;padding:7px 5px;gap:4px;background:#10344d;border-color:#2a607b}
+#monitor:fullscreen .monitor-node b{font-size:clamp(8px,.68vw,10px);color:#eaf4f8}
+#monitor:fullscreen .monitor-node small{font-size:clamp(7px,.58vw,9px);color:#b7d1df}
+#monitor:fullscreen .monitor-node strong{font-size:8px}
+#monitor:fullscreen .monitor-arrow{font-size:12px}
+#monitor:fullscreen .monitor-company{padding:6px 0;gap:6px;font-size:clamp(8px,.65vw,10px);grid-template-columns:minmax(0,1fr) auto auto}
+#monitor:fullscreen .monitor-company strong{font-size:8px;color:#f3f8fa}
+#monitor:fullscreen .monitor-state{padding:3px 6px;font-size:8px;white-space:nowrap}
+#monitor:fullscreen .monitor-meter{margin:8px 0}
+#monitor:fullscreen .monitor-meter>div:first-child{font-size:8px;margin-bottom:4px;color:#b7d1df}
+#monitor:fullscreen .monitor-track{height:6px;background:#23445a}
+#monitor:fullscreen .monitor-mini-note{font-size:8px;padding:6px;margin-top:6px;background:#123a55;color:#b7d1df}
+#monitor:fullscreen .monitor-asset{padding:7px 0;font-size:8px}
+#monitor:fullscreen .monitor-asset b{font-size:8px;color:#b7d1df}
+#monitor:fullscreen .monitor-alert-row{grid-template-columns:48px minmax(0,1fr);gap:5px;padding:6px 0;font-size:8px}
+#monitor:fullscreen .monitor-alert-row small{grid-column:2;font-size:7px;color:#a8c4d2}
+#monitor:fullscreen .monitor-severity{font-size:8px;padding:3px 5px}
+#monitor:fullscreen .history-grid{height:calc(100% - 24px);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#monitor:fullscreen .history-card{padding:6px;background:#10344d;border-color:#2a607b;display:flex;flex-direction:column;min-height:0}
+#monitor:fullscreen .history-title,#monitor:fullscreen .history-caption{font-size:7px;color:#b7d1df}
+#monitor:fullscreen .history-value{font-size:clamp(12px,1vw,17px);margin:3px 0;color:#f3f8fa}
+#monitor:fullscreen .history-value small{font-size:7px;color:#b7d1df}
+#monitor:fullscreen .history-bars{height:auto;min-height:25px;flex:1;gap:3px;padding:3px 1px 0;border-bottom-color:#2a607b}
+#monitor:fullscreen .history-insight{font-size:7px;line-height:1.45;padding:5px 7px;margin-top:5px;background:#3a321d;color:#f5df9b;border-right-color:#E8B63E}
+#monitor:fullscreen .monitor-footnote{grid-column:1/-1;grid-row:7;padding:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:7px;color:#8eabba}
+#monitor:fullscreen .pulse-dot{width:7px;height:7px;flex:0 0 7px}
+#monitor:fullscreen .monitor-track i{height:100%}
+@media (max-height:700px){
+ #monitor:fullscreen{padding:6px 10px!important;gap:5px!important;grid-template-rows:34px 23px 65px minmax(95px,1fr) minmax(100px,1fr) minmax(112px,1.05fr) 11px!important}
+ #monitor:fullscreen .monitor-panel,#monitor:fullscreen #historicalTrends{padding:6px 8px}
+ #monitor:fullscreen .monitor-company{padding:4px 0}
+ #monitor:fullscreen .monitor-asset{padding:5px 0}
+}
+@media (max-width:900px){
+ #monitor:fullscreen .monitor-head h1{font-size:14px}
+ #monitor:fullscreen .monitor-grid>.monitor-panel:nth-child(2){grid-column:1/5}
+}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
