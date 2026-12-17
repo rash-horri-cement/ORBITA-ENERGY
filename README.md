@@ -12,6 +12,9 @@
 - مرکز هشدارهای قابل جست‌وجو و فیلتر، چاپ گزارش و خروجی CSV
 - صفحه معماری داده و بانک اطلاعاتی مرکزی شامل لایه‌های یکپارچه‌سازی، کاتالوگ KPI، کنترل کیفیت داده و اصول امنیت OT/IT
 - سند تفصیلی معماری پیشنهادی: [docs/DATA-ARCHITECTURE.md](docs/DATA-ARCHITECTURE.md)
+- مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
+- قرارداد API فقط‌خواندنی: [docs/API-CONTRACT.md](docs/API-CONTRACT.md)
+- مشخصات استاندارد OpenAPI 3.1: [api/openapi.yaml](api/openapi.yaml)
 - تمام ارقام، نمودارها و هشدارهای فعلی **شبیه‌سازی‌شده** هستند و داده واقعی هیچ شرکت یا کارخانه‌ای را نمایش نمی‌دهند.
 - این نسخه به هیچ PLC، DCS، SCADA، ERP یا سامانه عملیاتی متصل نیست.
 
