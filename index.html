@@ -356,7 +356,29 @@
 .sablan-pm-action:disabled{opacity:.55;cursor:default}
 .sablan-pm-note{font-size:9px;color:#a9becc;line-height:1.9;margin-top:10px}
 @media(max-width:720px){.sablan-pm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sablan-pm-toolbar{width:100%}}
-</style>
+<style id="orbita-sablan-reliability">
+.sablan-rel-panel{margin:0 0 15px}
+.sablan-rel-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.sablan-rel-kpi{padding:12px;border:1px solid #1c4058;border-radius:9px;background:#0a2b43}
+.sablan-rel-kpi small{display:block;color:#a9becc;font-size:9px}
+.sablan-rel-kpi b{display:block;color:#f2f7fa;font-size:22px;margin:6px 0 3px}
+.sablan-rel-kpi span{font-size:9px;color:#a9becc}
+.sablan-rel-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.sablan-rel-box{border:1px solid #1c4058;border-radius:9px;padding:12px;background:#08263d;min-width:0}
+.sablan-rel-box h4{margin:0 0 10px;color:#f2f7fa;font-size:11px}
+.sablan-rel-bars{display:grid;gap:10px}
+.sablan-rel-barrow{display:grid;grid-template-columns:105px 1fr 42px;gap:8px;align-items:center;font-size:9px;color:#d8e7ef}
+.sablan-rel-track{height:9px;background:#183b53;border-radius:10px;overflow:hidden}
+.sablan-rel-track i{display:block;height:100%;background:linear-gradient(90deg,#48b9d2,#e8b63e);border-radius:10px}
+.sablan-rel-table-wrap{overflow-x:auto;margin-top:12px}
+.sablan-rel-table{width:100%;border-collapse:collapse;min-width:650px;font-size:10px}
+.sablan-rel-table th,.sablan-rel-table td{padding:9px 8px;text-align:right;border-bottom:1px solid #1c4058;white-space:nowrap}
+.sablan-rel-table th{background:#10334d;color:#d8e7ef}.sablan-rel-table td{color:#eaf2f6}
+.sablan-rel-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sablan-rel-toolbar select{background:#071f33;color:#edf5f8;border:1px solid #31566d;border-radius:7px;padding:7px 9px;font:inherit;font-size:10px}
+.sablan-rel-note{font-size:9px;color:#a9becc;line-height:1.9;margin-top:10px}
+@media(max-width:720px){.sablan-rel-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sablan-rel-layout{grid-template-columns:1fr}}
+</style></style>
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -907,7 +929,40 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </tbody></table></div>
  <div class="sablan-pm-note">این برنامه صرفاً داده نمایشی است. تناوب سرویس، ساعات کارکرد و اولویت‌ها باید از دستورالعمل سازنده، شرایط واقعی سایت، سوابق خرابی و تأیید واحد مهندسی قابلیت اطمینان استخراج شوند. ثبت بازبینی فقط وضعیت محلی همین صفحه را تغییر می‌دهد و به CMMS یا تجهیز واقعی فرمان نمی‌فرستد.</div>
 </div>
-<div class="sablan-analytics">
+<div class="card sablan-rel-panel" id="sablanReliabilityPanel">
+ <div class="cardhead"><div><h3>مهندسی قابلیت اطمینان تجهیزات (Reliability Engineering)</h3><span class="sub">تحلیل توقفات، MTBF، MTTR و دسترس‌پذیری · سناریوی نمونه</span></div>
+  <div class="sablan-rel-toolbar"><select id="sablanRelUnit" aria-label="انتخاب واحد برای تحلیل"><option value="all">کل واحدهای منتخب</option><option value="C-401">کمپرسور C-401</option><option value="P-210A">پمپ P-210A</option><option value="K-110">کمپرسور K-110</option><option value="E-320">مبدل E-320</option></select></div>
+ </div>
+ <div class="sablan-rel-kpis">
+  <div class="sablan-rel-kpi"><small>MTBF · میانگین فاصله خرابی</small><b id="sablanRelMtbf">۴۲۰ <small>ساعت</small></b><span>مقدار نمونه در دوره تحلیل</span></div>
+  <div class="sablan-rel-kpi"><small>MTTR · میانگین زمان تعمیر</small><b id="sablanRelMttr">۶.۵ <small>ساعت</small></b><span>مقدار نمونه در دوره تحلیل</span></div>
+  <div class="sablan-rel-kpi"><small>دسترس‌پذیری محاسباتی</small><b id="sablanRelAvailability">۹۸.۵٪</b><span>برآورد نمایشی بر پایه MTBF و MTTR</span></div>
+  <div class="sablan-rel-kpi"><small>توقف ثبت‌شده</small><b id="sablanRelDowntime">۱۸.۲ <small>ساعت</small></b><span>جمع نمونه در بازه گزارش</span></div>
+ </div>
+ <div class="sablan-rel-layout">
+  <div class="sablan-rel-box"><h4>مقایسه شاخص قابلیت اطمینان تجهیزات</h4><div class="sablan-rel-bars" id="sablanRelBars">
+   <div class="sablan-rel-barrow" data-rel-unit="C-401"><span>C-401</span><div class="sablan-rel-track"><i style="width:91%"></i></div><b>۹۱٪</b></div>
+   <div class="sablan-rel-barrow" data-rel-unit="P-210A"><span>P-210A</span><div class="sablan-rel-track"><i style="width:97%"></i></div><b>۹۷٪</b></div>
+   <div class="sablan-rel-barrow" data-rel-unit="K-110"><span>K-110</span><div class="sablan-rel-track"><i style="width:94%"></i></div><b>۹۴٪</b></div>
+   <div class="sablan-rel-barrow" data-rel-unit="E-320"><span>E-320</span><div class="sablan-rel-track"><i style="width:98%"></i></div><b>۹۸٪</b></div>
+  </div></div>
+  <div class="sablan-rel-box"><h4>توزیع علت توقفات نمونه</h4>
+   <div class="sablan-rel-bars">
+    <div class="sablan-rel-barrow"><span>مکانیکی</span><div class="sablan-rel-track"><i style="width:42%"></i></div><b>۴۲٪</b></div>
+    <div class="sablan-rel-barrow"><span>ابزار دقیق</span><div class="sablan-rel-track"><i style="width:25%"></i></div><b>۲۵٪</b></div>
+    <div class="sablan-rel-barrow"><span>فرایندی</span><div class="sablan-rel-track"><i style="width:21%"></i></div><b>۲۱٪</b></div>
+    <div class="sablan-rel-barrow"><span>برنامه‌ای</span><div class="sablan-rel-track"><i style="width:12%"></i></div><b>۱۲٪</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="sablan-rel-table-wrap"><table class="sablan-rel-table"><thead><tr><th>تجهیز</th><th>تعداد توقف</th><th>زمان توقف</th><th>MTBF</th><th>MTTR</th><th>دسترس‌پذیری</th><th>اقدام مدیریتی نمونه</th></tr></thead><tbody id="sablanRelRows">
+ <tr data-rel-row="C-401"><td>کمپرسور گاز سنتز C-401</td><td>۲</td><td>۹.۵ ساعت</td><td>۳۶۰ ساعت</td><td>۴.۷۵ ساعت</td><td>۹۸.۷٪</td><td>تحلیل روند ارتعاش و بررسی سوابق</td></tr>
+ <tr data-rel-row="P-210A"><td>پمپ خوراک P-210A</td><td>۱</td><td>۲.۰ ساعت</td><td>۷۲۰ ساعت</td><td>۲ ساعت</td><td>۹۹.۷٪</td><td>بازبینی برنامه PM</td></tr>
+ <tr data-rel-row="K-110"><td>کمپرسور هوای ابزار دقیق K-110</td><td>۲</td><td>۵.۲ ساعت</td><td>۴۸۰ ساعت</td><td>۲.۶ ساعت</td><td>۹۹.۵٪</td><td>بررسی برنامه سرویس دوره‌ای</td></tr>
+ <tr data-rel-row="E-320"><td>مبدل حرارتی E-320</td><td>۱</td><td>۱.۵ ساعت</td><td>۹۶۰ ساعت</td><td>۱.۵ ساعت</td><td>۹۹.۸٪</td><td>پایش عملکرد و سوابق بازرسی</td></tr>
+ </tbody></table></div>
+ <div class="sablan-rel-note">تمام اعداد این داشبورد ساختگی و صرفاً برای نمایش قابلیت‌های تحلیلی هستند. تعریف توقف، ساعات کارکرد مؤثر، خرابی عملکردی و روش محاسبه شاخص‌ها باید در فرهنگ داده هلدینگ استاندارد شود. MTBF و MTTR جایگزین ارزیابی ایمنی یا دستورالعمل سازنده نیستند.</div>
+</div><div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
   <svg viewBox="0 0 460 150" role="img" aria-label="نمودار نمونه تولید هفت روزه"><g class="sab-grid"><path d="M32 20H445M32 55H445M32 90H445M32 125H445"/></g><path class="sab-area" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43V125H32Z"/><path class="sab-line" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43"/><g class="sab-dots"><circle cx="32" cy="91" r="4"/><circle cx="98" cy="72" r="4"/><circle cx="164" cy="80" r="4"/><circle cx="230" cy="48" r="4"/><circle cx="296" cy="60" r="4"/><circle cx="362" cy="34" r="4"/><circle cx="428" cy="43" r="4"/></g><g class="sab-value-labels"><text x="32" y="79">۲۳۸۰</text><text x="98" y="60">۲۴۲۰</text><text x="164" y="68">۲۴۰۵</text><text x="230" y="36">۲۴۶۰</text><text x="296" y="48">۲۴۳۵</text><text x="362" y="22">۲۴۹۰</text><text x="428" y="31">۲۴۸۰</text></g><g class="sab-axis"><text x="32" y="144">۱</text><text x="98" y="144">۲</text><text x="164" y="144">۳</text><text x="230" y="144">۴</text><text x="296" y="144">۵</text><text x="362" y="144">۶</text><text x="428" y="144">۷</text></g></svg>
   <div class="sab-chart-foot"><span>میانگین روزانه <b>۲,۴۳۵ تن</b></span><span>آخرین روز <b>۲,۴۸۰ تن</b></span></div>
@@ -1415,4 +1470,24 @@ updateCompanyComparison('plan');
  });
  refresh();
 })();
-</script></body></html>
+/* Demo-only reliability dashboard filtering */
+(function(){
+ const root=document.getElementById('sablanReliabilityPanel');if(!root)return;
+ const data={
+  all:{mtbf:'۴۲۰',mttr:'۶.۵',availability:'۹۸.۵٪',downtime:'۱۸.۲'},
+  'C-401':{mtbf:'۳۶۰',mttr:'۴.۷۵',availability:'۹۸.۷٪',downtime:'۹.۵'},
+  'P-210A':{mtbf:'۷۲۰',mttr:'۲',availability:'۹۹.۷٪',downtime:'۲.۰'},
+  'K-110':{mtbf:'۴۸۰',mttr:'۲.۶',availability:'۹۹.۵٪',downtime:'۵.۲'},
+  'E-320':{mtbf:'۹۶۰',mttr:'۱.۵',availability:'۹۹.۸٪',downtime:'۱.۵'}
+ };
+ const select=root.querySelector('#sablanRelUnit');
+ select.addEventListener('change',()=>{
+  const key=select.value,v=data[key]||data.all;
+  root.querySelector('#sablanRelMtbf').innerHTML=v.mtbf+' <small>ساعت</small>';
+  root.querySelector('#sablanRelMttr').innerHTML=v.mttr+' <small>ساعت</small>';
+  root.querySelector('#sablanRelAvailability').textContent=v.availability;
+  root.querySelector('#sablanRelDowntime').innerHTML=v.downtime+' <small>ساعت</small>';
+  root.querySelectorAll('[data-rel-row]').forEach(row=>row.hidden=key!=='all'&&row.dataset.relRow!==key);
+  root.querySelectorAll('[data-rel-unit]').forEach(row=>row.hidden=key!=='all'&&row.dataset.relUnit!==key);
+ });
+})();</script></body></html>
