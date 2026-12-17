@@ -414,6 +414,33 @@
 <style id="orbita-asset-register-style">
 .oar{margin-top:15px}.oar-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.oar-tools input,.oar-tools select{background:#071f33;color:#edf5f8;border:1px solid #31566d;border-radius:7px;padding:8px;font:inherit;font-size:10px;min-width:120px}.oar-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.oar-stat{background:#0a2b43;border:1px solid #1c4058;border-radius:9px;padding:11px}.oar-stat small{display:block;color:#a9becc;font-size:9px}.oar-stat b{display:block;color:#f2f7fa;font-size:20px;margin-top:5px}.oar-wrap{overflow-x:auto}.oar-table{width:100%;min-width:850px;border-collapse:collapse;font-size:10px}.oar-table th,.oar-table td{padding:9px 8px;text-align:right;border-bottom:1px solid #1c4058;white-space:nowrap}.oar-table th{background:#10334d;color:#d8e7ef}.oar-table td{color:#eaf2f6}.oar-pill{padding:3px 7px;border-radius:10px;background:#244b47;color:#a6e2c6}.oar-pill.warn{background:#514328;color:#f3d48b}.oar-pill.critical{background:#542d35;color:#ffb5bd}.oar-action{border:1px solid #b98d34;color:#f4d18a;background:#26364a;border-radius:6px;padding:5px 8px;font:inherit;font-size:9px;cursor:pointer}.oar-log{margin-top:10px;color:#b9cad5;font-size:9px;line-height:1.9}.oar-empty{padding:18px;text-align:center;color:#a9becc}
 @media(max-width:720px){.oar-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ORBITA holding production & operations command */
+#orbita-production-operations-command{margin:18px 0 22px;direction:rtl}
+#orbita-production-operations-command .poc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#orbita-production-operations-command .poc-controls{display:flex;gap:8px;flex-wrap:wrap}
+#orbita-production-operations-command select{background:#10283a;color:#e8eef2;border:1px solid #315064;border-radius:8px;padding:8px 12px}
+#orbita-production-operations-command .poc-kpis{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin:12px 0}
+#orbita-production-operations-command .poc-kpi{background:linear-gradient(145deg,#122e42,#0d2233);border:1px solid #28485b;border-radius:12px;padding:13px}
+#orbita-production-operations-command .poc-kpi small{display:block;color:#9eb2bf;font-size:11px}
+#orbita-production-operations-command .poc-kpi b{display:block;color:#f2bd4b;font-size:23px;margin:5px 0}
+#orbita-production-operations-command .poc-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:12px}
+#orbita-production-operations-command .poc-chart,#orbita-production-operations-command .poc-side{background:#0d2233;border:1px solid #29495c;border-radius:12px;padding:15px;min-width:0}
+#orbita-production-operations-command .poc-bars{height:190px;display:flex;align-items:flex-end;gap:clamp(7px,2vw,18px);padding:16px 8px 25px;border-bottom:1px solid #365367}
+#orbita-production-operations-command .poc-barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
+#orbita-production-operations-command .poc-bar{width:min(42px,75%);min-height:4px;background:linear-gradient(0deg,#167da2,#e8b63e);border-radius:6px 6px 2px 2px;position:relative}
+#orbita-production-operations-command .poc-barcol b{font-size:11px;color:#f4c65e}
+#orbita-production-operations-command .poc-barcol small{font-size:10px;color:#a8bac5;white-space:nowrap}
+#orbita-production-operations-command .poc-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+#orbita-production-operations-command .poc-table th,#orbita-production-operations-command .poc-table td{padding:10px 8px;border-bottom:1px solid #294253;text-align:right;white-space:nowrap}
+#orbita-production-operations-command .poc-table th{color:#a9bdc9;font-weight:500}
+#orbita-production-operations-command .poc-state{color:#f2bd4b}
+#orbita-production-operations-command .poc-alert{padding:10px 0;border-bottom:1px solid #294253;font-size:12px;line-height:1.8}
+#orbita-production-operations-command .poc-alert:last-child{border:0}
+#orbita-production-operations-command .poc-alert b{color:#f2bd4b}
+#orbita-production-operations-command .poc-foot{font-size:10px;color:#91a7b5;margin-top:12px;line-height:1.8}
+@media(max-width:850px){#orbita-production-operations-command .poc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#orbita-production-operations-command .poc-layout{grid-template-columns:1fr}}
+@media(min-width:1200px){#orbita-production-operations-command .poc-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -868,7 +895,39 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </div>
  <div class="exec-foot">تمام ارقام نمونه و شبیه‌سازی‌شده‌اند. شاخص‌های ناهم‌جنس (تولید، پروژه، صادرات) صرفاً در سطح تحقق هدف مقایسه شده‌اند و با هم جمع یا میانگین‌گیری نمی‌شوند.</div>
 </div>
-<div class="card"><div class="cardhead"><h3>آخرین هشدارها و رویدادهای مدیریتی</h3><span class="sub">نمونه داده آزمایشی</span></div><table class="table"><thead><tr><th>واحد</th><th>شرح رویداد</th><th>اولویت</th><th>وضعیت</th></tr></thead><tbody><tr><td>سیراف انرژی</td><td>انحراف از برنامه زمان‌بندی یکی از بسته‌های اجرایی</td><td><span class="tag warn">متوسط</span></td><td>در حال پیگیری</td></tr><tr><td>پتروشیمی سبلان</td><td>افزایش مصرف ویژه انرژی نسبت به خط مبنا</td><td><span class="tag warn">متوسط</span></td><td>ارجاع به بهره‌برداری</td></tr><tr><td>تجارت بین‌الملل سکو</td><td>نیاز به تکمیل اسناد یک محموله صادراتی</td><td><span class="tag red">بالا</span></td><td>باز</td></tr></tbody></table></div></section>
+<div class="card"><div class="cardhead"><h3>آخرین هشدارها و رویدادهای مدیریتی</h3><span class="sub">نمونه داده آزمایشی</span></div><table class="table"><thead><tr><th>واحد</th><th>شرح رویداد</th><th>اولویت</th><th>وضعیت</th></tr></thead><tbody><tr><td>سیراف انرژی</td><td>انحراف از برنامه زمان‌بندی یکی از بسته‌های اجرایی</td><td><span class="tag warn">متوسط</span></td><td>در حال پیگیری</td></tr><tr><td>پتروشیمی سبلان</td><td>افزایش مصرف ویژه انرژی نسبت به خط مبنا</td><td><span class="tag warn">متوسط</span></td><td>ارجاع به بهره‌برداری</td></tr><tr><td>تجارت بین‌الملل سکو</td><td>نیاز به تکمیل اسناد یک محموله صادراتی</td><td><span class="tag red">بالا</span></td><td>باز</td></tr></tbody></table></div>
+<div class="card" id="orbita-production-operations-command">
+ <div class="poc-head"><div><h3>مرکز هوشمندی تولید و عملیات هلدینگ</h3><span class="sub">Production & Operations Command Center · نمای افقی مدیرعامل</span></div>
+  <div class="poc-controls"><select id="pocPeriod" aria-label="دوره گزارش عملیات" onchange="updatePoc()"><option value="month">ماه جاری</option><option value="quarter">فصل جاری</option><option value="year">سال جاری</option></select><select id="pocCompany" aria-label="انتخاب شرکت" onchange="updatePoc()"><option value="all">همه شرکت‌های عملیاتی</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="pole">قطب پتروشیمی سپهر لاوان</option></select></div>
+ </div>
+ <div class="poc-kpis">
+  <div class="poc-kpi"><small>تحقق تولید شرکت‌های تولیدی</small><b id="pocProduction">۹۳.۴٪</b><small>وزن‌دهی‌شده بر مبنای هدف نمونه</small></div>
+  <div class="poc-kpi"><small>میانگین بهره‌برداری ظرفیت</small><b id="pocCapacity">۸۸.۶٪</b><small>فقط واحدهای تولیدی</small></div>
+  <div class="poc-kpi"><small>آمادگی عملیاتی</small><b id="pocAvailability">۹۶.۲٪</b><small>شاخص نمونه دارایی‌ها</small></div>
+  <div class="poc-kpi"><small>انحراف مصرف انرژی از مبنا</small><b id="pocEnergy">+۴.۰٪</b><small>کمتر بهتر است</small></div>
+  <div class="poc-kpi"><small>انطباق کیفیت محصول</small><b id="pocQuality">۹۸.۱٪</b><small>بر اساس نمونه نتایج آزمایشگاهی</small></div>
+ </div>
+ <div class="poc-layout">
+  <div class="poc-chart"><div class="cardhead"><div><h3>تحقق برنامه تولید به تفکیک شرکت</h3><span class="sub">مقدار درصدی · عدد روی هر ستون درج شده است</span></div><span class="ov-chip">TARGET</span></div>
+   <div class="poc-bars" id="pocBars">
+    <div class="poc-barcol"><b>۹۶.۲٪</b><div class="poc-bar" style="height:96.2%"></div><small>سبلان</small></div>
+    <div class="poc-barcol"><b>۹۱.۴٪</b><div class="poc-bar" style="height:91.4%"></div><small>سیراف</small></div>
+    <div class="poc-barcol"><b>۹۳.۱٪</b><div class="poc-bar" style="height:93.1%"></div><small>لاوان</small></div>
+    <div class="poc-barcol"><b>۸۸.۷٪</b><div class="poc-bar" style="height:88.7%"></div><small>قطب سپهر</small></div>
+   </div>
+   <table class="poc-table"><thead><tr><th>شرکت</th><th>تحقق برنامه</th><th>توقف برنامه‌ریزی‌نشده</th><th>وضعیت</th></tr></thead><tbody id="pocRows"><tr><td>پتروشیمی سبلان</td><td>۹۶.۲٪</td><td>۱.۸٪</td><td class="poc-state">پایدار</td></tr><tr><td>سیراف انرژی</td><td>۹۱.۴٪</td><td>۳.۲٪</td><td class="poc-state">نیازمند پایش</td></tr><tr><td>شیمیایی لاوان</td><td>۹۳.۱٪</td><td>۲.۴٪</td><td class="poc-state">پایدار</td></tr><tr><td>قطب پتروشیمی سپهر لاوان</td><td>۸۸.۷٪</td><td>۴.۱٪</td><td class="poc-state">پیگیری</td></tr></tbody></table>
+  </div>
+  <div class="poc-side"><div class="cardhead"><div><h3>اولویت‌های اقدام مدیریتی</h3><span class="sub">نمونه موارد نیازمند پیگیری</span></div><span class="ov-chip">ACTION</span></div>
+   <div class="poc-alert"><b>۰۱ · انرژی</b><br>مصرف ویژه سبلان بالاتر از خط مبنا؛ بررسی تراز انرژی و شرایط بار.</div>
+   <div class="poc-alert"><b>۰۲ · قابلیت اطمینان</b><br>بازبینی توقف‌های برنامه‌ریزی‌نشده و برنامه نگهداری تجهیزات حیاتی.</div>
+   <div class="poc-alert"><b>۰۳ · کیفیت</b><br>تطبیق نتایج آزمایشگاه با حدود مصوب مشخصات محصول.</div>
+   <div class="poc-alert"><b>۰۴ · زنجیره تأمین</b><br>کنترل پوشش موجودی مواد اولیه و برنامه تحویل محموله‌ها.</div>
+   <div class="poc-foot">SITCO در شاخص‌های تولید و ظرفیت وارد نشده است؛ عملکرد آن باید با شاخص‌های مستقل سفارش، اسناد و لجستیک سنجیده شود.</div>
+  </div>
+ </div>
+ <div class="poc-foot">تمام ارقام و وضعیت‌ها شبیه‌سازی‌شده و صرفاً برای نمایش رابط هستند. هیچ اتصال زنده به PLC/DCS/SCADA، آزمایشگاه یا سامانه نگهداری برقرار نیست. مقایسه شرکت‌ها پس از استانداردسازی تعاریف KPI و دوره‌های توقف معتبر خواهد بود.</div>
+</div>
+</section>
 <section class="section" id="companies"><div class="pagehead"><div><h1>شرکت‌های گروه</h1><p>ورود به نمای تخصصی هر شرکت؛ ساختار قابل تنظیم بر اساس چارت رسمی هلدینگ</p></div></div><div class="alert">توجه: انتساب حقوقی شرکت‌ها در این نسخه به‌صورت ساختار کاری پیشنهادی نمایش داده شده و باید با چارت رسمی هلدینگ تطبیق داده شود.</div><div class="grid companygrid company-visual-grid">
 <div class="card company-visual-card"><div class="company"><div class="companyicon">🏭</div><div><h3>شرکت صنعتی پتروشیمی سبلان</h3><p>زنجیره تولید متانول، کیفیت، تجهیزات و انرژی</p></div></div><div class="company-visual-metrics"><div><small>تحقق تولید</small><b>۹۶٪</b><i><u style="width:96%"></u></i></div><div><small>آمادگی تجهیزات</small><b>۹۸٪</b><i><u style="width:98%"></u></i></div><div><small>مصرف ویژه</small><b>۱۰۲.۴</b><em>شاخص</em></div></div><div class="company-spark"><span>روند تولید نمونه</span><svg viewBox="0 0 220 42" aria-label="روند تولید نمونه سبلان"><path d="M2 32L28 25L54 28L80 15L106 21L132 10L158 16L184 5L218 9"/></svg></div><div class="companyfoot"><span>پنل تولید و فرایند</span><b>مشاهده جزئیات ←</b></div></div>
 <div class="card company-visual-card"><div class="company"><div class="companyicon">⚗</div><div><h3>سیراف انرژی</h3><p>پیشرفت مهندسی، تدارکات، اجرا و آمادگی راه‌اندازی</p></div></div><div class="company-visual-metrics"><div><small>پیشرفت کل</small><b>۷۴٪</b><i><u style="width:74%"></u></i></div><div><small>مهندسی</small><b>۸۸٪</b><i><u style="width:88%"></u></i></div><div><small>اجرا</small><b>۵۹٪</b><i><u style="width:59%"></u></i></div></div><div class="company-spark"><span>پیشرفت بسته‌های کاری</span><svg viewBox="0 0 220 42" aria-label="پیشرفت نمونه پروژه سیراف"><path d="M2 36L28 33L54 28L80 25L106 22L132 17L158 15L184 10L218 6"/></svg></div><div class="companyfoot"><span>پنل پروژه و عملیات</span><b>مشاهده جزئیات ←</b></div></div>
@@ -1639,4 +1698,24 @@ root.querySelector('#oarRows').innerHTML=rows.length?rows.map(a=>'<tr><td>'+a.co
 root.querySelector('#oarLog').textContent='نمایش '+fa(rows.length)+' دارایی از فهرست نمونه. ایجاد دستورکار صرفاً در وضعیت محلی این صفحه ثبت می‌شود.';
 root.querySelectorAll('[data-wo]').forEach(btn=>btn.addEventListener('click',()=>{orders++;root.querySelector('#oarOpen').textContent=fa(orders);root.querySelector('#oarLog').textContent='دستورکار نمایشی WO-DEMO-'+String(orders).padStart(3,'0')+' برای تجهیز '+btn.dataset.wo+' در همین صفحه ثبت شد؛ هیچ پیام یا فرمانی به تجهیز ارسال نشده است.';}));
 }
-['#oarSearch','#oarCompany','#oarState'].forEach(sel=>root.querySelector(sel).addEventListener(sel==='#oarSearch'?'input':'change',render));render();})();</script></body></html>
+['#oarSearch','#oarCompany','#oarState'].forEach(sel=>root.querySelector(sel).addEventListener(sel==='#oarSearch'?'input':'change',render));render();})();
+function updatePoc(){
+ const company=document.getElementById('pocCompany')?.value||'all';
+ const period=document.getElementById('pocPeriod')?.value||'month';
+ const data={
+  sablan:{name:'پتروشیمی سبلان',prod:96.2,down:1.8,cap:91.5,avail:97.1,energy:4.0,quality:98.6,state:'پایدار'},
+  siraf:{name:'سیراف انرژی',prod:91.4,down:3.2,cap:86.8,avail:94.8,energy:2.5,quality:97.8,state:'نیازمند پایش'},
+  lavan:{name:'شیمیایی لاوان',prod:93.1,down:2.4,cap:89.2,avail:96.4,energy:3.1,quality:98.2,state:'پایدار'},
+  pole:{name:'قطب پتروشیمی سپهر لاوان',prod:88.7,down:4.1,cap:84.6,avail:93.9,energy:5.2,quality:97.4,state:'پیگیری'}
+ };
+ const keys=company==='all'?Object.keys(data):[company];
+ const scale=period==='quarter'?1.012:period==='year'?.992:1;
+ const vals=keys.map(k=>({...data[k],prod:Math.min(100,data[k].prod*scale)}));
+ const avg=k=>vals.reduce((a,x)=>a+x[k],0)/vals.length;
+ const fa=n=>n.toLocaleString('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1})+'٪';
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ set('pocProduction',fa(avg('prod')));set('pocCapacity',fa(avg('cap')));set('pocAvailability',fa(avg('avail')));set('pocEnergy','+'+fa(avg('energy')));set('pocQuality',fa(avg('quality')));
+ const bars=document.getElementById('pocBars');if(bars)bars.innerHTML=vals.map(x=>'<div class="poc-barcol"><b>'+fa(x.prod)+'</b><div class="poc-bar" style="height:'+x.prod+'%"></div><small>'+x.name.replace('پتروشیمی ','').replace('شیمیایی ','')+'</small></div>').join('');
+ const rows=document.getElementById('pocRows');if(rows)rows.innerHTML=vals.map(x=>'<tr><td>'+x.name+'</td><td>'+fa(x.prod)+'</td><td>'+fa(x.down)+'</td><td class="poc-state">'+x.state+'</td></tr>').join('');
+}
+</script></body></html>
