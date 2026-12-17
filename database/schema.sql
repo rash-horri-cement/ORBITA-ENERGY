@@ -22,7 +22,40 @@ CREATE INDEX idx_kpi_scope_period ON kpi_observations(kpi_code,period_start DESC
 CREATE TABLE workforce_observations(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),company_id uuid NOT NULL REFERENCES companies(id),site_id uuid REFERENCES sites(id),period_start timestamptz NOT NULL,period_end timestamptz NOT NULL,function_code varchar(60) NOT NULL,planned_headcount integer CHECK(planned_headcount IS NULL OR planned_headcount>=0),present_headcount integer CHECK(present_headcount IS NULL OR present_headcount>=0),open_requests integer NOT NULL DEFAULT 0 CHECK(open_requests>=0),CHECK(period_end>period_start));
 CREATE TABLE app_users(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),identity_provider varchar(80) NOT NULL,subject_id varchar(200) NOT NULL,display_name varchar(200),is_active boolean NOT NULL DEFAULT true,created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(identity_provider,subject_id));
 CREATE TABLE roles(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),role_code varchar(60) UNIQUE NOT NULL,description varchar(240) NOT NULL);
-CREATE TABLE user_role_scopes(user_id uuid NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE,company_id uuid REFERENCES companies(id),site_id uuid REFERENCES sites(id),PRIMARY KEY(user_id,role_id,company_id,site_id));
+CREATE TABLE role_permissions(role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE,permission_code varchar(80) NOT NULL,PRIMARY KEY(role_id,permission_code));
+-- NULL company_id + NULL site_id means holding-wide scope; site scope must belong to its company.
+CREATE TABLE user_role_scopes(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE,company_id uuid REFERENCES companies(id),site_id uuid REFERENCES sites(id),CHECK(site_id IS NULL OR company_id IS NOT NULL));
+CREATE UNIQUE INDEX uq_user_role_global ON user_role_scopes(user_id,role_id) WHERE company_id IS NULL AND site_id IS NULL;
+CREATE UNIQUE INDEX uq_user_role_company ON user_role_scopes(user_id,role_id,company_id) WHERE company_id IS NOT NULL AND site_id IS NULL;
+CREATE UNIQUE INDEX uq_user_role_site ON user_role_scopes(user_id,role_id,site_id) WHERE site_id IS NOT NULL;
+CREATE INDEX idx_user_role_scope_user ON user_role_scopes(user_id);
+-- Canonical role catalog and permission matrix; assignments are created only by authorized administrators.
+INSERT INTO roles(role_code,description) VALUES
+('holding_admin','Holding-wide executive read access'),
+('company_manager','Company-level management read access'),
+('operations','Operations and production read access'),
+('maintenance','Asset and maintenance read access'),
+('commerce','Trade and shipment read access'),
+('people_analyst','Aggregate workforce read access'),
+('auditor','Read-only audit and KPI access')
+ON CONFLICT(role_code) DO NOTHING;
+INSERT INTO role_permissions(role_id,permission_code)
+SELECT r.id,p.permission_code FROM roles r
+CROSS JOIN (VALUES
+('holding_admin','org:read'),('holding_admin','production:read'),('holding_admin','alerts:read'),
+('holding_admin','assets:read'),('holding_admin','energy:read'),('holding_admin','maintenance:read'),
+('holding_admin','projects:read'),('holding_admin','commerce:read'),('holding_admin','people:read'),('holding_admin','kpis:read'),
+('company_manager','org:read'),('company_manager','production:read'),('company_manager','alerts:read'),
+('company_manager','assets:read'),('company_manager','energy:read'),('company_manager','maintenance:read'),
+('company_manager','projects:read'),('company_manager','commerce:read'),('company_manager','people:read'),('company_manager','kpis:read'),
+('operations','org:read'),('operations','production:read'),('operations','quality:read'),('operations','energy:read'),('operations','alerts:read'),('operations','assets:read'),
+('maintenance','org:read'),('maintenance','assets:read'),('maintenance:read','maintenance:read'),('maintenance','alerts:read'),
+('commerce','org:read'),('commerce','commerce:read'),('commerce','kpis:read'),
+('people_analyst','org:read'),('people_analyst','people:read'),
+('auditor','org:read'),('auditor','kpis:read'),('auditor','alerts:read')
+) AS p(role_code,permission_code)
+WHERE r.role_code=p.role_code
+ON CONFLICT(role_id,permission_code) DO NOTHING;
 CREATE TABLE audit_events(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),actor_user_id uuid REFERENCES app_users(id),action varchar(80) NOT NULL,resource_type varchar(80) NOT NULL,resource_id varchar(120),occurred_at timestamptz NOT NULL DEFAULT now(),request_id varchar(120),source_ip inet,outcome varchar(20) NOT NULL CHECK(outcome IN('success','denied','failure')),metadata jsonb NOT NULL DEFAULT '{}'::jsonb);
 CREATE INDEX idx_audit_time ON audit_events(occurred_at DESC);
 CREATE TABLE ingestion_runs(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),source_system varchar(60) NOT NULL,started_at timestamptz NOT NULL,finished_at timestamptz,status varchar(20) NOT NULL CHECK(status IN('running','succeeded','partial','failed')),rows_received bigint NOT NULL DEFAULT 0 CHECK(rows_received>=0),rows_accepted bigint NOT NULL DEFAULT 0 CHECK(rows_accepted>=0),rows_rejected bigint NOT NULL DEFAULT 0 CHECK(rows_rejected>=0),error_summary text);
