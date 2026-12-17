@@ -46,7 +46,7 @@ def authorized_access(principal: dict[str, Any], permission: str) -> dict[str, l
     return {"company_ids": company_ids, "site_ids": site_ids, "company_wide_ids": company_wide_ids}
 
 def authorized_company_ids(principal: dict[str, Any], permission: str) -> list[str]:
-    """Return only company-wide assignments; site-only grants fail closed until each query is site-filtered."""
+    """Return company-wide assignments for resources that have no site-level ownership key."""
     access = authorized_access(principal, permission)
     if not access["company_wide_ids"]:
         raise HTTPException(status_code=403, detail="This endpoint currently requires company-wide scope")
