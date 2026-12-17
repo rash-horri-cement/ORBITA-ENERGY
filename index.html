@@ -55,6 +55,28 @@
 .deviation-summary{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 .deviation-summary b{color:var(--text)}
 @media(max-width:780px){.deviation-grid{grid-template-columns:1fr}.deviation-detail{grid-template-columns:1fr 1fr}}
+
+/* Executive process-flow schematic */
+.ov-pfd{margin:2px 0 10px;padding:10px 11px 8px;border:1px solid #1e5b78;border-radius:11px;background:linear-gradient(180deg,#052b43aa,#062f49aa);overflow:hidden}
+.ov-pfd-head{display:flex;justify-content:space-between;gap:10px;color:#a9c5d3;font-size:8px;letter-spacing:.35px;margin-bottom:3px}
+.ov-pfd svg{display:block;width:100%;height:auto;min-height:105px;overflow:visible}
+.pfd-main-pipe{fill:none;stroke:#277b9c;stroke-width:7;stroke-linecap:round}
+.pfd-flow-dash{fill:none;stroke:#e8b63e;stroke-width:2.2;stroke-dasharray:8 12;stroke-linecap:round;animation:pfdFlow 5s linear infinite}
+.pfd-equip rect,.pfd-equip circle{fill:#0a4b6a;stroke:#4aa6c1;stroke-width:2}
+.pfd-equip path{fill:none;stroke:#9dd9e7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfd-equip text{fill:#f1f7fa;font:700 10px Vazirmatn,Tahoma,sans-serif;text-anchor:middle}
+.pfd-equip .pfd-small{fill:#8fb4c5;font:6px Arial,sans-serif;letter-spacing:.5px}
+.pfd-warn rect{stroke:#e8b63e}.pfd-warn path{stroke:#e8c66b}
+.pfd-storage rect{stroke:#e8b63e}
+.pfd-instruments circle{fill:#082f49;stroke:#e8b63e;stroke-width:1.6}
+.pfd-instruments path{stroke:#ffe08a;stroke-width:1.5;fill:none}
+.pfd-instruments text{fill:#ffe08a;font:700 8px Arial,sans-serif;text-anchor:middle}
+.pfd-valves path{fill:#e8b63e;stroke:#ffe08a;stroke-width:1}
+.pfd-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#a9c5d3;font-size:8px;border-top:1px solid #1b506d;padding-top:7px}
+.pfd-key{display:inline-block;width:15px;height:3px;border-radius:3px;margin-left:5px;vertical-align:middle;background:#277b9c}
+.pfd-key.amber{background:#e8b63e}
+@keyframes pfdFlow{to{stroke-dashoffset:-100}}
+@media(max-width:720px){.ov-pfd{overflow-x:auto}.ov-pfd svg{min-width:720px}.pfd-legend{min-width:720px}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -417,6 +439,23 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
    <div class="ov-stage"><span class="ov-stage-icon">⚗</span><b>فرایند تولید</b><small>سبلان · لاوان</small><em class="ov-ok">پایدار</em></div><span class="ov-link">⟵</span>
    <div class="ov-stage"><span class="ov-stage-icon">▤</span><b>ذخیره‌سازی</b><small>مخازن · انبار</small><em class="ov-warn">پایش موجودی</em></div><span class="ov-link">⟵</span>
    <div class="ov-stage"><span class="ov-stage-icon">⇢</span><b>صادرات و فروش</b><small>SITCO · حمل</small><em class="ov-ok">در جریان</em></div>
+  </div>
+  <div class="ov-pfd" role="img" aria-label="شماتیک فرایندی مدیریتی از دریافت خوراک تا ذخیره‌سازی و بارگیری">
+   <div class="ov-pfd-head"><span>PROCESS FLOW DIAGRAM</span><span>نمای ساده‌شده زنجیره تولید · نمونه</span></div>
+   <svg viewBox="0 0 980 142" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="pfdPipe" x1="0" x2="1"><stop offset="0" stop-color="#1686b2"/><stop offset="1" stop-color="#e8b63e"/></linearGradient></defs>
+    <path class="pfd-main-pipe" d="M58 70H916"/>
+    <path class="pfd-flow-dash" d="M58 70H916"/>
+    <g class="pfd-equip pfd-feed"><rect x="28" y="49" width="62" height="42" rx="8"/><path d="M43 61h32M43 70h32M43 79h22"/><text x="59" y="111">خوراک گاز</text><text class="pfd-small" x="59" y="124">FEED</text></g>
+    <g class="pfd-equip"><rect x="172" y="34" width="66" height="72" rx="17"/><path d="M182 48h46M182 92h46M205 34v-9h16v9"/><text x="205" y="121">گوگردزدایی</text><text class="pfd-small" x="205" y="134">DESULFURIZATION</text></g>
+    <g class="pfd-equip pfd-warn"><rect x="326" y="27" width="76" height="86" rx="12"/><path d="M338 39v62M390 39v62M338 53h52M338 87h52"/><path d="M364 17v10M356 17h16"/><text x="364" y="127">ریفرمینگ</text><text class="pfd-small" x="364" y="139">REFORMING</text></g>
+    <g class="pfd-equip"><circle cx="526" cy="70" r="31"/><path d="M526 39v-10h18v10M510 70h32M526 54v32"/><text x="526" y="121">سنتز متانول</text><text class="pfd-small" x="526" y="134">SYNTHESIS</text></g>
+    <g class="pfd-equip"><rect x="674" y="35" width="60" height="70" rx="17"/><path d="M684 48h40M684 92h40M704 35V23h18"/><text x="704" y="121">تقطیر</text><text class="pfd-small" x="704" y="134">DISTILLATION</text></g>
+    <g class="pfd-equip pfd-storage"><rect x="836" y="43" width="36" height="55" rx="12"/><path d="M836 58h36M854 43V33"/><rect x="880" y="43" width="36" height="55" rx="12"/><path d="M880 58h36M898 43V33"/><text x="876" y="121">مخازن و بارگیری</text><text class="pfd-small" x="876" y="134">STORAGE</text></g>
+    <g class="pfd-instruments"><circle cx="126" cy="70" r="12"/><path d="M126 70l6-6"/><text x="126" y="28">P</text><circle cx="278" cy="70" r="12"/><path d="M278 70l-3-7"/><text x="278" y="28">T</text><circle cx="450" cy="70" r="12"/><path d="M450 70l5-6"/><text x="450" y="28">F</text><circle cx="612" cy="70" r="12"/><path d="M612 70l-5-5"/><text x="612" y="28">Q</text><circle cx="780" cy="70" r="12"/><path d="M780 70l4-7"/><text x="780" y="28">L</text></g>
+    <g class="pfd-valves"><path d="M148 62l8 8-8 8-8-8zM300 62l8 8-8 8-8-8zM474 62l8 8-8 8-8-8zM642 62l8 8-8 8-8-8zM808 62l8 8-8 8-8-8z"/></g>
+   </svg>
+   <div class="pfd-legend"><span><i class="pfd-key blue"></i>مسیر فرایند</span><span><i class="pfd-key amber"></i>نقطه پایش</span><span>ابزار دقیق: فشار · دما · دبی · کیفیت · سطح</span></div>
   </div>
   <div class="ov-flow-foot"><span>مسیر ارزش از خوراک تا تحویل محصول</span><span>اتصال برخط صنعتی: برقرار نیست · نسخه نمایشی</span></div>
  </div>
