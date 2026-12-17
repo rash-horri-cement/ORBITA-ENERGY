@@ -59,7 +59,7 @@ pip install -r requirements.txt
 python -m compileall -q app tests
 pytest -q
 ```
-GitHub Actions runs compilation and unit tests on backend changes. The current unit tests cover strict UUID normalization; database authorization and SQL access still require integration tests against PostgreSQL.
+GitHub Actions runs compilation and unit tests on backend changes. The CI workflow validates the OpenAPI YAML, initializes PostgreSQL 16 from the schema, applies the RBAC migration twice to verify re-application, and runs authorization unit tests. These checks do not replace a full API integration test suite or independent security review.
 
 ## Before production
 Configure real OIDC, secret management, TLS, rate limiting, structured audit logging, backup/restore, database migrations, monitoring, integration tests and an independent security review. Confirm the legal company/site hierarchy and role matrix with the holding. Connect OT data only through approved read-only historian/gateway infrastructure in a segmented OT/DMZ design. No production data or credentials belong in this repository.
