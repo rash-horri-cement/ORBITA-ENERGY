@@ -2095,10 +2095,10 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="pagehead"><div><h1>مرکز هوشمندی قابلیت اطمینان و نگهداری تجهیزات</h1><p>پایش سلامت دارایی‌ها، تحلیل خرابی، عملکرد تعمیرات و آمادگی تعمیرات اساسی در سطح هلدینگ</p></div><div class="date">Asset Reliability Intelligence · نسخه نمایشی</div></div>
  <div class="alert" style="margin-bottom:14px">تمام داده‌های تجهیز، ساعات کارکرد، خرابی‌ها، MTBF، MTTR، OEE و وضعیت دستورکارها نمونه و شبیه‌سازی‌شده‌اند. این صفحه به PLC، DCS، SCADA، حسگر وضعیت، CMMS یا سامانه واقعی تعمیرات متصل نیست. هیچ فرمان یا دستورکار واقعی از این صفحه صادر نمی‌شود.</div>
  <div class="rc-toolbar">
-  <select id="rcCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option></select>
+  <select id="relCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option></select>
   <select id="rcArea"><option value="all">همه نواحی</option><option>فرایندی</option><option>یوتیلیتی</option><option>برق و ابزار دقیق</option><option>بسته‌بندی و بارگیری</option></select>
   <select id="rcCriticality"><option value="all">همه کلاس‌ها</option><option>بحرانی</option><option>مهم</option><option>عمومی</option></select>
-  <input id="rcSearch" placeholder="جست‌وجوی تجهیز یا تگ..." />
+  <input id="relSearch" placeholder="جست‌وجوی تجهیز یا تگ..." />
   <button id="rcExport">خروجی CSV</button><button id="rcPrint">چاپ گزارش</button>
  </div>
  <div class="rc-grid">
@@ -2873,7 +2873,7 @@ const rows=[
 const fa=n=>Number(n).toLocaleString('fa-IR');
 const suppliers=[['تجهیز صنعت پارس',91],['پایا قطعه جنوب',84],['تأمین شیمی آریا',88],['کنترل‌گستر',79],['راهکار لجستیک',86]];
 let reviewed=new Set();
-function render(){const co=root.querySelector('#prcCompany').value,st=root.querySelector('#prcState').value,q=root.querySelector('#prcSearch').value.trim().toLowerCase();
+function render(){const co=root.querySelector('#prelCompany').value,st=root.querySelector('#prcState').value,q=root.querySelector('#prelSearch').value.trim().toLowerCase();
 const filtered=rows.filter(x=>(co==='all'||x.co===co)&&(st==='all'||x.state===st)&&[x.id,x.item,x.supplier,companies[x.co]].some(v=>v.toLowerCase().includes(q)));
 const counts=Object.fromEntries(Object.keys(states).map(k=>[k,rows.filter(x=>x.state===k).length]));
 root.querySelector('#prcOpen').textContent=fa(rows.filter(x=>x.state!=='approved').length+8);
@@ -2884,7 +2884,7 @@ root.querySelector('#prcLog').textContent='نمایش '+fa(filtered.length)+' پ
 root.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>{reviewed.add(b.dataset.review);render();root.querySelector('#prcLog').textContent='علامت بررسی نمایشی برای '+b.dataset.review+' ثبت شد؛ هیچ تأیید خرید یا تعهد قراردادی ایجاد نشده است.';}));
 }
 root.querySelector('#prcSuppliers').innerHTML=suppliers.map(x=>'<div class="prc-supplier"><strong>'+x[0]+'</strong><b>'+fa(x[1])+' / ۱۰۰</b><i><u style="width:'+x[1]+'%"></u></i></div>').join('');
-['#prcCompany','#prcState'].forEach(sel=>root.querySelector(sel).addEventListener('change',render));root.querySelector('#prcSearch').addEventListener('input',render);render();})();
+['#prelCompany','#prcState'].forEach(sel=>root.querySelector(sel).addEventListener('change',render));root.querySelector('#prelSearch').addEventListener('input',render);render();})();
 
 
 /* Finance dashboard: simulated data only, interactive selectors */
@@ -3309,7 +3309,7 @@ const deals=[
 {id:'RC-1405-026',company:'پتروشیمی سبلان',buyer:'خریدار منطقه‌ای ج',product:'متانول',value:150,status:'تسویه‌شده',due:'۱۴۰۵/۰۹/۲۰',invoice:150,paid:150,stage:5}
 ];
 const money=n=>Math.round(n).toLocaleString('fa-IR');const pct=n=>Math.round(n).toLocaleString('fa-IR')+'٪';
-function render(){const c=$('rcCompany').value,p=$('rcProduct').value,st=$('rcStatus').value,q=$('rcSearch').value.trim().toLowerCase();
+function render(){const c=$('relCompany').value,p=$('rcProduct').value,st=$('rcStatus').value,q=$('relSearch').value.trim().toLowerCase();
 const rows=deals.filter(d=>(c==='all'||d.company===c)&&(p==='all'||d.product===p)&&(st==='all'||d.status===st)&&(!q||(d.id+' '+d.buyer).toLowerCase().includes(q)));
 const sum=k=>rows.reduce((a,d)=>a+d[k],0),orders=sum('value'),contracts=rows.filter(d=>d.stage>=2).reduce((a,d)=>a+d.value,0),invoice=sum('invoice'),paid=sum('paid'),receivable=invoice-paid;
 $('rcOrders').textContent=money(orders);$('rcContracts').textContent=money(contracts);$('rcReceivable').textContent=money(receivable);$('rcCollection').textContent=pct(invoice?paid/invoice*100:0);
@@ -3322,7 +3322,7 @@ $('rcRows').innerHTML=rows.map(d=>'<tr><td>'+d.id+'</td><td>'+d.company+'</td><t
 $('rcDocChecks').innerHTML=['تطبیق سفارش و قرارداد','تأیید مقدار و کیفیت تحویل','تکمیل اسناد حمل و تحویل','صدور صورتحساب مطابق قرارداد','ثبت و تطبیق رسید بانکی'].map((x,i)=>'<div style="display:flex;gap:8px;align-items:center;padding:7px 0;font-size:11px"><span style="color:var(--amber)">●</span>'+x+' <span style="margin-right:auto;color:var(--muted)">کنترل نمونه '+(i+1)+'</span></div>').join('');
 $('rcPriorities').innerHTML=['تمرکز بر وصول مطالبات سررسیدشده و تطبیق صورتحساب با رسید بانکی','کنترل تعهدات تحویل و ظرفیت قابل تعهد پیش از امضای قرارداد','پایش حاشیه مشارکت پس از هزینه محصول، حمل، بیمه و هزینه‌های مالی','تفکیک درآمد تحقق‌یافته از سفارش، پیش‌فاکتور و قرارداد امضاشده'].map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.8">• '+x+'</div>').join('');
 }
-root.addEventListener('click',e=>{const b=e.target.closest('[data-rc-follow]');if(b){b.textContent='پیگیری ثبت شد';b.disabled=true;}});['rcCompany','rcProduct','rcStatus','rcSearch'].forEach(id=>$(id).addEventListener('input',render));render();})();
+root.addEventListener('click',e=>{const b=e.target.closest('[data-rc-follow]');if(b){b.textContent='پیگیری ثبت شد';b.disabled=true;}});['relCompany','rcProduct','rcStatus','relSearch'].forEach(id=>$(id).addEventListener('input',render));render();})();
 </script>
 <script id="orbita-bi-center-script">
 (()=>{const root=document.getElementById('bi-center');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
@@ -3565,10 +3565,10 @@ const work=[
 {id:'WO-1405-033',tag:'SB-B-110',type:'بازرسی پیشگیرانه',priority:'متوسط',owner:'تعمیرات ثابت',due:'۱۴۰۵/۱۰/۱۲',state:'برنامه‌ریزی‌شده'},
 {id:'WO-1405-034',tag:'SL-PK-009',type:'سرویس دوره‌ای',priority:'متوسط',owner:'تعمیرات بسته‌بندی',due:'۱۴۰۵/۱۰/۱۵',state:'برنامه‌ریزی‌شده'}
 ];
-const filtered=()=>assets.filter(x=>($('rcCompany').value==='all'||x.company===$('rcCompany').value)&&($('rcArea').value==='all'||x.area===$('rcArea').value)&&($('rcCriticality').value==='all'||x.critical===$('rcCriticality').value)&&((x.tag+' '+x.name).toLowerCase().includes($('rcSearch').value.trim().toLowerCase())));
+const filtered=()=>assets.filter(x=>($('relCompany').value==='all'||x.company===$('relCompany').value)&&($('rcArea').value==='all'||x.area===$('rcArea').value)&&($('rcCriticality').value==='all'||x.critical===$('rcCriticality').value)&&((x.tag+' '+x.name).toLowerCase().includes($('relSearch').value.trim().toLowerCase())));
 function render(){const a=filtered();$('rcAssets').innerHTML=a.map(x=>'<tr><td><b>'+x.tag+'</b></td><td>'+x.company+'<br><span class="rc-muted">'+x.area+'</span></td><td>'+x.name+'</td><td>'+x.critical+'</td><td>'+x.mtbf.toLocaleString('fa-IR')+' ساعت</td><td>'+x.mttr.toLocaleString('fa-IR')+' ساعت</td><td><span class="rc-pill '+(x.health==='پایدار'?'rc-good':x.health==='نیازمند توجه'?'rc-bad':'rc-warn')+'">'+x.health+'</span></td><td>'+x.maint+'</td></tr>').join('');$('rcCount').textContent='نمایش '+a.length+' تجهیز از '+assets.length+' دارایی نمونه';$('rcAttention').textContent=assets.filter(x=>x.health!=='پایدار').length;$('rcOpen').textContent=work.length;
 $('rcWork').innerHTML=work.map((x,i)=>'<tr><td>'+x.id+'</td><td>'+x.tag+'</td><td>'+x.type+'</td><td>'+x.priority+'</td><td>'+x.owner+'</td><td>'+x.due+'</td><td>'+x.state+'</td><td><button data-rc-review="'+i+'">ثبت بازبینی</button></td></tr>').join('')}
-['rcCompany','rcArea','rcCriticality','rcSearch'].forEach(id=>$(id).addEventListener('input',render));
+['relCompany','rcArea','rcCriticality','relSearch'].forEach(id=>$(id).addEventListener('input',render));
 $('rcWork').addEventListener('click',e=>{const b=e.target.closest('[data-rc-review]');if(!b)return;b.textContent='ثبت شد';b.disabled=true;$('rcLog').textContent='بازبینی نمایشی برای '+work[Number(b.dataset.rcReview)].id+' ثبت شد؛ در سامانه CMMS ذخیره نشده است.'});
 $('rcExport').addEventListener('click',()=>{const cols=['tag','company','area','name','critical','mtbf','mttr','health','maint'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-asset-reliability-demo.csv';a.click();URL.revokeObjectURL(a.href)});
 $('rcPrint').addEventListener('click',()=>window.print());render();
