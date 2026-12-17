@@ -49,7 +49,7 @@ CROSS JOIN (VALUES
 ('company_manager','assets:read'),('company_manager','energy:read'),('company_manager','maintenance:read'),
 ('company_manager','projects:read'),('company_manager','commerce:read'),('company_manager','people:read'),('company_manager','kpis:read'),
 ('operations','org:read'),('operations','production:read'),('operations','quality:read'),('operations','energy:read'),('operations','alerts:read'),('operations','assets:read'),
-('maintenance','org:read'),('maintenance','assets:read'),('maintenance:read','maintenance:read'),('maintenance','alerts:read'),
+('maintenance','org:read'),('maintenance','assets:read'),('maintenance','maintenance:read'),('maintenance','alerts:read'),
 ('commerce','org:read'),('commerce','commerce:read'),('commerce','kpis:read'),
 ('people_analyst','org:read'),('people_analyst','people:read'),
 ('auditor','org:read'),('auditor','kpis:read'),('auditor','alerts:read')
