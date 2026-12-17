@@ -189,6 +189,33 @@ def assets(
     ))
 
 
+@app.get("/api/v1/assets/fmea", tags=["Assets"])
+def asset_fmea(company_id: str | None = None, asset_id: UUID | None = None,
+    action_status: str | None = None,
+    principal: dict = Depends(require_scope("assets:read")),
+    limit: int = Query(50, ge=1, le=500)):
+    if action_status and action_status not in {"identified","planned","in_progress","implemented","verified","accepted"}:
+        raise HTTPException(status_code=400, detail="Invalid action_status")
+    scope = _scope(principal, "assets:read", company_id)
+    return _collection(_query(
+        """SELECT f.id,f.fmea_code,s.company_id,s.id AS site_id,u.id AS unit_id,
+        f.asset_id,a.asset_tag,a.name AS asset_name,f.failure_mode,f.failure_effect,
+        f.potential_cause,f.existing_controls,f.severity,f.occurrence,f.detection,f.rpn,
+        f.recommended_action,f.owner_role,f.target_date,f.action_status,
+        f.residual_severity,f.residual_occurrence,f.residual_detection,f.residual_rpn,
+        f.approved_by,f.record_status,f.source_system
+        FROM asset_fmea f JOIN assets a ON a.id=f.asset_id
+        JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
+        WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:asset_id AS uuid) IS NULL OR f.asset_id=CAST(:asset_id AS uuid))
+        AND (CAST(:action_status AS text) IS NULL OR f.action_status=:action_status)
+        AND f.record_status='validated'
+        ORDER BY f.rpn DESC,f.target_date NULLS LAST LIMIT :limit""",
+        _site_params(scope,limit,asset_id=asset_id,action_status=action_status),
+    ))
+
+
 @app.get("/api/v1/assets/reliability/analysis", tags=["Assets"])
 def asset_reliability_analysis(
     company_id: str | None = None,
