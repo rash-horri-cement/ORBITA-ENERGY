@@ -365,6 +365,6 @@ function exportAlerts(){
 }
 document.getElementById('alertSearch')?.addEventListener('input',filterAlerts);
 document.getElementById('alertPriority')?.addEventListener('change',filterAlerts);
-function exportExecutiveReport(){const rows=[...document.querySelectorAll('#executiveTable tr')];const csv=rows.map(r=>[...r.cells].map(c=>'\"'+c.innerText.replace(/\"/g,'\"\"').replace(/\\s+/g,' ').trim()+'\"').join(',')).join('\\r\\n');const blob=new Blob(['\\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ORBITA-ENERGY-executive-report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+function exportExecutiveReport(){const rows=[...document.querySelectorAll('#executiveTable tr')];const csv=rows.map(r=>[...r.cells].map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\s+/g,' ').trim()+'"').join(',')).join('\r\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ORBITA-ENERGY-executive-report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
 document.getElementById('execPeriod')?.addEventListener('change',e=>{document.getElementById('execPeriodNote').textContent='دوره گزارش: '+e.target.value+' · داده‌های نمونه تا ۱۴۰۵/۰۹/۲۰';});
 </script></body></html>
