@@ -194,7 +194,7 @@ def asset_failures(
     company_id: str | None = None,
     failure_status: str | None = None,
     severity: str | None = None,
-    asset_id: str | None = None,
+    asset_id: UUID | None = None,
     principal: dict = Depends(require_scope("assets:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
