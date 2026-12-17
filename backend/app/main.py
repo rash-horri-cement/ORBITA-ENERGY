@@ -127,7 +127,7 @@ def sites(
     return _collection(_query(
         """SELECT id,company_id,code,name,country_code,timezone,is_active FROM sites
         WHERE (id=ANY(CAST(:site_ids AS uuid[])) OR company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         ORDER BY code LIMIT :limit""",
         params,
     ))
@@ -146,7 +146,7 @@ def production_records(
         FROM production_records pr JOIN units u ON u.id=pr.unit_id
         JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
         ORDER BY pr.period_start DESC LIMIT :limit""",
         _site_params(scope, limit),
     ))
@@ -165,7 +165,7 @@ def quality_results(
         FROM quality_results qr JOIN production_records pr ON pr.id=qr.production_record_id
         JOIN units u ON u.id=pr.unit_id JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
         ORDER BY qr.sampled_at DESC LIMIT :limit""",
         _site_params(scope, limit),
     ))
@@ -183,7 +183,7 @@ def assets(
         a.asset_class,a.criticality,a.status FROM assets a
         JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
         ORDER BY a.criticality DESC,a.asset_tag LIMIT :limit""",
         _site_params(scope, limit),
     ))
@@ -202,7 +202,7 @@ def energy_readings(
         FROM energy_readings er JOIN units u ON u.id=er.unit_id
         JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
         ORDER BY er.period_start DESC LIMIT :limit""",
         _site_params(scope, limit),
     ))
@@ -221,7 +221,7 @@ def work_orders(
         FROM work_orders wo JOIN assets a ON a.id=wo.asset_id
         JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
         ORDER BY wo.planned_start DESC NULLS LAST LIMIT :limit""",
         _site_params(scope, limit),
     ))
@@ -238,7 +238,7 @@ def projects(
         """SELECT id,company_id,project_code,name,status,planned_progress,actual_progress,
         planned_start,planned_finish,owner_role FROM projects
         WHERE company_id=ANY(CAST(:wide_ids AS uuid[]))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         ORDER BY planned_finish NULLS LAST LIMIT :limit""",
         _company_params(scope, limit),
     ))
@@ -255,7 +255,7 @@ def shipments(
         """SELECT id,company_id,shipment_code,product_id,destination_country,quantity,
         unit_code,incoterm,planned_departure,actual_departure,status FROM shipments
         WHERE company_id=ANY(CAST(:wide_ids AS uuid[]))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         ORDER BY planned_departure DESC NULLS LAST LIMIT :limit""",
         _company_params(scope, limit),
     ))
@@ -278,7 +278,7 @@ def alerts(
         """SELECT id,company_id,site_id,unit_id,asset_id,alert_code,severity,status,title,occurred_at
         FROM alerts WHERE
         ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR company_id=ANY(CAST(:wide_ids AS uuid[])))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         AND (:severity IS NULL OR severity=:severity)
         AND (:status IS NULL OR status=:status)
         ORDER BY occurred_at DESC LIMIT :limit""",
@@ -300,7 +300,7 @@ def kpi_observations(
         FROM kpi_observations WHERE
         ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR
          (site_id IS NULL AND company_id=ANY(CAST(:wide_ids AS uuid[]))))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         AND kpi_code=:kpi_code ORDER BY period_start DESC LIMIT :limit""",
         _site_params(scope, limit, kpi_code=kpi_code),
     ))
@@ -318,7 +318,7 @@ def workforce_summary(
         planned_headcount,present_headcount,open_requests FROM workforce_observations
         WHERE ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR
         (site_id IS NULL AND company_id=ANY(CAST(:wide_ids AS uuid[]))))
-        AND (:selected IS NULL OR company_id=CAST(:selected AS uuid))
+        AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
         ORDER BY period_start DESC LIMIT :limit""",
         _site_params(scope, limit),
     ))
