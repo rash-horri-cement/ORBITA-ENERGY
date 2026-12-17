@@ -65,6 +65,8 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/003_alert_lifecycle.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/004_asset_reliability.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/004_asset_reliability.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/005_maintenance_plans.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/005_maintenance_plans.sql
       - name: Verify API database role is read-only
         env:
           PGPASSWORD: test
