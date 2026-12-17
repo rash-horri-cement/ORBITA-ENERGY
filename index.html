@@ -342,6 +342,16 @@ const labels={overview:'نمای کلان هلدینگ',companies:'شرکت‌ه
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const sidebar=document.getElementById('sidebar');
+const menuButton=document.getElementById('menu');
+document.addEventListener('click',event=>{
+ if(!sidebar.classList.contains('open')) return;
+ if(sidebar.contains(event.target)||menuButton.contains(event.target)) return;
+ sidebar.classList.remove('open');
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape') sidebar.classList.remove('open');
+});
 const companyData=[
 {key:'سبلان',title:'شرکت صنعتی پتروشیمی سبلان',desc:'پنل صنعتی زنجیره تولید متانول',kpis:[['تحقق برنامه تولید','۹۶٪'],['آمادگی تجهیزات','۹۸٪'],['کیفیت محصول','۹۹.۲٪']],modules:[['خوراک و یوتیلیتی','گاز طبیعی، آب، برق، بخار و تراز مصرف'],['فرایند تولید','ریفرمینگ، گاز سنتز، سنتز متانول و تقطیر'],['آزمایشگاه و کیفیت','نتایج آزمون، مشخصات محصول و عدم انطباق'],['مخازن و بارگیری','موجودی مخازن، برنامه بارگیری و ارسال'],['تعمیرات و قابلیت اطمینان','دستورکارها، توقفات، MTBF و MTTR'],['انرژی و بهره‌وری','مصرف ویژه، خط مبنا و انحراف انرژی']]},
 {key:'سیراف',title:'سیراف انرژی',desc:'پنل پروژه، اجرا و آمادگی راه‌اندازی',kpis:[['پیشرفت کل پروژه','۷۴٪'],['بسته‌های فعال','۱۲'],['ریسک زمان‌بندی','متوسط']],modules:[['مهندسی','مدارک مهندسی، گردش بازبینی و تأیید'],['تدارکات و خرید','درخواست خرید، سفارش و تحویل تجهیزات'],['ساخت و اجرا','پیشرفت پیمانکاران و بسته‌های کاری'],['زمان‌بندی','برنامه مبنا، مسیر بحرانی و تأخیر'],['مدیریت هزینه','بودجه، تعهدات و پیش‌بینی هزینه'],['راه‌اندازی','آمادگی سیستم‌ها، تست و تحویل']]},
