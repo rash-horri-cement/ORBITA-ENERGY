@@ -625,6 +625,22 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 .ov-logistics-foot{display:flex;justify-content:space-between;gap:5px;font-size:8px;color:#718796;border-top:1px solid #edf2f5;padding-top:8px}
 @media(max-width:1100px){.overview-visual-suite{grid-template-columns:1fr 1fr}.ov-process-card{grid-column:1/-1}}
 @media(max-width:700px){.overview-visual-suite{grid-template-columns:1fr}.ov-process-card{grid-column:auto}.ov-flow{gap:3px}.ov-stage{grid-template-columns:25px 1fr;padding:7px 5px;column-gap:5px}.ov-stage-icon{width:24px;height:26px;font-size:15px}.ov-stage b{font-size:8px}.ov-stage small,.ov-stage em{font-size:7px}.ov-link{font-size:12px}.ov-flow-foot{font-size:7px}}
+
+/* Selectable process units and instrument detail panel */
+.sablan-unit-detail{margin-top:5px;border:1px solid #dce8ee;border-radius:12px;padding:14px;background:linear-gradient(135deg,#f8fbfc,#fff)}
+.sablan-unit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sablan-unit-heading small{font-size:8px;letter-spacing:1px;color:#1686b2;font-weight:800}
+.sablan-unit-heading h4{font-size:13px;margin:4px 0;color:#173f59}
+.sablan-unit-heading p{font-size:9px;color:#718796;margin:0}
+.sablan-instruments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.sablan-instruments>div{border:1px solid #e4edf1;border-radius:9px;background:#fff;padding:10px;min-width:0}
+.sablan-instruments small,.sablan-instruments span{display:block;font-size:8px;color:#718796}
+.sablan-instruments b{display:block;font-size:17px;color:#17445f;margin:6px 0 3px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.sablan-instruments em{font-size:9px;font-style:normal;color:#8295a1}
+.sablan-detail-note{font-size:8px;color:#8a713d;margin-top:10px}
+.process-node{cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+.process-node:hover,.process-node:focus-visible,.process-node.selected{border-color:#1686b2;box-shadow:0 0 0 2px #1686b21c;outline:none;transform:translateY(-2px)}
+@media(max-width:620px){.sablan-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}.sablan-unit-heading{align-items:flex-start}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
@@ -770,7 +786,17 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="process-link">←</div>
 <div class="process-node"><span class="process-index">۰۷</span><b>ذخیره‌سازی و بارگیری</b><small>مخازن و ارسال محصول</small><span class="status">● پایدار</span></div>
 </div>
-<div class="process-foot"><span><i class="dot"></i> پایدار</span><span>🟠 تحت پایش</span><span>🔴 توقف / خارج از سرویس</span></div>
+<div class="process-foot"><span><i class="dot"></i> پایدار</span><span>🟠 تحت پایش</span><span>🔴 توقف / خارج از سرویس</span><span>برای مشاهده جزئیات، هر واحد را انتخاب کنید.</span></div>
+<div class="sablan-unit-detail" id="sablanUnitDetail" aria-live="polite">
+ <div class="sablan-unit-heading"><div><small>PROCESS UNIT · DEMO TELEMETRY</small><h4 id="sablanUnitTitle">دریافت خوراک گاز</h4><p id="sablanUnitDescription">نمایش جزئیات واحد انتخاب‌شده</p></div><span class="status" id="sablanUnitStatus">● پایدار</span></div>
+ <div class="sablan-instruments" id="sablanInstrumentGrid">
+  <div><small>فشار ورودی</small><b>۴۲.۶ <em>bar</em></b><span>نمونه شبیه‌سازی‌شده</span></div>
+  <div><small>دمای فرایند</small><b>۳۸.۴ <em>°C</em></b><span>نمونه شبیه‌سازی‌شده</span></div>
+  <div><small>دبی خوراک</small><b>۲۸,۴۰۰ <em>Nm³/h</em></b><span>نمونه شبیه‌سازی‌شده</span></div>
+  <div><small>وضعیت سیگنال</small><b>Normal</b><span>صرفاً نمایشی</span></div>
+ </div>
+ <div class="sablan-detail-note">مقادیر این پنل فرضی‌اند؛ هیچ اتصال یا فرمانی به تجهیزات واقعی وجود ندارد.</div>
+</div>
 </div>
 <div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
@@ -1170,4 +1196,23 @@ function updateMonitorClock(){const el=document.getElementById('monitorClock');i
 updateMonitorClock();window.setInterval(updateMonitorClock,1000);
 updateHistoricalTrends('30');
 updateCompanyComparison('plan');
+
+// Interactive Sablan process-unit detail selector. All telemetry below is simulated.
+(()=>{
+ const units=[
+  {name:'دریافت خوراک گاز',desc:'پایش دریافت، اندازه‌گیری و شرایط ورودی خوراک',status:'پایدار',vals:[['فشار ورودی','۴۲.۶','bar'],['دمای خوراک','۳۸.۴','°C'],['دبی خوراک','۲۸,۴۰۰','Nm³/h'],['کیفیت سیگنال','Normal','']]},
+  {name:'گوگردزدایی',desc:'نمایش وضعیت آماده‌سازی خوراک و کیفیت خروجی',status:'پایدار',vals:[['فشار خروجی','۴۰.۸','bar'],['دمای بستر','۳۶۵','°C'],['افت فشار','۰.۱۸','bar'],['کیفیت سیگنال','Normal','']]},
+  {name:'ریفرمینگ',desc:'پایش نمایشی بخش تولید گاز سنتز',status:'پایدار',vals:[['دمای فرایند','۸۷۲','°C'],['فشار هدر','۳۸.۲','bar'],['نسبت بخار به کربن','۲.۹','—'],['کیفیت سیگنال','Normal','']]},
+  {name:'تراکم گاز سنتز',desc:'واحد منتخب برای پایش بیشتر؛ داده‌ها فرضی هستند',status:'تحت پایش',vals:[['فشار دهش','۷۸.۴','bar'],['دمای یاتاقان','۷۶.۲','°C'],['ارتعاش کلی','۴.۸','mm/s'],['کیفیت سیگنال','Watch','']]},
+  {name:'سنتز متانول',desc:'پایش نمایشی راکتور و گردش گاز سنتز',status:'پایدار',vals:[['دمای راکتور','۲۴۸','°C'],['فشار راکتور','۷۶.۸','bar'],['نرخ گردش','۱۱۸,۰۰۰','Nm³/h'],['کیفیت سیگنال','Normal','']]},
+  {name:'تقطیر',desc:'نمایش شاخص‌های نمونه خالص‌سازی محصول',status:'پایدار',vals:[['دمای بالاسری','۶۴.۵','°C'],['دمای ته‌برج','۱۰۱.۲','°C'],['خلوص محصول','۹۹.۸۵','%'],['کیفیت سیگنال','Normal','']]},
+  {name:'ذخیره‌سازی و بارگیری',desc:'نمایش نمونه وضعیت مخازن و ارسال محصول',status:'پایدار',vals:[['سطح مخزن A','۷۲','%'],['سطح مخزن B','۶۴','%'],['بارگیری روزانه','۱,۲۶۰','تن'],['کیفیت سیگنال','Normal','']]}
+ ];
+ const nodes=[...document.querySelectorAll('#sablan .process-node')];
+ const title=document.getElementById('sablanUnitTitle'),desc=document.getElementById('sablanUnitDescription'),status=document.getElementById('sablanUnitStatus'),grid=document.getElementById('sablanInstrumentGrid');
+ if(!nodes.length||!title||!grid)return;
+ nodes.forEach((node,i)=>{node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label','نمایش جزئیات '+units[i].name);node.addEventListener('click',()=>select(i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});});
+ function select(i){const u=units[i];nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
+ select(0);
+})();
 </script></body></html>
