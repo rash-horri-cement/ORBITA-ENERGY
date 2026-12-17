@@ -136,9 +136,13 @@ def sites(
 @app.get("/api/v1/production/records", tags=["Operations"])
 def production_records(
     company_id: str | None = None,
+    from_ts: Annotated[datetime | None, Query(alias="from")] = None,
+    to_ts: Annotated[datetime | None, Query(alias="to")] = None,
     principal: dict = Depends(require_scope("production:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
+    if from_ts and to_ts and from_ts > to_ts:
+        raise HTTPException(status_code=400, detail="'from' must be earlier than or equal to 'to'")
     scope = _scope(principal, "production:read", company_id)
     return _collection(_query(
         """SELECT pr.id,s.company_id,s.id AS site_id,pr.unit_id,pr.product_id,
@@ -147,8 +151,10 @@ def production_records(
         JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
         AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:from_ts AS timestamptz) IS NULL OR pr.period_start >= CAST(:from_ts AS timestamptz))
+        AND (CAST(:to_ts AS timestamptz) IS NULL OR pr.period_end <= CAST(:to_ts AS timestamptz))
         ORDER BY pr.period_start DESC LIMIT :limit""",
-        _site_params(scope, limit),
+        _site_params(scope, limit, from_ts=from_ts, to_ts=to_ts),
     ))
 
 
@@ -297,9 +303,13 @@ def asset_failures(
 @app.get("/api/v1/energy/readings", tags=["Energy"])
 def energy_readings(
     company_id: str | None = None,
+    from_ts: Annotated[datetime | None, Query(alias="from")] = None,
+    to_ts: Annotated[datetime | None, Query(alias="to")] = None,
     principal: dict = Depends(require_scope("energy:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
+    if from_ts and to_ts and from_ts > to_ts:
+        raise HTTPException(status_code=400, detail="'from' must be earlier than or equal to 'to'")
     scope = _scope(principal, "energy:read", company_id)
     return _collection(_query(
         """SELECT er.id,s.company_id,s.id AS site_id,er.unit_id,er.asset_id,er.carrier_code,
@@ -308,8 +318,10 @@ def energy_readings(
         JOIN sites s ON s.id=u.site_id
         WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
         AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:from_ts AS timestamptz) IS NULL OR er.period_start >= CAST(:from_ts AS timestamptz))
+        AND (CAST(:to_ts AS timestamptz) IS NULL OR er.period_end <= CAST(:to_ts AS timestamptz))
         ORDER BY er.period_start DESC LIMIT :limit""",
-        _site_params(scope, limit),
+        _site_params(scope, limit, from_ts=from_ts, to_ts=to_ts),
     ))
 
 
