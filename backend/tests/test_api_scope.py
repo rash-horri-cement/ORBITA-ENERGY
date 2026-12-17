@@ -188,3 +188,39 @@ def test_kpi_observations_reject_reversed_time_window(monkeypatch):
             from_ts=start, to_ts=end, principal=principal(), limit=100,
         )
     assert error.value.status_code == 400
+
+
+@pytest.mark.parametrize("endpoint,permission,table_alias", [
+    (main.production_records, "production:read", "pr"),
+    (main.energy_readings, "energy:read", "er"),
+])
+def test_operational_series_apply_time_window_filters(monkeypatch, endpoint, permission, table_alias):
+    from datetime import datetime, timezone
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    end = datetime(2026, 1, 31, tzinfo=timezone.utc)
+    endpoint(company_id=COMPANY_A, from_ts=start, to_ts=end, principal=principal(), limit=40)
+    assert captured["params"]["from_ts"] == start
+    assert captured["params"]["to_ts"] == end
+    assert f"{table_alias}.period_start >= CAST(:from_ts AS timestamptz)" in captured["sql"]
+    assert f"{table_alias}.period_end <= CAST(:to_ts AS timestamptz)" in captured["sql"]
+
+
+@pytest.mark.parametrize("endpoint", [main.production_records, main.energy_readings])
+def test_operational_series_reject_reversed_time_window(monkeypatch, endpoint):
+    from datetime import datetime, timezone
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    with pytest.raises(HTTPException) as error:
+        endpoint(
+            company_id=COMPANY_A,
+            from_ts=datetime(2026, 2, 1, tzinfo=timezone.utc),
+            to_ts=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            principal=principal(), limit=40,
+        )
+    assert error.value.status_code == 400
