@@ -14,6 +14,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql+psycopg://test:test@127.0.0.1:5432/orbita_test
+      OIDC_ISSUER: https://issuer.test/
+      OIDC_AUDIENCE: orbita-energy-api
+      OIDC_JWKS_URL: https://issuer.test/.well-known/jwks.json
     defaults:
       run:
         working-directory: backend
