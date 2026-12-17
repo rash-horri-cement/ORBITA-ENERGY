@@ -121,6 +121,7 @@ def test_site_user_cannot_read_company_level_shipments(monkeypatch):
 
 @pytest.mark.parametrize("endpoint,permission,site_predicate", [
     (main.assets, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
+    (main.asset_reliability_analysis, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.asset_failures, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.energy_readings, "energy:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.maintenance_plans, "maintenance:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
