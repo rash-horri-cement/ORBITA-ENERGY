@@ -1018,6 +1018,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="utilitiescenter"><span class="ico">ϟ</span>مدیریت انرژی و یوتیلیتی</button>
 <button data-page="reliabilitycenter"><span class="ico">⚙</span>قابلیت اطمینان و نگهداری تجهیزات</button>
 <button data-page="crisiscenter"><span class="ico">⚠</span>مدیریت بحران و فرماندهی رخداد</button>
 <button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
@@ -2018,7 +2019,58 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 
 
 
-<section class="section" id="reliabilitycenter">
+
+<section class="section" id="utilitiescenter">
+<style>
+#utilitiescenter .uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+#utilitiescenter .uc-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+#utilitiescenter .uc-muted{color:var(--muted);font-size:12px}
+#utilitiescenter .uc-value{font-size:27px;font-weight:850;color:var(--deep);margin:7px 0}
+#utilitiescenter .uc-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#utilitiescenter select,#utilitiescenter input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:145px}
+#utilitiescenter .uc-panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;overflow:auto}
+#utilitiescenter .uc-bars{display:grid;gap:12px;min-width:280px}
+#utilitiescenter .uc-barrow{display:grid;grid-template-columns:130px 1fr 95px;align-items:center;gap:10px;font-size:12px}
+#utilitiescenter .uc-track{height:13px;border-radius:20px;background:var(--line);overflow:hidden}
+#utilitiescenter .uc-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#d79a2b,#f0c66b)}
+#utilitiescenter table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+#utilitiescenter th,#utilitiescenter td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+#utilitiescenter .uc-actions{display:flex;gap:8px;flex-wrap:wrap}
+#utilitiescenter button{border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;background:var(--surface);color:var(--text)}
+#utilitiescenter .uc-tag{color:#b7791f;font-weight:700}
+</style>
+<div class="section-head"><div><div class="eyebrow">ENERGY & UTILITIES INTELLIGENCE</div><h2>مرکز مدیریت انرژی و یوتیلیتی هلدینگ</h2><p class="uc-muted">تراز انرژی، مصرف حامل‌ها، شدت انرژی و پایش خدمات زیرساختی شرکت‌های گروه</p></div><div class="uc-actions"><button id="ucCsv">خروجی CSV</button><button id="ucPrint">چاپ گزارش</button></div></div>
+<div class="uc-toolbar">
+<select id="ucCompany"><option value="all">تمام شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option></select>
+<select id="ucUtility"><option value="all">تمام حامل‌ها</option><option value="برق">برق</option><option value="گاز طبیعی">گاز طبیعی</option><option value="بخار">بخار</option><option value="آب">آب</option><option value="هوای فشرده">هوای فشرده</option></select>
+<select id="ucPeriod"><option value="month">ماه جاری (نمایشی)</option><option value="week">۷ روز اخیر (نمایشی)</option><option value="day">امروز (نمایشی)</option></select>
+<input id="ucSearch" placeholder="جست‌وجوی شرکت یا حامل"/>
+</div>
+<div class="uc-grid" id="ucKpis">
+<div class="uc-card"><div class="uc-muted">مصرف برق</div><div class="uc-value">۴۲٫۸ <small>GWh</small></div><div class="uc-muted">داده نمونه ماهانه</div></div>
+<div class="uc-card"><div class="uc-muted">گاز طبیعی</div><div class="uc-value">۱۸٫۶ <small>میلیون Nm³</small></div><div class="uc-muted">داده نمونه ماهانه</div></div>
+<div class="uc-card"><div class="uc-muted">بخار مصرفی</div><div class="uc-value">۳۲۴ <small>هزار تن</small></div><div class="uc-muted">تجمیع شبیه‌سازی‌شده</div></div>
+<div class="uc-card"><div class="uc-muted">آب صنعتی</div><div class="uc-value">۱٫۲۸ <small>میلیون m³</small></div><div class="uc-muted">تجمیع شبیه‌سازی‌شده</div></div>
+<div class="uc-card"><div class="uc-muted">شدت انرژی</div><div class="uc-value">۱٫۸۴</div><div class="uc-muted">GJ به ازای تن محصول</div></div>
+<div class="uc-card"><div class="uc-muted">دسترس‌پذیری یوتیلیتی</div><div class="uc-value">۹۸٫۲٪</div><div class="uc-muted">شاخص نمونه</div></div>
+</div>
+<div class="uc-grid">
+<div class="uc-panel" style="grid-column:span 2"><h3>مقایسه مصرف حامل‌ها</h3><div class="uc-bars" id="ucBars"></div></div>
+<div class="uc-panel"><h3>نمای ترکیب مصرف</h3><div id="ucMix" class="uc-bars"></div><p class="uc-muted">مقادیر در مقیاس شاخصی برای مقایسه تصویری؛ واحدهای واقعی در جدول تراز درج شده‌اند.</p></div>
+</div>
+<div class="uc-panel"><h3>تراز یوتیلیتی شرکت‌ها</h3><table><thead><tr><th>شرکت</th><th>حامل</th><th>ورودی</th><th>مصرف ثبت‌شده</th><th>اختلاف برآوردی</th><th>واحد</th><th>وضعیت داده</th></tr></thead><tbody id="ucTable"></tbody></table></div>
+<div class="uc-grid">
+<div class="uc-panel"><h3>پروفایل بار و تقاضا</h3><div class="uc-bars" id="ucLoad"></div><p class="uc-muted">نمایه بار نمونه؛ برای تحلیل پیک واقعی به داده کنتورهای معتبر نیاز است.</p></div>
+<div class="uc-panel"><h3>فرصت‌های بهبود بهره‌وری</h3><table><tbody>
+<tr><td>بررسی تله‌های بخار و اتلاف شبکه</td><td class="uc-tag">اولویت بالا</td></tr>
+<tr><td>پایش نشتی شبکه هوای فشرده</td><td>اولویت متوسط</td></tr>
+<tr><td>ارزیابی بازیافت حرارت اتلافی</td><td>مطالعه امکان‌سنجی</td></tr>
+<tr><td>تحلیل راندمان موتورهای الکتریکی</td><td>اولویت متوسط</td></tr>
+</tbody></table></div>
+</div>
+<div class="uc-panel"><h3>یادداشت مدیریتی</h3><p>برای مقایسه منصفانه، شدت مصرف باید بر مبنای تولید قابل‌فروش، ترکیب محصول، ساعات کارکرد و شرایط محیطی نرمال‌سازی شود. اختلاف تراز در این نسخه صرفاً شاخص نمایشی است و نباید مبنای تسویه یا تصمیم عملیاتی قرار گیرد.</p><p class="uc-muted">تمام اعداد این مرکز ساختگی و نمایشی هستند؛ هیچ اتصال به کنتور، EMS، شرکت‌های خدمات‌رسان، صورتحساب، PLC، DCS، SCADA یا سامانه کنترل وجود ندارد. این صفحه فقط برای نمایش و تحلیل نمونه است و هیچ فرمان کنترلی صادر نمی‌کند.</p></div>
+</section>
+\n<section class="section" id="reliabilitycenter">
  <style>
  #reliabilitycenter .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:14px 0}
  #reliabilitycenter .rc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
@@ -2338,7 +2390,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3441,4 +3493,41 @@ $('rcPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
 
-</body></html>
+
+<script id="orbita-utilitiescenter-script">
+(()=>{
+const root=document.getElementById('utilitiescenter');if(!root)return;
+const rows=[
+{company:'پتروشیمی سبلان',utility:'برق',input:18.2,use:17.1,unit:'GWh'},
+{company:'پتروشیمی سبلان',utility:'گاز طبیعی',input:8.1,use:7.8,unit:'میلیون Nm³'},
+{company:'پتروشیمی سبلان',utility:'بخار',input:142,use:136,unit:'هزار تن'},
+{company:'پتروشیمی سبلان',utility:'آب',input:510,use:472,unit:'هزار m³'},
+{company:'سیراف انرژی',utility:'برق',input:13.6,use:12.9,unit:'GWh'},
+{company:'سیراف انرژی',utility:'گاز طبیعی',input:5.7,use:5.5,unit:'میلیون Nm³'},
+{company:'سیراف انرژی',utility:'بخار',input:96,use:91,unit:'هزار تن'},
+{company:'سیراف انرژی',utility:'هوای فشرده',input:82,use:77,unit:'هزار Nm³'},
+{company:'شیمیایی لاوان',utility:'برق',input:11,use:10.4,unit:'GWh'},
+{company:'شیمیایی لاوان',utility:'گاز طبیعی',input:4.8,use:4.6,unit:'میلیون Nm³'},
+{company:'شیمیایی لاوان',utility:'بخار',input:86,use:81,unit:'هزار تن'},
+{company:'شیمیایی لاوان',utility:'آب',input:260,use:239,unit:'هزار m³'}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1});
+function filtered(){const co=$('ucCompany').value,u=$('ucUtility').value,s=$('ucSearch').value.trim();return rows.filter(r=>(co==='all'||r.company===co)&&(u==='all'||r.utility===u)&&(!s||(r.company+' '+r.utility).includes(s)));}
+function render(){
+const data=filtered(),utilities=['برق','گاز طبیعی','بخار','آب','هوای فشرده'];
+$('ucTable').innerHTML=data.map(r=>'<tr><td>'+r.company+'</td><td>'+r.utility+'</td><td>'+fmt(r.input)+'</td><td>'+fmt(r.use)+'</td><td>'+fmt(r.input-r.use)+'</td><td>'+r.unit+'</td><td><span class="uc-tag">شبیه‌سازی</span></td></tr>').join('')||'<tr><td colspan="7">موردی مطابق فیلترها یافت نشد.</td></tr>';
+const sums=utilities.map(u=>({u,v:data.filter(x=>x.utility===u).reduce((a,x)=>a+x.use,0)})).filter(x=>x.v);
+const max=Math.max(1,...sums.map(x=>x.v));
+$('ucBars').innerHTML=sums.map(x=>'<div class="uc-barrow"><span>'+x.u+'</span><div class="uc-track"><div class="uc-fill" style="width:'+(x.v/max*100)+'%"></div></div><b>'+fmt(x.v)+'</b></div>').join('')||'داده‌ای موجود نیست';
+const mix=sums.map(x=>({u:x.u,v:x.v}));const total=mix.reduce((a,x)=>a+x.v,0)||1;
+$('ucMix').innerHTML=mix.map(x=>'<div class="uc-barrow"><span>'+x.u+'</span><div class="uc-track"><div class="uc-fill" style="width:'+(x.v/total*100)+'%"></div></div><b>'+fmt(x.v/total*100)+'٪</b></div>').join('')||'داده‌ای موجود نیست';
+const loads=[{t:'۰۶ تا ۰۹',v:68},{t:'۰۹ تا ۱۲',v:88},{t:'۱۲ تا ۱۵',v:94},{t:'۱۵ تا ۱۸',v:81},{t:'۱۸ تا ۲۱',v:72},{t:'۲۱ تا ۲۴',v:54}];
+$('ucLoad').innerHTML=loads.map(x=>'<div class="uc-barrow"><span>'+x.t+'</span><div class="uc-track"><div class="uc-fill" style="width:'+x.v+'%"></div></div><b>'+x.v+'٪</b></div>').join('');
+}
+['ucCompany','ucUtility','ucSearch','ucPeriod'].forEach(id=>$(id).addEventListener('input',render));
+$('ucCsv').addEventListener('click',()=>{const cols=['company','utility','input','use','unit'];const csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-utilities-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+$('ucPrint').addEventListener('click',()=>window.print());render();
+})();
+</script>
+\n</body></html>
