@@ -18,6 +18,7 @@
 - کاتالوگ شاخص‌ها، قرارداد داده و حاکمیت KPI: [docs/KPI-DATA-GOVERNANCE.md](docs/KPI-DATA-GOVERNANCE.md)
 - مدل برنامه‌ریزی نگهداری پیشگیرانه و وضعیت سررسید PM: [docs/MAINTENANCE-PLANNING.md](docs/MAINTENANCE-PLANNING.md)
 - مهاجرت ثبت برنامه‌های PM: [database/migrations/005_maintenance_plans.sql](database/migrations/005_maintenance_plans.sql)
+- مدل FMEA دارایی‌ها، امتیازدهی S/O/D و پیگیری اقدامات اصلاحی: [مستند مدل](docs/ASSET-RELIABILITY-MODEL.md) و [مهاجرت ۰۰۶](database/migrations/006_asset_fmea.sql).
 - تحلیل مقایسه‌ای خرابی‌ها، توقفات و شاخص غربالگری دارایی‌ها در [مدل قابلیت اطمینان](docs/ASSET-RELIABILITY-MODEL.md).
 - مدل قابلیت اطمینان دارایی، تاریخچه خرابی، توقفات و تعاریف MTBF/MTTR: [docs/ASSET-RELIABILITY-MODEL.md](docs/ASSET-RELIABILITY-MODEL.md)
 - مهاجرت تاریخچه خرابی دارایی‌ها: [database/migrations/004_asset_reliability.sql](database/migrations/004_asset_reliability.sql)
@@ -32,6 +33,9 @@
 - اسکلت اولیه Backend مبتنی بر FastAPI، احراز هویت OIDC/JWT و Docker Compose: [backend/README.md](backend/README.md)
 - تمام ارقام، نمودارها و هشدارهای فعلی **شبیه‌سازی‌شده** هستند و داده واقعی هیچ شرکت یا کارخانه‌ای را نمایش نمی‌دهند.
 - این نسخه به هیچ PLC، DCS، SCADA، ERP یا سامانه عملیاتی متصل نیست.
+
+## مانیتورینگ کامل
+صفحه مستقل مانیتورینگ دیواری، وضعیت شرکت‌ها، شماتیک فرایندی، تولید، انرژی، دارایی و هشدارهای نمونه را نمایش می‌دهد. تمام مقادیر نسخه فعلی شبیه‌سازی‌شده‌اند و ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده هنوز برقرار نیست.
 
 ## اجرا
 فایل `index.html` را در مرورگر باز کنید. برای انتشار عمومی می‌توان GitHub Pages را از تنظیمات مخزن و شاخه `main` با مسیر `/ (root)` فعال کرد.
