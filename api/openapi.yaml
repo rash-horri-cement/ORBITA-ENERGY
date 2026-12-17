@@ -128,6 +128,19 @@ paths:
         '200': { $ref: '#/components/responses/Collection' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /assets/reliability/analysis:
+    get:
+      summary: Analyze validated asset failures and downtime for maintenance screening
+      description: Screening index is a prioritization aid, not a formal safety or process risk assessment. Only validated failure records are counted.
+      operationId: analyzeAssetReliability
+      parameters:
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { name: since_days, in: query, schema: { type: integer, minimum: 7, maximum: 365, default: 90 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /assets/failures:
     get:
       summary: Query asset failure and downtime history
