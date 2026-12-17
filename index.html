@@ -967,7 +967,10 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 .process-node{cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
 .process-node:hover,.process-node:focus-visible,.process-node.selected{border-color:#1686b2;box-shadow:0 0 0 2px #1686b21c;outline:none;transform:translateY(-2px)}
 @media(max-width:620px){.sablan-instruments{grid-template-columns:repeat(2,minmax(0,1fr))}.sablan-unit-heading{align-items:flex-start}}
-</style></head>
+</style><style id="orbita-bi-style">
+.bi-wrap{display:grid;gap:14px}.bi-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.bi-toolbar label{display:grid;gap:5px;color:var(--muted);font-size:12px}.bi-toolbar select{min-width:145px;background:#f8fbfd;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--ink);font:inherit}.bi-actions{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}.bi-btn{border:1px solid #d5e2e9;background:#f5f9fb;color:#17445f;padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit}.bi-btn.primary{background:#0b496e;color:#fff;border-color:#0b496e}.bi-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bi-kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.bi-kpi small{color:var(--muted)}.bi-kpi strong{display:block;font-size:25px;margin:7px 0;color:#123e5b}.bi-kpi em{font-size:11px;color:#8b9ba5;font-style:normal}.bi-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.bi-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.bi-panel h3{margin:0 0 12px;font-size:15px;color:#17445f}.bi-bars{display:grid;gap:12px}.bi-barrow{display:grid;grid-template-columns:125px 1fr 54px;gap:9px;align-items:center;font-size:12px}.bi-track{height:13px;background:#edf3f6;border-radius:20px;overflow:hidden}.bi-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#0d5278,#e6b64e)}.bi-trend{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:8px;height:165px;padding-top:12px}.bi-trend div{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%;font-size:10px;color:var(--muted)}.bi-trend i{width:100%;max-width:35px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#e9bf62,#0b5278);min-height:8px}.bi-tablewrap{overflow:auto}.bi-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.bi-table th,.bi-table td{padding:10px;border-bottom:1px solid #edf1f4;text-align:right}.bi-table th{color:#718796;background:#f7fafb}.bi-note{font-size:11px;line-height:1.9;color:#7c8e99;background:#f7fafb;border:1px dashed #d4e0e7;border-radius:10px;padding:10px}.bi-insight{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bi-insight article{padding:12px;border-radius:11px;background:#f5f9fb;border:1px solid #e1ebf0;font-size:12px;line-height:1.9}.bi-insight b{display:block;color:#164763;margin-bottom:4px}@media(max-width:850px){.bi-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bi-grid{grid-template-columns:1fr}.bi-insight{grid-template-columns:1fr}.bi-barrow{grid-template-columns:95px 1fr 45px}}@media print{body{background:#fff!important}.sidebar,.topbar,.bi-toolbar,.bi-actions{display:none!important}.section{display:none!important}#bi-center{display:block!important}.bi-panel,.bi-kpi{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
 <div class="navlabel">مدیریت هلدینگ</div><nav class="nav">
@@ -986,6 +989,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="hse"><span class="ico">✚</span>ریسک و HSE</button>
 <button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button><button data-page="valuechaincenter"><span class="ico">⛓</span>مدیریت زنجیره ارزش</button><button data-page="operationalintelligence"><span class="ico">⌁</span>هوشمندی عملیاتی و پیش‌نگر</button>
+<button data-page="bi-center"><span class="ico">▥</span>هوش تجاری و تحلیل مدیرعامل</button>
 <button data-page="finance"><span class="ico">＄</span>مالی و بودجه</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
@@ -1679,6 +1683,37 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </div>
 </section>
 
+<section class="section" id="bi-center">
+<div class="pagehead"><div><h1>مرکز هوش تجاری و تحلیل مدیرعامل</h1><p>داشبورد تحلیلی یکپارچه، مقایسه عملکرد شرکت‌ها، روند شاخص‌ها و گزارش مدیریتی</p></div><div class="date">نسخه نمایشی · ۱۴۰۵</div></div>
+<div class="alert" style="margin-bottom:14px">تمام ارقام، روندها و مقایسه‌های این مرکز داده‌های ساختگی و صرفاً نمایشی هستند؛ این صفحه هنوز به انبارداده، ERP، سیستم‌های عملیاتی یا منابع زنده متصل نیست. شاخص‌های SITCO به‌عنوان کسب‌وکار بازرگانی از شاخص‌های تولید کارخانه‌ای تفکیک شده‌اند.</div>
+<div class="bi-wrap">
+<div class="bi-toolbar">
+<label>شرکت / دامنه<select id="biCompany"><option value="all">کل هلدینگ</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="sepehr">قطب پتروشیمی سپهر لاوان</option><option value="sitco">تجارت بین‌الملل سکو (SITCO)</option></select></label>
+<label>دوره گزارش<select id="biPeriod"><option value="month">ماهانه</option><option value="quarter">فصلی</option><option value="year">سالانه</option></select></label>
+<label>خانواده شاخص<select id="biMetric"><option value="performance">عملکرد عملیاتی</option><option value="energy">انرژی و بهره‌وری</option><option value="finance">مالی و اقتصادی</option><option value="delivery">تحویل و زنجیره ارزش</option></select></label>
+<div class="bi-actions"><button class="bi-btn" id="biCsv">خروجی CSV</button><button class="bi-btn primary" id="biPrint">گزارش مدیرعامل / چاپ و PDF</button></div>
+</div>
+<div class="bi-kpis">
+<div class="bi-kpi"><small id="biK1Label">تحقق هدف تجمیعی</small><strong id="biK1">۹۴٫۲٪</strong><em>شاخص نمونه دوره انتخابی</em></div>
+<div class="bi-kpi"><small id="biK2Label">روند نسبت به دوره قبل</small><strong id="biK2">+۳٫۸٪</strong><em>تغییر نمایشی</em></div>
+<div class="bi-kpi"><small id="biK3Label">تعداد حوزه‌های نیازمند بررسی</small><strong id="biK3">۷</strong><em>بر مبنای داده ساختگی</em></div>
+<div class="bi-kpi"><small id="biK4Label">پوشش داده تحلیلی</small><strong id="biK4">۹۱٪</strong><em>کامل بودن نمونه داده‌ها، نه اتصال واقعی</em></div>
+</div>
+<div class="bi-grid">
+<div class="bi-panel"><h3 id="biCompareTitle">مقایسه عملکرد شرکت‌ها</h3><div class="bi-bars" id="biCompare"></div></div>
+<div class="bi-panel"><h3>روند شاخص در دوره‌های اخیر</h3><div class="bi-trend" id="biTrend"></div><div class="bi-note" id="biTrendNote">روندها صرفاً برای نمایش قابلیت تحلیل زمانی ساخته شده‌اند.</div></div>
+</div>
+<div class="bi-grid">
+<div class="bi-panel"><h3>جدول تحلیل و انحراف از هدف</h3><div class="bi-tablewrap"><table class="bi-table"><thead><tr><th>شرکت / حوزه</th><th>هدف</th><th>عملکرد</th><th>انحراف</th><th>وضعیت</th></tr></thead><tbody id="biRows"></tbody></table></div></div>
+<div class="bi-panel"><h3>بینش‌های مدیریتی نمونه</h3><div class="bi-insight" id="biInsights"></div></div>
+</div>
+<div class="bi-panel"><h3>چارچوب گزارش‌سازی و حاکمیت شاخص</h3><div class="bi-insight">
+<article><b>تعریف واحد KPI</b>برای هر شاخص باید مالک، فرمول، واحد اندازه‌گیری، تناوب، منبع و نسخه تعریف ثبت شود.</article>
+<article><b>کیفیت و قابلیت ردیابی</b>مقادیر باید دارای زمان ثبت، منبع، وضعیت اعتبارسنجی و سابقه اصلاح باشند.</article>
+<article><b>تفکیک مقایسه‌ها</b>شاخص‌های تولید، تجارت، پروژه و خدمات پشتیبان فقط با تعریف و مخرج قابل مقایسه تجمیع شوند.</article>
+</div></div>
+<div class="bi-note">گزارش چاپی از مرورگر ساخته می‌شود؛ برای دریافت PDF، در پنجره چاپ گزینه Save as PDF را انتخاب کنید. این نسخه گزارش را به سامانه اسناد یا ایمیل ارسال نمی‌کند. پیش از استفاده واقعی، شاخص‌ها باید با واحدهای مالی، تولید، برنامه‌ریزی و فناوری اطلاعات هلدینگ تأیید و به انبارداده معتبر متصل شوند.</div>
+</div></section>
 <section class="section" id="finance">
  <div class="pagehead"><div><h1>مرکز مدیریت مالی و بودجه هلدینگ</h1><p>پایش بودجه، هزینه‌های عملیاتی، جریان نقدینگی، مطالبات و تعهدات شرکت‌های گروه</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
  <div class="alert" style="margin-bottom:14px">محیط نمایشی مالی — همه ارقام، نسبت‌ها، مانده‌ها و شرکت‌ها نمونه‌سازی شده‌اند. این صفحه به ERP، حسابداری، بانک یا سامانه مالی متصل نیست و مبنای تصمیم یا ثبت حسابداری واقعی نیست.</div>
@@ -1862,7 +1897,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر',bi-center:'هوش تجاری و تحلیل مدیرعامل'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -2605,5 +2640,36 @@ $('rcDocChecks').innerHTML=['تطبیق سفارش و قرارداد','تأیی�
 $('rcPriorities').innerHTML=['تمرکز بر وصول مطالبات سررسیدشده و تطبیق صورتحساب با رسید بانکی','کنترل تعهدات تحویل و ظرفیت قابل تعهد پیش از امضای قرارداد','پایش حاشیه مشارکت پس از هزینه محصول، حمل، بیمه و هزینه‌های مالی','تفکیک درآمد تحقق‌یافته از سفارش، پیش‌فاکتور و قرارداد امضاشده'].map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.8">• '+x+'</div>').join('');
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-rc-follow]');if(b){b.textContent='پیگیری ثبت شد';b.disabled=true;}});['rcCompany','rcProduct','rcStatus','rcSearch'].forEach(id=>$(id).addEventListener('input',render));render();})();
+</script>
+<script id="orbita-bi-center-script">
+(()=>{const root=document.getElementById('bi-center');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
+const names=[['sablan','پتروشیمی سبلان'],['siraf','سیراف انرژی'],['lavan','شیمیایی لاوان'],['sepehr','قطب پتروشیمی سپهر لاوان'],['sitco','SITCO']];
+const base={
+performance:[94,91,88,92,96],energy:[89,93,86,90,82],finance:[91,87,92,89,95],delivery:[92,88,90,86,94]
+};
+const titles={performance:'تحقق برنامه عملیاتی (%)',energy:'عملکرد بهره‌وری انرژی (%)',finance:'تحقق بودجه / برنامه مالی (%)',delivery:'عملکرد تحویل و زنجیره ارزش (%)'};
+const periods={month:1,quarter:1.025,year:.985};
+const fmt=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1});
+let rows=[];
+function render(){
+ const company=$('biCompany').value,period=$('biPeriod').value,metric=$('biMetric').value;
+ const factor=periods[period],arr=names.filter(x=>company==='all'||x[0]===company).map((x)=>({key:x[0],name:x[1],v:Math.min(99,Math.round(base[metric][names.findIndex(n=>n[0]===x[0])]*factor*10)/10)}));
+ rows=arr.map((x,i)=>({name:x.name,target:metric==='finance'?95:96,actual:x.v,dev:Math.round((x.v-(metric==='finance'?95:96))*10)/10}));
+ const avg=arr.reduce((a,x)=>a+x.v,0)/Math.max(1,arr.length);
+ $('biCompareTitle').textContent=titles[metric]+' · مقایسه شرکت‌ها';
+ $('biCompare').innerHTML=arr.map(x=>'<div class="bi-barrow"><span>'+x.name+'</span><div class="bi-track"><div class="bi-fill" style="width:'+x.v+'%"></div></div><b>'+fmt(x.v)+'٪</b></div>').join('');
+ $('biRows').innerHTML=rows.map(x=>'<tr><td>'+x.name+'</td><td>'+fmt(x.target)+'٪</td><td>'+fmt(x.actual)+'٪</td><td style="color:'+(x.dev>=0?'#23815b':'#c15b4e')+'">'+(x.dev>0?'+':'')+fmt(x.dev)+'٪</td><td>'+(x.dev>=0?'در محدوده هدف':'نیازمند بررسی')+'</td></tr>').join('');
+ const trend=[avg-5,avg-3,avg-4,avg-1,avg+1,avg-2,avg+2,avg].map(x=>Math.max(5,Math.min(100,x)));
+ $('biTrend').innerHTML=trend.map((v,i)=>'<div><i style="height:'+v+'%"></i><span>'+['۱','۲','۳','۴','۵','۶','۷','۸'][i]+'</span></div>').join('');
+ $('biK1').textContent=fmt(avg)+'٪';$('biK2').textContent=(avg>=90?'+':'−')+fmt(Math.abs(avg-90))+'٪';
+ $('biK3').textContent=fmt(Math.max(1,Math.round(arr.filter(x=>x.v<90).length+2)));
+ $('biK4').textContent=fmt(Math.max(82,91-(period==='year'?3:0)-(company==='all'?0:4)))+'٪';
+ const labels={performance:['تحقق برنامه تولید و ظرفیت','توقفات و قابلیت دسترس‌پذیری','کیفیت و ضایعات'],energy:['شدت مصرف انرژی به ازای محصول','تفکیک حامل‌های انرژی','اعتبارسنجی داده کنتورها'],finance:['انحراف بودجه و هزینه','سرمایه در گردش و نقدینگی','تعهدات و مطالبات'],delivery:['تحویل به‌موقع و اسناد','موجودی و پوشش مواد','تبدیل سفارش به درآمد']};
+ $('biInsights').innerHTML=labels[metric].map((x,i)=>'<article><b>محور '+(i+1)+'</b>'+x+'<br>نیازمند تطبیق با منبع رسمی داده و مالک شاخص.</article>').join('');
+ $('biTrendNote').textContent='نمای روند '+(period==='month'?'ماهانه':period==='quarter'?'فصلی':'سالانه')+' برای '+(company==='all'?'کل هلدینگ':'شرکت انتخابی')+'؛ داده‌ها ساختگی و غیرقابل استناد عملیاتی هستند.';
+}
+function csv(){const data=[['شرکت','هدف (%)','عملکرد (%)','انحراف (%)'],...rows.map(x=>[x.name,x.target,x.actual,x.dev])];const blob=new Blob(['\ufeff'+data.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='orbita-bi-demo.csv';a.click();URL.revokeObjectURL(url);}
+$('biCompany').addEventListener('change',render);$('biPeriod').addEventListener('change',render);$('biMetric').addEventListener('change',render);$('biCsv').addEventListener('click',csv);$('biPrint').addEventListener('click',()=>window.print());render();
+})();
 </script>
 </body></html>
