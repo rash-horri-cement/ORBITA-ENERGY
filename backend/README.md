@@ -1,40 +1,65 @@
 # ORBITA ENERGY API — starter
 
-This is a starter implementation, not a production deployment. The GitHub Pages dashboard remains a static demo until a separately secured API host is provisioned.
+This is a secured-read-only API starter, not a production deployment. GitHub Pages remains a static demo until an API host, identity provider and approved data pipeline are provisioned.
 
 ## Local setup
 1. Install Docker Engine and Docker Compose.
-2. Copy `.env.example` to `.env`; configure a real OIDC issuer, audience and JWKS URL from the chosen identity provider.
-3. Set `POSTGRES_PASSWORD` in the shell to a strong local-only value.
-4. Run from this directory: `docker compose up --build`.
-5. Apply the schema automatically on the first empty database volume. Existing volumes are not reinitialized.
-6. Open `http://127.0.0.1:8000/docs` only on the local machine.
-7. The API connects as `orbita_api`, a dedicated PostgreSQL role granted SELECT only. The database owner credentials are used only by the database container during first-time initialization.
+2. Copy `.env.example` to `.env`; configure the real OIDC issuer, audience and JWKS URL.
+3. Set strong local-only values for `POSTGRES_PASSWORD` and `API_DB_PASSWORD`.
+4. Run `docker compose up --build` from this directory.
+5. The schema is initialized automatically only when PostgreSQL starts with an empty data volume. Existing volumes require a reviewed migration; changing `database/schema.sql` does not update an existing database.
+6. Open `http://127.0.0.1:8000/docs` locally. The API port is bound to loopback only.
 
-## Implemented starter routes
-- `/health/live`, `/health/ready`
-- `GET /api/v1/companies` — `org:read`
-- `GET /api/v1/sites` — `org:read`, company scope required
-- `GET /api/v1/production/records` — `production:read`, company scope required
-- `GET /api/v1/alerts` — `alerts:read`, company scope required
+## Read-only API
+- Health: `/health/live`, `/health/ready`
+- Organization: `GET /api/v1/companies`, `GET /api/v1/sites`
+- Operations: `GET /api/v1/production/records`, `GET /api/v1/quality/results`
+- Assets and maintenance: `GET /api/v1/assets`, `GET /api/v1/maintenance/work-orders`
+- Energy: `GET /api/v1/energy/readings`
+- Projects and commerce: `GET /api/v1/projects`, `GET /api/v1/shipments`
+- Alerts and KPIs: `GET /api/v1/alerts`, `GET /api/v1/kpis/observations`
+- Workforce: `GET /api/v1/workforce/summary` (aggregate counts only)
 
-Tokens must be signed with RS256 and contain standard OIDC claims. Company-limited tokens may include a `company_ids` claim containing authorized company UUIDs. The identity provider must issue the required scopes. Scope claims are normalized defensively; malformed claims grant no permissions. Company UUID claims are validated before database access.
+All collection endpoints enforce both the OIDC token scope and database-backed role permission. The API resolves the caller by the exact `iss` + `sub` identity pair, checks that the account is active, then resolves permitted companies/sites through `user_role_scopes` and `role_permissions`. It fails closed if the identity is not provisioned or the authorization database is unavailable. A token-supplied `company_ids` claim is not treated as an authorization source.
 
-## Tests and continuous integration
-Run locally from this directory:
+## Role catalog
+- `holding_admin`: holding-wide read access when explicitly assigned a global scope.
+- `company_manager`: all read domains within assigned company.
+- `operations`: production, quality, energy, alerts and assets.
+- `maintenance`: assets, work orders and alerts.
+- `commerce`: shipments and commercial KPIs.
+- `people_analyst`: aggregate workforce data only.
+- `auditor`: organization, KPI and alert read access.
+
+The SQL schema seeds role definitions and permission mappings. It does not create users or assign roles automatically. An authorized database administrator must provision the user's OIDC issuer and subject in `app_users`, then assign the least-privilege role and company/site scope in `user_role_scopes`. Never grant global scope by default. Review assignments with the organization's security owner before enabling accounts.
+
+Example provisioning pattern (replace placeholders with verified values; execute only through an approved DBA process):
+```sql
+INSERT INTO app_users(identity_provider, subject_id, display_name)
+VALUES ('https://YOUR-APPROVED-ISSUER/', 'VERIFIED-OIDC-SUBJECT', 'Display name')
+ON CONFLICT(identity_provider, subject_id) DO NOTHING;
+
+-- Then assign the approved role to the verified user and company/site.
+-- Use company_id for company scope; set both company_id and site_id for site scope.
+-- Leave both NULL only for an explicitly approved holding-wide assignment.
+```
+
+## Database and security
+- API uses a dedicated PostgreSQL login with SELECT-only grants.
+- JWT signature, issuer, audience and required time/identity claims are validated using the configured OIDC JWKS.
+- API exposes GET only and contains no PLC/DCS command route.
+- Workforce endpoint returns aggregate data only.
+- All API response metadata remains `simulated` until a reviewed live ingestion pipeline is enabled.
+- Company/site access is checked server-side on every business endpoint.
+
+## Tests and CI
+Run from this directory:
 ```bash
 pip install -r requirements.txt
 python -m compileall -q app tests
 pytest -q
 ```
-GitHub Actions runs compilation and unit tests on backend changes. Tests currently cover scope parsing, invalid or missing company scopes, UUID normalization, and simulated-data metadata. These tests do not replace integration tests against PostgreSQL or a security review.
+GitHub Actions runs compilation and unit tests on backend changes. The current unit tests cover strict UUID normalization; database authorization and SQL access still require integration tests against PostgreSQL.
 
-## Before any shared or production deployment
-- Replace the placeholder identity-provider values; never disable JWT validation.
-- Add database-backed user/role assignments, company/site authorization, migrations, secret management, TLS termination, rate limiting, structured audit logging and backup/restore drills.
-- Review all SQL and authorization rules with the data owner and security team.
-- Keep the API on its dedicated SELECT-only database role. Do not expose database ports publicly.
-- Connect OT data only through an approved read-only historian/gateway in a segmented OT/DMZ design. No PLC/DCS command route is included.
-- Do not use real operational data until company/site scopes, retention, data classification and access approvals are signed off.
-
-All API collection responses are marked `simulated` while the starter has no approved live ingestion pipeline. No credentials or real company data belong in this repository.
+## Before production
+Configure real OIDC, secret management, TLS, rate limiting, structured audit logging, backup/restore, database migrations, monitoring, integration tests and an independent security review. Confirm the legal company/site hierarchy and role matrix with the holding. Connect OT data only through approved read-only historian/gateway infrastructure in a segmented OT/DMZ design. No production data or credentials belong in this repository.
