@@ -341,6 +341,25 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="modalnote">موعد، اولویت و درصد تکمیل بالا صرفاً داده نمایشی هستند. در نسخه عملیاتی، موعدها و تکمیل PM باید از CMMS/EAM دریافت و بر اساس سیاست مصوب شرکت محاسبه شوند.</div>
 </div>
 <div class="card" style="margin-top:15px">
+ <div class="cardhead"><h3>تحلیل قابلیت اطمینان و اولویت بررسی تجهیزات</h3><span class="sub">بازه نمونه ۹۰ روزه · شبیه‌سازی‌شده</span></div>
+ <div class="grid kpis">
+  <div class="card"><div class="kpi-top">خرابی‌های معتبر</div><div class="value">۱۸</div><div class="unit">در بازه نمایشی</div></div>
+  <div class="card"><div class="kpi-top">توقف ثبت‌شده</div><div class="value">۳۴.۶ <span class="unit">ساعت</span></div></div>
+  <div class="card"><div class="kpi-top">تجهیزات با تکرار خرابی</div><div class="value">۴</div></div>
+  <div class="card"><div class="kpi-top">خرابی بحرانی</div><div class="value">۲</div></div>
+ </div>
+ <div class="cardhead" style="margin-top:14px"><h3>رتبه‌بندی غربالگری تجهیزات</h3><span class="sub">بحرانیّت + تعداد خرابی + توقف</span></div>
+ <div style="overflow-x:auto">
+ <table class="table"><thead><tr><th>رتبه</th><th>تجهیز</th><th>بحرانیّت</th><th>خرابی</th><th>توقف (ساعت)</th><th>شاخص غربالگری</th><th>اولویت بررسی</th></tr></thead>
+ <tbody>
+ <tr><td>۱</td><td>کمپرسور K-301</td><td><span class="tag red">بحرانی</span></td><td>۵</td><td>۱۲.۸</td><td>۴۶.۴</td><td><span class="tag red">فوری</span></td></tr>
+ <tr><td>۲</td><td>پمپ خوراک P-204</td><td><span class="tag red">بالا</span></td><td>۴</td><td>۹.۲</td><td>۲۴.۵</td><td><span class="tag red">بالا</span></td></tr>
+ <tr><td>۳</td><td>مبدل E-112</td><td><span class="tag warn">متوسط</span></td><td>۳</td><td>۶.۱</td><td>۱۲.۳</td><td><span class="tag warn">بررسی</span></td></tr>
+ <tr><td>۴</td><td>فن FN-08</td><td><span class="tag">پایین</span></td><td>۲</td><td>۲.۴</td><td>۴.۶</td><td><span class="tag">عادی</span></td></tr>
+ </tbody></table></div>
+ <div class="modalnote">شاخص غربالگری یک امتیاز اولویت‌بندی اولیه است، نه احتمال خرابی یا ارزیابی رسمی ریسک ایمنی. ضرایب باید توسط مهندسی قابلیت اطمینان و HSE تأیید شوند. MTBF و MTTR بدون داده معتبر زمان کارکرد و تعمیر محاسبه نمی‌شوند.</div>
+</div>
+<div class="card" style="margin-top:15px">
  <div class="cardhead"><h3>تاریخچه خرابی و توقفات تجهیزات</h3><span class="sub">نمونه شبیه‌سازی‌شده · برای نمایش مدل داده</span></div>
  <div style="overflow-x:auto">
  <table class="table"><thead><tr><th>زمان کشف</th><th>تجهیز</th><th>حالت خرابی</th><th>شدت</th><th>مدت توقف</th><th>وضعیت پیگیری</th></tr></thead>
