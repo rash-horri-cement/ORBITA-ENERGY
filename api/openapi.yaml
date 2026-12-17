@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: ORBITA ENERGY Read-only API
+  version: 1.0.0
+  description: Proposed contract only. The static demo has no deployed API.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder URL; replace after approved deployment.
+security:
+  - bearerAuth: []
+paths:
+  /companies:
+    get:
+      summary: List companies visible to caller
+      operationId: listCompanies
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /sites:
+    get:
+      summary: List authorized sites
+      operationId: listSites
+      parameters:
+        - { name: company_id, in: query, schema: { type: string, format: uuid } }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /production/records:
+    get:
+      summary: Query production records
+      operationId: listProductionRecords
+      parameters:
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { $ref: '#/components/parameters/SiteId' }
+        - { $ref: '#/components/parameters/UnitId' }
+        - { $ref: '#/components/parameters/From' }
+        - { $ref: '#/components/parameters/To' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /assets:
+    get:
+      summary: List assets and status
+      operationId: listAssets
+      parameters:
+        - { $ref: '#/components/parameters/SiteId' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /energy/readings:
+    get:
+      summary: Query energy readings
+      operationId: listEnergyReadings
+      parameters:
+        - { $ref: '#/components/parameters/UnitId' }
+        - { $ref: '#/components/parameters/From' }
+        - { $ref: '#/components/parameters/To' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /alerts:
+    get:
+      summary: Query alerts
+      operationId: listAlerts
+      parameters:
+        - { name: severity, in: query, schema: { type: string, enum: [info, warning, major, critical] } }
+        - { name: status, in: query, schema: { type: string, enum: [open, acknowledged, resolved, closed] } }
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /kpis/observations:
+    get:
+      summary: Query governed KPI observations
+      operationId: listKpiObservations
+      parameters:
+        - { name: kpi_code, in: query, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { $ref: '#/components/parameters/From' }
+        - { $ref: '#/components/parameters/To' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Cursor' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    CompanyId: { name: company_id, in: query, schema: { type: string, format: uuid } }
+    SiteId: { name: site_id, in: query, schema: { type: string, format: uuid } }
+    UnitId: { name: unit_id, in: query, schema: { type: string, format: uuid } }
+    From: { name: from, in: query, required: true, schema: { type: string, format: date-time } }
+    To: { name: to, in: query, required: true, schema: { type: string, format: date-time } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 50 } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+  responses:
+    Collection:
+      description: Collection with pagination and data provenance.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data, meta]
+            properties:
+              data: { type: array, items: { type: object, additionalProperties: true } }
+              meta:
+                type: object
+                required: [request_id, generated_at, data_status]
+                properties:
+                  request_id: { type: string }
+                  generated_at: { type: string, format: date-time }
+                  next_cursor: { type: [string, 'null'] }
+                  data_status: { type: string, enum: [simulated, validated, estimated, stale] }
+                  source_systems: { type: array, items: { type: string } }
+                  freshness_seconds: { type: integer, minimum: 0 }
+    BadRequest:
+      description: Invalid query parameters.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Missing or invalid access token.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Insufficient scope or organizational access.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
