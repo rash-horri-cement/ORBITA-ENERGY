@@ -57,6 +57,21 @@ paths:
         '200': { $ref: '#/components/responses/Collection' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /maintenance/plans:
+    get:
+      summary: Query preventive maintenance plans and due states
+      operationId: listMaintenancePlans
+      parameters:
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { name: asset_id, in: query, schema: { type: string, format: uuid } }
+        - { name: priority, in: query, schema: { type: string, enum: [low, medium, high, critical] } }
+        - { name: due_state, in: query, schema: { type: string, enum: [future, overdue, unscheduled] } }
+        - { $ref: '#/components/parameters/Limit' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /maintenance/work-orders:
     get:
       summary: Query maintenance work orders
