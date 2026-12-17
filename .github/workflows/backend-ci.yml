@@ -14,6 +14,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: orbita_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d orbita_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       DATABASE_URL: postgresql+psycopg://test:test@127.0.0.1:5432/orbita_test
       OIDC_ISSUER: https://issuer.test/
@@ -36,5 +50,14 @@ jobs:
           pip install -r requirements.txt
       - name: Compile Python modules
         run: python -m compileall -q app tests
+      - name: Validate OpenAPI document
+        run: python -c "import yaml; yaml.safe_load(open('../api/openapi.yaml', encoding='utf-8'))"
+      - name: Initialize schema and verify RBAC migration
+        env:
+          PGPASSWORD: test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/schema.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/002_rbac.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/002_rbac.sql
       - name: Run unit tests
         run: pytest -q
