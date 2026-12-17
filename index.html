@@ -35,6 +35,26 @@
 .exec-insight{padding:12px 14px;border:1px solid rgba(232,182,62,.22);background:rgba(232,182,62,.06);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:12px}
 .exec-foot{font-size:10px;color:var(--muted);margin-top:10px}
 @media(max-width:850px){.exec-compare-grid{grid-template-columns:1fr}.exec-table{min-width:560px}.exec-table-wrap{overflow-x:auto}.compare-row{grid-template-columns:92px 1fr 48px}}
+
+/* Deviation and corrective-action workflow */
+.deviation-wrap{margin:15px 0}
+.deviation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.deviation-card{border:1px solid var(--line);background:rgba(255,255,255,.018);border-radius:13px;padding:14px}
+.deviation-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.deviation-top h4{font-size:13px;margin:0 0 5px}
+.deviation-meta{font-size:10px;color:var(--muted)}
+.deviation-detail{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.deviation-detail div{background:rgba(255,255,255,.025);border-radius:8px;padding:9px}
+.deviation-detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.deviation-detail b{font-size:11px;line-height:1.7}
+.deviation-action{font-size:11px;line-height:1.9;color:var(--text);padding:9px 10px;border-right:2px solid var(--amber);background:rgba(232,182,62,.055);border-radius:7px;margin:9px 0}
+.deviation-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.deviation-controls select{flex:1;min-width:145px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:11px}
+.deviation-controls button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
+.deviation-status{font-size:10px;color:var(--muted)}
+.deviation-summary{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.deviation-summary b{color:var(--text)}
+@media(max-width:780px){.deviation-grid{grid-template-columns:1fr}.deviation-detail{grid-template-columns:1fr 1fr}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -437,7 +457,43 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="card"><div class="cardhead"><h3>کاتالوگ شاخص‌های کلیدی</h3><span class="sub">تعریف استاندارد پیش از محاسبه و مقایسه</span></div><div class="table-scroll"><table class="table"><thead><tr><th>شاخص</th><th>تعریف / قاعده</th><th>واحد</th><th>تناوب پیشنهادی</th><th>مالک داده</th></tr></thead><tbody><tr><td>تولید واقعی</td><td>مقدار محصول تأییدشده در بازه</td><td>تن</td><td>شیفتی / روزانه</td><td>بهره‌برداری</td></tr><tr><td>تحقق برنامه</td><td>تولید واقعی ÷ برنامه مصوب × ۱۰۰</td><td>٪</td><td>روزانه</td><td>برنامه‌ریزی تولید</td></tr><tr><td>Availability</td><td>زمان در دسترس ÷ زمان برنامه‌ریزی‌شده</td><td>٪</td><td>روزانه / ماهانه</td><td>بهره‌برداری و تعمیرات</td></tr><tr><td>OEE</td><td>دسترس‌پذیری × عملکرد × کیفیت</td><td>٪</td><td>روزانه</td><td>تولید</td></tr><tr><td>MTBF</td><td>زمان کارکرد ÷ تعداد خرابی‌های تعریف‌شده</td><td>ساعت</td><td>ماهانه</td><td>تعمیرات</td></tr><tr><td>MTTR</td><td>زمان تعمیر ÷ تعداد تعمیرات</td><td>ساعت</td><td>ماهانه</td><td>تعمیرات</td></tr><tr><td>مصرف ویژه انرژی</td><td>انرژی مصرفی ÷ تولید قابل‌مقایسه</td><td>واحد انرژی / تن</td><td>روزانه / ماهانه</td><td>انرژی</td></tr><tr><td>پیشرفت پروژه</td><td>وزن پیشرفت تأییدشده ÷ وزن کل</td><td>٪</td><td>هفتگی</td><td>مدیریت پروژه</td></tr><tr><td>تحویل به‌موقع صادرات</td><td>محموله‌های به‌موقع ÷ محموله‌های سررسیدشده</td><td>٪</td><td>ماهانه</td><td>بازرگانی</td></tr></tbody></table></div><div class="modalnote">فرمول‌ها باید با تعاریف مصوب هر شرکت، نوع محصول، مرز محاسبه و استاندارد گزارش‌دهی نهایی شوند؛ به‌ویژه OEE، Availability و مصرف ویژه.</div></div>
 <div class="grid cols data-cards"><div class="card"><h3>امنیت و تفکیک دسترسی</h3><div class="data-checks"><div><b>شبکه OT</b><span>جدا از شبکه IT؛ بدون دسترسی مستقیم کاربران هلدینگ به کنترلرها</span></div><div><b>درگاه فقط‌خواندنی</b><span>خروجی کنترل‌شده داده؛ عدم ارسال فرمان یا تغییر Setpoint</span></div><div><b>هویت و نقش</b><span>SSO / MFA و دسترسی مبتنی بر نقش و شرکت</span></div><div><b>ثبت ممیزی</b><span>ثبت مشاهده، استخراج، تغییر تنظیمات و رویدادهای امنیتی</span></div></div></div><div class="card"><h3>گام‌های پیاده‌سازی</h3><div class="data-checks"><div><b>۱. شناخت منابع</b><span>فهرست سامانه‌ها، مالکان داده و روش تبادل هر شرکت</span></div><div><b>۲. تصویب فرهنگ داده</b><span>توافق بر شناسه‌ها، واحدها، فرمول KPI و تناوب</span></div><div><b>۳. پایلوت محدود</b><span>یک سایت و چند KPI غیرحساس، فقط‌خواندنی</span></div><div><b>۴. توسعه تدریجی</b><span>اتصال سایر شرکت‌ها پس از آزمون امنیت و کیفیت</span></div></div></div></div>
 </section><section class="section" id="reports"><div class="pagehead"><div><h1>گزارش‌ها و هشدارها</h1><p>مرکز پایش انحراف، اولویت‌بندی هشدار و پیگیری اقدام اصلاحی</p></div><div class="report-actions"><button class="action-btn" type="button" onclick="printReport()">چاپ گزارش</button><button class="action-btn primary" type="button" onclick="exportAlerts()">خروجی CSV</button></div></div>
-<div class="card executive-report" id="executiveReport"><div class="cardhead"><div><h3>گزارش مدیریتی یکپارچه مدیرعامل</h3><span class="sub">نمای تجمیعی عملکرد شرکت‌ها و موضوعات نیازمند تصمیم</span></div><div class="report-actions"><select id="execPeriod" aria-label="دوره گزارش"><option value="روزانه">روزانه</option><option value="هفتگی">هفتگی</option><option value="ماهانه" selected>ماهانه</option></select><button class="action-btn primary" type="button" onclick="exportExecutiveReport()">دریافت گزارش CSV</button></div></div><div class="exec-period-note" id="execPeriodNote">دوره گزارش: ماهانه · داده‌های نمونه تا ۱۴۰۵/۰۹/۲۰</div><div class="grid exec-kpis"><div class="exec-kpi"><span>تحقق برنامه تولید</span><b>۹۴.۲٪</b><small>میانگین نمونه شرکت‌های صنعتی</small></div><div class="exec-kpi"><span>پیشرفت سبد پروژه‌ها</span><b>۷۴٪</b><small>بر مبنای گزارش نمونه</small></div><div class="exec-kpi"><span>محموله‌های صادراتی در جریان</span><b>۸</b><small>نیازمند رصد تحویل و اسناد</small></div><div class="exec-kpi"><span>انحراف مصرف انرژی</span><b>۲.۴٪</b><small>بالاتر از خط مبنای نمونه</small></div></div><div class="exec-table-wrap"><table class="table" id="executiveTable"><thead><tr><th>حوزه مدیریتی</th><th>شرکت / واحد</th><th>وضعیت نمونه</th><th>موضوع کلیدی</th><th>اقدام پیشنهادی مدیریتی</th><th>مسئول پیگیری</th></tr></thead><tbody><tr><td>تولید</td><td>سبلان و لاوان</td><td><span class="tag warn">نیازمند توجه</span></td><td>تحقق برنامه در لاوان پایین‌تر از هدف نمونه</td><td>بررسی علل انحراف و برنامه جبرانی</td><td>مدیران بهره‌برداری</td></tr><tr><td>پروژه‌ها</td><td>سیراف انرژی</td><td><span class="tag warn">ریسک متوسط</span></td><td>انحراف از برنامه زمان‌بندی</td><td>بازنگری مسیر بحرانی و تعهد پیمانکاران</td><td>مدیر پروژه</td></tr><tr><td>صادرات</td><td>SITCO</td><td><span class="tag red">اقدام فوری</span></td><td>سه پرونده اسنادی نیازمند تکمیل</td><td>تعیین مالک پرونده و موعد رفع نقص</td><td>مدیر بازرگانی</td></tr><tr><td>انرژی</td><td>سبلان</td><td><span class="tag warn">نیازمند تحلیل</span></td><td>مصرف ویژه بالاتر از خط مبنا</td><td>تحلیل تراز انرژی و اقدام اصلاحی</td><td>مدیر انرژی</td></tr><tr><td>منابع انسانی</td><td>قطب پتروشیمی سپهر لاوان</td><td><span class="tag">پایش عادی</span></td><td>۲۴ درخواست خدمات باز</td><td>کنترل SLA و اولویت درخواست‌ها</td><td>مدیر خدمات مشترک</td></tr><tr><td>دارایی و تعمیرات</td><td>واحدهای صنعتی</td><td><span class="tag warn">نیازمند پیگیری</span></td><td>تکمیل‌نشدن بخشی از دستورکارهای تعمیراتی</td><td>تعیین برنامه بستن کارهای معوق بحرانی</td><td>مدیران تعمیرات</td></tr></tbody></table></div><div class="exec-decision"><b>جمع‌بندی مدیریتی</b><p>اولویت تصمیم در این نمونه: رفع نقص اسناد صادراتی، کنترل انحراف زمان‌بندی پروژه سیراف و تحلیل مصرف ویژه انرژی سبلان. پیش از هر تصمیم عملیاتی، ارقام باید با داده تأییدشده شرکت‌ها تطبیق داده شوند.</p></div><div class="modalnote">تمام ارقام و وضعیت‌های این گزارش نمایشی و شبیه‌سازی‌شده‌اند؛ این گزارش مبنای تصمیم واقعی یا گزارش رسمی هلدینگ نیست.</div></div><div class="grid kpis"><div class="card"><div class="kpi-top">هشدارهای باز</div><div class="value">۳</div><div class="trend down">نیازمند تعیین تکلیف</div></div><div class="card"><div class="kpi-top">اولویت بالا</div><div class="value">۱</div><div class="trend down">پیگیری فوری</div></div><div class="card"><div class="kpi-top">اقدامات در حال انجام</div><div class="value">۲</div><div class="trend">در گردش کار</div></div><div class="card"><div class="kpi-top">اقدامات بسته‌شده</div><div class="value">۱۲</div><div class="trend">در دوره نمونه</div></div></div>
+<div class="card executive-report" id="executiveReport"><div class="cardhead"><div><h3>گزارش مدیریتی یکپارچه مدیرعامل</h3><span class="sub">نمای تجمیعی عملکرد شرکت‌ها و موضوعات نیازمند تصمیم</span></div><div class="report-actions"><select id="execPeriod" aria-label="دوره گزارش"><option value="روزانه">روزانه</option><option value="هفتگی">هفتگی</option><option value="ماهانه" selected>ماهانه</option></select><button class="action-btn primary" type="button" onclick="exportExecutiveReport()">دریافت گزارش CSV</button></div></div><div class="exec-period-note" id="execPeriodNote">دوره گزارش: ماهانه · داده‌های نمونه تا ۱۴۰۵/۰۹/۲۰</div><div class="grid exec-kpis"><div class="exec-kpi"><span>تحقق برنامه تولید</span><b>۹۴.۲٪</b><small>میانگین نمونه شرکت‌های صنعتی</small></div><div class="exec-kpi"><span>پیشرفت سبد پروژه‌ها</span><b>۷۴٪</b><small>بر مبنای گزارش نمونه</small></div><div class="exec-kpi"><span>محموله‌های صادراتی در جریان</span><b>۸</b><small>نیازمند رصد تحویل و اسناد</small></div><div class="exec-kpi"><span>انحراف مصرف انرژی</span><b>۲.۴٪</b><small>بالاتر از خط مبنای نمونه</small></div></div><div class="exec-table-wrap"><table class="table" id="executiveTable"><thead><tr><th>حوزه مدیریتی</th><th>شرکت / واحد</th><th>وضعیت نمونه</th><th>موضوع کلیدی</th><th>اقدام پیشنهادی مدیریتی</th><th>مسئول پیگیری</th></tr></thead><tbody><tr><td>تولید</td><td>سبلان و لاوان</td><td><span class="tag warn">نیازمند توجه</span></td><td>تحقق برنامه در لاوان پایین‌تر از هدف نمونه</td><td>بررسی علل انحراف و برنامه جبرانی</td><td>مدیران بهره‌برداری</td></tr><tr><td>پروژه‌ها</td><td>سیراف انرژی</td><td><span class="tag warn">ریسک متوسط</span></td><td>انحراف از برنامه زمان‌بندی</td><td>بازنگری مسیر بحرانی و تعهد پیمانکاران</td><td>مدیر پروژه</td></tr><tr><td>صادرات</td><td>SITCO</td><td><span class="tag red">اقدام فوری</span></td><td>سه پرونده اسنادی نیازمند تکمیل</td><td>تعیین مالک پرونده و موعد رفع نقص</td><td>مدیر بازرگانی</td></tr><tr><td>انرژی</td><td>سبلان</td><td><span class="tag warn">نیازمند تحلیل</span></td><td>مصرف ویژه بالاتر از خط مبنا</td><td>تحلیل تراز انرژی و اقدام اصلاحی</td><td>مدیر انرژی</td></tr><tr><td>منابع انسانی</td><td>قطب پتروشیمی سپهر لاوان</td><td><span class="tag">پایش عادی</span></td><td>۲۴ درخواست خدمات باز</td><td>کنترل SLA و اولویت درخواست‌ها</td><td>مدیر خدمات مشترک</td></tr><tr><td>دارایی و تعمیرات</td><td>واحدهای صنعتی</td><td><span class="tag warn">نیازمند پیگیری</span></td><td>تکمیل‌نشدن بخشی از دستورکارهای تعمیراتی</td><td>تعیین برنامه بستن کارهای معوق بحرانی</td><td>مدیران تعمیرات</td></tr></tbody></table></div><div class="exec-decision"><b>جمع‌بندی مدیریتی</b><p>اولویت تصمیم در این نمونه: رفع نقص اسناد صادراتی، کنترل انحراف زمان‌بندی پروژه سیراف و تحلیل مصرف ویژه انرژی سبلان. پیش از هر تصمیم عملیاتی، ارقام باید با داده تأییدشده شرکت‌ها تطبیق داده شوند.</p></div><div class="modalnote">تمام ارقام و وضعیت‌های این گزارش نمایشی و شبیه‌سازی‌شده‌اند؛ این گزارش مبنای تصمیم واقعی یا گزارش رسمی هلدینگ نیست.</div></div>
+<div class="card deviation-wrap" id="deviationActions">
+ <div class="cardhead"><div><h3>تحلیل انحراف و پیگیری اقدام اصلاحی</h3><span class="sub">از تشخیص مسئله تا تعیین مسئول و کنترل وضعیت اقدام</span></div><button class="action-btn" type="button" onclick="exportDeviationActions()">خروجی CSV اقدامات</button></div>
+ <div class="deviation-summary"><span>کل موارد: <b id="deviationTotal">۴</b></span><span>باز / در حال اقدام: <b id="deviationOpen">۴</b></span><span>بسته‌شده: <b id="deviationClosed">۰</b></span><span>یادآوری: علت‌ها فرضیه‌اند و باید با داده منبع تأیید شوند.</span></div>
+ <div class="deviation-grid" id="deviationGrid">
+  <article class="deviation-card" data-action-id="prod">
+   <div class="deviation-top"><div><h4>افت تحقق برنامه تولید لاوان</h4><div class="deviation-meta">شیمیایی لاوان · تولید · اولویت بالا</div></div><span class="tag warn">۹ واحد درصد انحراف نمونه</span></div>
+   <div class="deviation-detail"><div><small>علت‌های قابل بررسی</small><b>محدودیت خوراک، توقف تجهیز، تغییر کیفیت محصول یا برنامه‌ریزی</b></div><div><small>شواهد لازم</small><b>گزارش شیفت، توقفات، کیفیت خوراک و برنامه مصوب</b></div></div>
+   <div class="deviation-action"><b>اقدام پیشنهادی:</b> تهیه تحلیل علت ریشه‌ای و برنامه جبرانی با تفکیک اثر خوراک، تجهیزات و برنامه تولید.</div>
+   <div class="deviation-meta">مسئول پیشنهادی: مدیر بهره‌برداری · موعد نمونه: ۳ روز کاری</div>
+   <div class="deviation-controls"><select aria-label="وضعیت اقدام تولید" class="deviation-state"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="مسدود">مسدود</option><option value="بسته‌شده">بسته‌شده</option></select><button type="button" onclick="saveDeviationState('prod')">ثبت وضعیت</button><span class="deviation-status" id="state-prod">ثبت‌نشده</span></div>
+  </article>
+  <article class="deviation-card" data-action-id="energy">
+   <div class="deviation-top"><div><h4>افزایش مصرف ویژه انرژی سبلان</h4><div class="deviation-meta">پتروشیمی سبلان · انرژی · اولویت متوسط</div></div><span class="tag warn">۲.۴٪ بالاتر از خط مبنا</span></div>
+   <div class="deviation-detail"><div><small>علت‌های قابل بررسی</small><b>بار عملیاتی، راندمان مبدل‌ها، نشتی بخار یا کیفیت خوراک</b></div><div><small>شواهد لازم</small><b>تراز انرژی، نرخ تولید، فشار و دمای فرایندی، سوابق تعمیرات</b></div></div>
+   <div class="deviation-action"><b>اقدام پیشنهادی:</b> نرمال‌سازی مصرف بر اساس نرخ تولید و شرایط خوراک؛ سپس اولویت‌بندی فرصت‌های بهینه‌سازی.</div>
+   <div class="deviation-meta">مسئول پیشنهادی: مدیر انرژی با همکاری بهره‌برداری · موعد نمونه: ۵ روز کاری</div>
+   <div class="deviation-controls"><select aria-label="وضعیت اقدام انرژی" class="deviation-state"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="مسدود">مسدود</option><option value="بسته‌شده">بسته‌شده</option></select><button type="button" onclick="saveDeviationState('energy')">ثبت وضعیت</button><span class="deviation-status" id="state-energy">ثبت‌نشده</span></div>
+  </article>
+  <article class="deviation-card" data-action-id="project">
+   <div class="deviation-top"><div><h4>انحراف زمان‌بندی پروژه سیراف</h4><div class="deviation-meta">سیراف انرژی · پروژه‌ها · اولویت متوسط</div></div><span class="tag warn">۶ واحد درصد فاصله نمونه</span></div>
+   <div class="deviation-detail"><div><small>علت‌های قابل بررسی</small><b>تأخیر مهندسی، تأمین اقلام، دسترسی سایت یا عملکرد پیمانکار</b></div><div><small>شواهد لازم</small><b>برنامه مبنا، مسیر بحرانی، وضعیت خرید و گزارش پیشرفت تأییدشده</b></div></div>
+   <div class="deviation-action"><b>اقدام پیشنهادی:</b> بازبینی مسیر بحرانی، تعیین فعالیت‌های جبرانی و اخذ تعهد زمان‌بندی از مسئول هر بسته کاری.</div>
+   <div class="deviation-meta">مسئول پیشنهادی: مدیر کنترل پروژه · موعد نمونه: ۴ روز کاری</div>
+   <div class="deviation-controls"><select aria-label="وضعیت اقدام پروژه" class="deviation-state"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="مسدود">مسدود</option><option value="بسته‌شده">بسته‌شده</option></select><button type="button" onclick="saveDeviationState('project')">ثبت وضعیت</button><span class="deviation-status" id="state-project">ثبت‌نشده</span></div>
+  </article>
+  <article class="deviation-card" data-action-id="export">
+   <div class="deviation-top"><div><h4>نقص اسناد محموله صادراتی</h4><div class="deviation-meta">SITCO · بازرگانی و صادرات · اولویت بالا</div></div><span class="tag red">۳ پرونده نمونه</span></div>
+   <div class="deviation-detail"><div><small>علت‌های قابل بررسی</small><b>ناقص بودن مدارک، عدم تطبیق اطلاعات یا تأخیر تأیید طرف‌ها</b></div><div><small>شواهد لازم</small><b>چک‌لیست اسناد، وضعیت تأیید، موعد بارگیری و مکاتبات</b></div></div>
+   <div class="deviation-action"><b>اقدام پیشنهادی:</b> تعیین مالک برای هر پرونده، تهیه چک‌لیست نقص‌ها و ثبت موعد تکمیل و تأیید اسناد.</div>
+   <div class="deviation-meta">مسئول پیشنهادی: مدیر اسناد صادرات · موعد نمونه: ۱ روز کاری</div>
+   <div class="deviation-controls"><select aria-label="وضعیت اقدام صادرات" class="deviation-state"><option value="باز">باز</option><option value="در حال اقدام">در حال اقدام</option><option value="مسدود">مسدود</option><option value="بسته‌شده">بسته‌شده</option></select><button type="button" onclick="saveDeviationState('export')">ثبت وضعیت</button><span class="deviation-status" id="state-export">ثبت‌نشده</span></div>
+  </article>
+ </div>
+ <div class="modalnote">این فهرست نمونه آموزشی برای گردش کار مدیریتی است؛ علت ریشه‌ای، مسئول نهایی و موعد اقدام باید توسط مالک فرایند تأیید شود. وضعیت‌ها فقط در مرورگر همین دستگاه ذخیره می‌شوند و هنوز به سرور مشترک متصل نیستند.</div>
+</div>
+<div class="grid kpis"><div class="card"><div class="kpi-top">هشدارهای باز</div><div class="value">۳</div><div class="trend down">نیازمند تعیین تکلیف</div></div><div class="card"><div class="kpi-top">اولویت بالا</div><div class="value">۱</div><div class="trend down">پیگیری فوری</div></div><div class="card"><div class="kpi-top">اقدامات در حال انجام</div><div class="value">۲</div><div class="trend">در گردش کار</div></div><div class="card"><div class="kpi-top">اقدامات بسته‌شده</div><div class="value">۱۲</div><div class="trend">در دوره نمونه</div></div></div>
 <div class="card"><div class="cardhead"><h3>مرکز هشدارها</h3><span class="sub">داده شبیه‌سازی‌شده · فیلترپذیر</span></div>
 <div class="report-filters"><input id="alertSearch" type="search" placeholder="جست‌وجو در هشدارها..." aria-label="جست‌وجوی هشدارها"><select id="alertPriority" aria-label="فیلتر اولویت"><option value="">همه اولویت‌ها</option><option value="بالا">اولویت بالا</option><option value="متوسط">اولویت متوسط</option><option value="عادی">اولویت عادی</option></select><span id="alertCount" class="sub">۳ هشدار</span></div>
 <div class="table-scroll"><table class="table" id="alertsTable"><thead><tr><th>زمان</th><th>شرکت</th><th>موضوع</th><th>اولویت</th><th>اقدام</th></tr></thead><tbody><tr><td>۱۴۰۵/۰۹/۱۷</td><td>سیراف انرژی</td><td>انحراف از برنامه زمان‌بندی</td><td><span class="tag warn">متوسط</span></td><td>پیگیری مدیر پروژه</td></tr><tr><td>۱۴۰۵/۰۹/۱۷</td><td>سبلان</td><td>مصرف ویژه انرژی بالاتر از خط مبنا</td><td><span class="tag warn">متوسط</span></td><td>تحلیل بهره‌برداری</td></tr><tr><td>۱۴۰۵/۰۹/۱۶</td><td>SITCO</td><td>نقص اسناد محموله</td><td><span class="tag red">بالا</span></td><td>تکمیل مدارک</td></tr><tr><td>۱۴۰۵/۰۹/۱۵</td><td>شیمیایی لاوان</td><td>تأخیر در تکمیل دستورکار تعمیراتی</td><td><span class="tag">عادی</span></td><td>پیگیری سرپرست تعمیرات</td></tr></tbody></table></div></div>
@@ -573,6 +629,44 @@ function updateProductionTrend(period){
  bars.forEach((wrap,index)=>{const bar=wrap.querySelector('.bar');const label=wrap.querySelector('.barlabel');if(bar)bar.style.height=data.values[index]+'%';if(label)label.textContent=data.labels[index];});
  const caption=document.getElementById('productionTrendCaption');if(caption)caption.textContent=data.caption;
 }
+
+const deviationItems=[
+ {id:'prod',name:'افت تحقق برنامه تولید لاوان',company:'شیمیایی لاوان',priority:'بالا',owner:'مدیر بهره‌برداری',due:'۳ روز کاری',cause:'محدودیت خوراک، توقف تجهیز، تغییر کیفیت محصول یا برنامه‌ریزی',action:'تهیه تحلیل علت ریشه‌ای و برنامه جبرانی'},
+ {id:'energy',name:'افزایش مصرف ویژه انرژی سبلان',company:'پتروشیمی سبلان',priority:'متوسط',owner:'مدیر انرژی',due:'۵ روز کاری',cause:'بار عملیاتی، راندمان مبدل‌ها، نشتی بخار یا کیفیت خوراک',action:'نرمال‌سازی مصرف و اولویت‌بندی فرصت‌های بهینه‌سازی'},
+ {id:'project',name:'انحراف زمان‌بندی پروژه سیراف',company:'سیراف انرژی',priority:'متوسط',owner:'مدیر کنترل پروژه',due:'۴ روز کاری',cause:'تأخیر مهندسی، تأمین اقلام، دسترسی سایت یا عملکرد پیمانکار',action:'بازبینی مسیر بحرانی و برنامه جبرانی'},
+ {id:'export',name:'نقص اسناد محموله صادراتی',company:'SITCO',priority:'بالا',owner:'مدیر اسناد صادرات',due:'۱ روز کاری',cause:'ناقص بودن مدارک، عدم تطبیق اطلاعات یا تأخیر تأیید طرف‌ها',action:'تعیین مالک پرونده و چک‌لیست رفع نقص'}
+];
+function readDeviationStates(){try{return JSON.parse(localStorage.getItem('orbitaDeviationStates')||'{}')}catch(e){return {}}}
+function saveDeviationState(id){
+ const card=document.querySelector('[data-action-id="'+id+'"]');if(!card)return;
+ const state=card.querySelector('.deviation-state').value;
+ const all=readDeviationStates();all[id]=state;localStorage.setItem('orbitaDeviationStates',JSON.stringify(all));
+ const note=document.getElementById('state-'+id);if(note)note.textContent='ذخیره شد · '+state;
+ updateDeviationSummary();
+}
+function updateDeviationSummary(){
+ const all=readDeviationStates();let closed=0;
+ deviationItems.forEach(item=>{
+  const card=document.querySelector('[data-action-id="'+item.id+'"]');if(!card)return;
+  const state=all[item.id]||'باز';const select=card.querySelector('.deviation-state');if(select)select.value=state;
+  const note=document.getElementById('state-'+item.id);if(note)note.textContent=all[item.id]?'ذخیره‌شده · '+state:'ثبت‌نشده · پیش‌فرض: باز';
+  if(state==='بسته‌شده')closed++;
+ });
+ const total=document.getElementById('deviationTotal'),open=document.getElementById('deviationOpen'),done=document.getElementById('deviationClosed');
+ if(total)total.textContent=deviationItems.length;
+ if(open)open.textContent=deviationItems.length-closed;
+ if(done)done.textContent=closed;
+}
+function exportDeviationActions(){
+ const all=readDeviationStates();
+ const rows=[['موضوع','شرکت','اولویت','علت‌های قابل بررسی','اقدام پیشنهادی','مسئول پیشنهادی','موعد نمونه','وضعیت']];
+ deviationItems.forEach(x=>rows.push([x.name,x.company,x.priority,x.cause,x.action,x.owner,x.due,all[x.id]||'باز']));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='ORBITA-ENERGY-corrective-actions.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+updateDeviationSummary();
 function openAlerts(){closeTopPopovers();showPage('reports');}
 function closeTopPopovers(){document.getElementById('notificationPopover').hidden=true;document.getElementById('accountPopover').hidden=true;document.getElementById('bellButton').setAttribute('aria-expanded','false');document.getElementById('accountButton').setAttribute('aria-expanded','false');}
 function togglePopover(buttonId,popoverId){const panel=document.getElementById(popoverId);const wasOpen=!panel.hidden;closeTopPopovers();if(!wasOpen){panel.hidden=false;document.getElementById(buttonId).setAttribute('aria-expanded','true');}}
