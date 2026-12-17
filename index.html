@@ -3987,3 +3987,48 @@ document.querySelectorAll('.nav button[data-page]').forEach(function(button){
 .status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot:not(.warning):not(.critical),.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-indicator:not(.warn):not(.off),.light.green,.signal.green,.pulse-dot:not(.amber):not(.red),[class~="green-led"],[data-status="active"],[data-state="active"],.process-foot .dot:not(.alt),.plant .status:not(.warn):not(.off),.monitor-led.green,.equipment-led.green,.device-led.green{animation:orbitaHardBlink 1s ease-in-out infinite!important;animation-play-state:running!important}
 .status.warn,.status.off,.dot.alt,.led.red,.lamp.red,.indicator.red,.state-dot.red,.status-indicator.warn,.pulse-dot.red,.pulse-dot.amber{animation:none!important}
 </style></body></html>
+
+<style id="orbita-green-indicators-v2">
+@keyframes orbitaGreenIndicatorBlink{0%,100%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 7px rgba(48,230,116,.95))}50%{opacity:.18;filter:brightness(.7) drop-shadow(0 0 1px rgba(48,230,116,.12))}}
+/* All green/normal state lamps used across overview, plant pages and monitoring */
+.status:not(.warn):not(.off):not(.red):not(.amber),
+.dot:not(.alt):not(.red):not(.amber),
+.ov-ok,
+.ov-live i,
+.account-state-dot:not(.warning):not(.critical),
+.plant .trend:not(.down),
+.process-foot .dot,
+.monitor-statusline .pulse-dot.green,
+.monitor-node .pulse-dot.green,
+.monitor-asset .pulse-dot.green,
+.monitor-state.state-ok,
+.notice-dot:not(.critical):not(.warning),
+.doc-ok,
+.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-dot.green,
+.status-indicator:not(.warn):not(.off):not(.red):not(.amber),
+.light.green,.signal.green,.pulse-dot.green,
+.equipment-led.green,.device-led.green,.monitor-led.green,
+[class~="green-led"],[data-status="active"],[data-state="active"]{
+ animation:orbitaGreenIndicatorBlink 1s ease-in-out infinite!important;
+ will-change:opacity,filter;
+}
+/* Do not animate warning, stopped or fault indicators */
+.status.warn,.status.off,.status.red,.status.amber,
+.dot.alt,.notice-dot.warning,.notice-dot.critical,
+.pulse-dot.amber,.pulse-dot.red,
+.monitor-state.state-warn,.monitor-state.state-alert,
+.led.red,.lamp.red,.indicator.red,.state-dot.red,
+.status-indicator.warn,.status-indicator.off{
+ animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .status:not(.warn):not(.off):not(.red):not(.amber),.dot:not(.alt):not(.red):not(.amber),
+ .ov-ok,.ov-live i,.account-state-dot:not(.warning):not(.critical),.plant .trend:not(.down),
+ .process-foot .dot,.monitor-statusline .pulse-dot.green,.monitor-node .pulse-dot.green,
+ .monitor-asset .pulse-dot.green,.monitor-state.state-ok,.notice-dot:not(.critical):not(.warning),
+ .doc-ok,.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-dot.green,
+ .status-indicator:not(.warn):not(.off):not(.red):not(.amber),.light.green,.signal.green,.pulse-dot.green,
+ .equipment-led.green,.device-led.green,.monitor-led.green,[class~="green-led"],
+ [data-status="active"],[data-state="active"]{animation:orbitaGreenIndicatorBlink 1s steps(2,end) infinite!important}
+}
+</style>
