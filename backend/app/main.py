@@ -189,6 +189,38 @@ def assets(
     ))
 
 
+@app.get("/api/v1/assets/failures", tags=["Assets"])
+def asset_failures(
+    company_id: str | None = None,
+    failure_status: str | None = None,
+    severity: str | None = None,
+    asset_id: str | None = None,
+    principal: dict = Depends(require_scope("assets:read")),
+    limit: int = Query(50, ge=1, le=500),
+):
+    if failure_status and failure_status not in {"open", "contained", "repaired", "verified", "closed"}:
+        raise HTTPException(status_code=400, detail="Invalid failure_status")
+    if severity and severity not in {"low", "medium", "high", "critical"}:
+        raise HTTPException(status_code=400, detail="Invalid severity")
+    scope = _scope(principal, "assets:read", company_id)
+    return _collection(_query(
+        """SELECT fe.id,s.company_id,s.id AS site_id,u.id AS unit_id,fe.asset_id,
+        a.asset_tag,a.name AS asset_name,fe.work_order_id,fe.failure_code,fe.failure_mode,
+        fe.failure_class,fe.severity,fe.failure_status,fe.detected_at,fe.downtime_start,
+        fe.downtime_end,fe.production_impact,fe.impact_unit,fe.root_cause_category,
+        fe.corrective_action,fe.record_status,fe.source_system
+        FROM failure_events fe JOIN assets a ON a.id=fe.asset_id
+        JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
+        WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:failure_status AS text) IS NULL OR fe.failure_status=:failure_status)
+        AND (CAST(:severity AS text) IS NULL OR fe.severity=:severity)
+        AND (CAST(:asset_id AS uuid) IS NULL OR fe.asset_id=CAST(:asset_id AS uuid))
+        ORDER BY fe.detected_at DESC LIMIT :limit""",
+        _site_params(scope, limit, failure_status=failure_status, severity=severity, asset_id=asset_id),
+    ))
+
+
 @app.get("/api/v1/energy/readings", tags=["Energy"])
 def energy_readings(
     company_id: str | None = None,
