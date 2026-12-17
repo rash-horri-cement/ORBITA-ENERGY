@@ -477,6 +477,39 @@
 @media(max-width:850px){.sci-layout,.sci-bottom{grid-template-columns:1fr}}
 @media(max-width:600px){.sci-bars{gap:4px}.sci-barcol small{font-size:8px}.sci-toolbar label{width:100%;justify-content:space-between}.sci-toolbar select{flex:1}}
 
+
+/* ORBITA procurement and contract intelligence */
+.prc-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0;padding:12px;background:#0d2940;border:1px solid #284b63;border-radius:12px}
+.prc-toolbar label{display:flex;align-items:center;gap:8px;color:#c2d4df;font-size:10px}
+.prc-toolbar select,.prc-toolbar input{background:#173a53;color:#f2f6f8;border:1px solid #41627a;border-radius:7px;padding:8px 10px;font:inherit;min-width:145px}
+.prc-toolbar input{min-width:180px}.prc-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin:13px 0}
+.prc-card{background:#102d45;border:1px solid #284b63;border-radius:12px;padding:14px;min-width:0}
+.prc-pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.prc-stage{background:#173a53;border:1px solid #31566d;border-radius:9px;padding:12px 8px;text-align:center}
+.prc-stage b{display:block;color:#f3c36a;font-size:22px}.prc-stage small{display:block;color:#b5c8d3;font-size:9px;margin-top:5px}
+.prc-contract-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.prc-contract-metrics>div{background:#173a53;border:1px solid #31566d;border-radius:9px;padding:12px;text-align:center}
+.prc-contract-metrics small,.prc-contract-metrics span{display:block;color:#a9bfcc;font-size:9px}.prc-contract-metrics b{display:block;color:#f2c56b;font-size:23px;margin:7px 0}
+.prc-register{margin-bottom:13px}.prc-register table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}
+.prc-register th,.prc-register td{padding:10px 8px;border-bottom:1px solid #29475b;text-align:right}
+.prc-register th{color:#9fb7c6;font-weight:600}.prc-register td{color:#e0eaf0}
+.prc-pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#234b43;color:#9ee0bd;font-size:9px}
+.prc-pill.warn{background:#5b4829;color:#ffd17b}.prc-pill.danger{background:#5a3037;color:#ffb1b1}
+.prc-action{border:1px solid #b68b45;color:#f3cb7c;background:#273e4e;border-radius:6px;padding:5px 8px;font:inherit;font-size:9px;cursor:pointer}
+.prc-log,.prc-note{font-size:9px;color:#9eb4c2;line-height:1.9;padding-top:10px}
+.prc-bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.prc-suppliers{display:grid;gap:13px;margin-top:15px}
+.prc-supplier{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.prc-supplier strong{font-size:10px;color:#e5edf2}.prc-supplier b{color:#f3c36a;font-size:13px}
+.prc-supplier i{grid-column:1/3;height:6px;background:#29485d;border-radius:8px;overflow:hidden}
+.prc-supplier i u{display:block;height:100%;background:linear-gradient(90deg,#bd8533,#f3c36a);border-radius:8px}
+.prc-gates{display:grid;gap:12px;margin-top:15px}
+.prc-gates>div{display:flex;gap:10px;align-items:center}
+.prc-gates>div>b{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#3e5260;color:#f5c66c;font-size:11px}
+.prc-gates span{display:grid;gap:3px}.prc-gates strong{font-size:10px;color:#e5edf2}.prc-gates small{font-size:9px;color:#9fb4c1}
+@media(max-width:850px){.prc-layout,.prc-bottom{grid-template-columns:1fr}}
+@media(max-width:600px){.prc-toolbar label{width:100%;justify-content:space-between}.prc-toolbar select,.prc-toolbar input{flex:1;min-width:0}.prc-pipeline{gap:4px}.prc-stage{padding:9px 3px}.prc-stage small{font-size:8px}}
+
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -838,6 +871,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
 <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" id="menu">☰</button><div class="crumb">ORBITA / <b id="crumb">نمای کلان هلدینگ</b></div></div><div class="topright"><span class="demo">● محیط آزمایشی · داده شبیه‌سازی‌شده</span><button class="monitor-launch-btn" id="monitorRoomButton" type="button" onclick="launchMonitorRoom()" title="بازکردن دیوار مانیتورینگ در حالت تمام‌صفحه">▣ <span>مانیتور اتاق مدیر</span></button><div class="top-action-wrap"><button class="top-icon-btn" id="bellButton" type="button" aria-label="هشدارها" aria-expanded="false">🔔<span class="notification-count" id="notificationCount">۴</span></button><div class="top-popover notification-popover" id="notificationPopover" hidden><div class="popover-title"><b>مرکز اعلان‌ها</b><span class="sub">۴ هشدار نمونه</span></div><button class="notice-item" type="button" onclick="openAlerts()"><span class="notice-dot critical"></span><span><b>نقص اسناد محموله SITCO</b><small>اولویت بالا · نیازمند پیگیری</small></span></button><button class="notice-item" type="button" onclick="openAlerts()"><span class="notice-dot warning"></span><span><b>انحراف برنامه سیراف انرژی</b><small>اولویت متوسط</small></span></button><button class="notice-item" type="button" onclick="openAlerts()"><span class="notice-dot warning"></span><span><b>مصرف ویژه انرژی سبلان</b><small>اولویت متوسط</small></span></button><button class="notice-item" type="button" onclick="openAlerts()"><span class="notice-dot"></span><span><b>دستورکار تعمیراتی لاوان</b><small>اولویت عادی</small></span></button><button class="popover-footer" type="button" onclick="openAlerts()">مشاهده همه هشدارها ←</button></div></div><div class="top-action-wrap"><button class="avatar" id="accountButton" type="button" aria-label="حساب کاربری" aria-expanded="false">م</button><div class="top-popover account-popover" id="accountPopover" hidden><div class="popover-title"><b>حساب کاربری</b><span class="sub">ORBITA ENERGY</span></div><div class="account-state"><span class="account-state-dot"></span><span><b>نسخه نمایشی</b><small>احراز هویت سرور هنوز راه‌اندازی نشده است.</small></span></div><button class="popover-footer" type="button" disabled title="پس از راه‌اندازی سرویس هویت فعال می‌شود">ورود / خروج · غیرفعال تا اتصال احراز هویت</button></div></div></div></header>
@@ -1250,6 +1284,27 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="grid sci-bottom"><div class="card"><div class="cardhead"><div><h3>اولویت‌های زنجیره تأمین</h3><span class="sub">نمونه موارد نیازمند تصمیم مدیریتی</span></div></div><div class="sci-priorities"><div><b class="sci-dot red"></b><span><strong>قطعه یدکی حیاتی کمپرسور</strong><small>بررسی زمان تأمین و موجودی اطمینان — سبلان</small></span><em>بالا</em></div><div><b class="sci-dot amber"></b><span><strong>مواد اولیه با پوشش پایین</strong><small>بازبینی برنامه خرید و پیش‌بینی مصرف — سیراف</small></span><em>متوسط</em></div><div><b class="sci-dot amber"></b><span><strong>محصول آماده در انتظار حمل</strong><small>هماهنگی برنامه بارگیری و اسناد — قطب سپهر لاوان</small></span><em>متوسط</em></div></div></div>
  <div class="card"><div class="cardhead"><div><h3>چرخه کنترل موجودی</h3><span class="sub">چارچوب پیشنهادی برای اتصال آینده</span></div></div><div class="sci-flow"><span>برنامه تولید</span><i>←</i><span>پیش‌بینی مصرف</span><i>←</i><span>نقطه سفارش</span><i>←</i><span>خرید و تأمین</span><i>←</i><span>دریافت و انبار</span></div><p class="sci-note">اتصال آتی به ERP/WMS و سامانه خرید باید با کنترل دسترسی، ثبت رویداد و تطبیق کدینگ کالا انجام شود؛ این صفحه اکنون به هیچ سامانه‌ای متصل نیست.</p></div></div>
 </section>
+
+<section class="section" id="procurement">
+ <div class="pagehead"><div><h1>مرکز مدیریت خرید و قراردادها</h1><p>کنترل درخواست‌های خرید، استعلام‌ها، سفارش‌ها، قراردادها و عملکرد تأمین‌کنندگان</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">محیط نمایشی — همه درخواست‌ها، مبالغ، قراردادها، تأمین‌کنندگان و تاریخ‌ها ساختگی هستند. هیچ استعلام، تعهد قراردادی یا سفارش واقعی ایجاد یا ارسال نمی‌شود.</div>
+ <div class="prc-toolbar"><label>شرکت <select id="prcCompany"><option value="all">همه شرکت‌ها</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="pole">قطب پتروشیمی سپهر لاوان</option></select></label><label>وضعیت <select id="prcState"><option value="all">همه وضعیت‌ها</option><option value="review">در حال بررسی</option><option value="quote">استعلام</option><option value="approved">تأییدشده</option><option value="ordered">سفارش‌گذاری‌شده</option><option value="delayed">دارای تأخیر</option></select></label><label>جست‌وجو <input id="prcSearch" type="search" placeholder="شماره، قلم یا تأمین‌کننده"></label></div>
+ <div class="grid kpis prc-kpis">
+  <div class="card"><div class="kpi-top">درخواست‌های باز</div><div class="value" id="prcOpen">۱۸</div><div class="trend">در گردش فرایند خرید</div></div>
+  <div class="card"><div class="kpi-top">در انتظار استعلام</div><div class="value" id="prcQuotes">۶</div><div class="trend">نیازمند دریافت پیشنهاد</div></div>
+  <div class="card"><div class="kpi-top">سفارش‌های باز</div><div class="value" id="prcOrders">۹</div><div class="trend">در انتظار تحویل کامل</div></div>
+  <div class="card"><div class="kpi-top">تحویل‌های دارای تأخیر</div><div class="value" id="prcLate">۳</div><div class="trend down">نیازمند پیگیری قراردادی</div></div>
+ </div>
+ <div class="prc-layout">
+  <div class="card prc-card"><div class="cardhead"><div><h3>وضعیت سبد درخواست‌های خرید</h3><span class="sub">تعداد پرونده‌ها بر اساس مرحله فرایند · نمونه</span></div><span class="ov-chip">PROCUREMENT PIPELINE</span></div><div id="prcPipeline" class="prc-pipeline"></div></div>
+  <div class="card prc-card"><div class="cardhead"><div><h3>شاخص‌های کنترل قرارداد</h3><span class="sub">پایش اسناد و تعهدات تأمین‌کننده</span></div><span class="ov-chip">CONTRACT CONTROL</span></div><div class="prc-contract-metrics"><div><small>قراردادهای فعال</small><b>۱۲</b><span>نمونه</span></div><div><small>در آستانه سررسید</small><b>۲</b><span>۳۰ روز آینده</span></div><div><small>کسری مدارک</small><b>۴</b><span>نیازمند تکمیل</span></div></div></div>
+ </div>
+ <div class="card prc-card prc-register"><div class="cardhead"><div><h3>دفتر درخواست خرید و سفارش‌ها</h3><span class="sub">فهرست نمونه قابل فیلتر</span></div><span class="ov-chip">PR / PO REGISTER</span></div><div class="tablewrap"><table><thead><tr><th>شماره پرونده</th><th>شرکت</th><th>شرح قلم / خدمت</th><th>تأمین‌کننده پیشنهادی</th><th>مرحله</th><th>تاریخ هدف</th><th>وضعیت</th><th>اقدام نمایشی</th></tr></thead><tbody id="prcRows"></tbody></table></div><div class="prc-log" id="prcLog">هیچ اقدام واقعی انجام نمی‌شود.</div></div>
+ <div class="grid prc-bottom">
+  <div class="card prc-card"><div class="cardhead"><div><h3>ارزیابی تأمین‌کنندگان</h3><span class="sub">امتیاز نمونه بر اساس کیفیت، تحویل و پاسخ‌گویی</span></div></div><div id="prcSuppliers" class="prc-suppliers"></div><p class="prc-note">وزن‌دهی پیشنهادی: کیفیت ۴۰٪، تحویل به‌موقع ۳۵٪، پاسخ‌گویی و خدمات ۲۵٪. معیارها باید با دستورالعمل مصوب خرید هلدینگ تطبیق داده شوند.</p></div>
+  <div class="card prc-card"><div class="cardhead"><div><h3>گیت‌های کنترلی فرایند خرید</h3><span class="sub">پیشنهاد برای گردش کار آینده</span></div></div><div class="prc-gates"><div><b>۱</b><span><strong>درخواست و توجیه نیاز</strong><small>تأیید نیاز، بودجه و مشخصات فنی</small></span></div><div><b>۲</b><span><strong>استعلام و ارزیابی</strong><small>رقابت‌پذیری، صلاحیت و تضاد منافع</small></span></div><div><b>۳</b><span><strong>تأیید و انعقاد</strong><small>مجوزهای مالی، حقوقی و امضای مجاز</small></span></div><div><b>۴</b><span><strong>تحویل و بستن سفارش</strong><small>کنترل کیفیت، رسید انبار و تسویه</small></span></div></div></div>
+ </div>
+</section>
 <section class="section" id="maintenance"><div class="pagehead"><div><h1>مدیریت دارایی و تعمیرات</h1><p>پایش قابلیت اطمینان، تعمیرات پیشگیرانه و توقفات</p></div></div><div class="grid kpis"><div class="card"><div class="kpi-top">MTBF</div><div class="value">۴۲۰ <span class="unit">ساعت</span></div></div><div class="card"><div class="kpi-top">MTTR</div><div class="value">۵.۶ <span class="unit">ساعت</span></div></div><div class="card"><div class="kpi-top">تعمیرات برنامه‌ریزی‌شده</div><div class="value">۸۹٪</div></div><div class="card"><div class="kpi-top">دستورکار باز</div><div class="value">۱۸</div></div></div><div class="maintenance-visual-suite">
 <div class="card maintenance-visual-card"><div class="cardhead"><div><h3>شاخص‌های قابلیت اطمینان</h3><span class="sub">مقادیر نمونه در بازه گزارش</span></div><span class="ov-chip">RELIABILITY</span></div><div class="reliability-metrics"><div><small>MTBF</small><b>۴۲۰</b><em>ساعت</em><i><u style="width:84%"></u></i><span>هدف نمایشی: ۵۰۰ ساعت</span></div><div><small>MTTR</small><b>۵.۶</b><em>ساعت</em><i><u style="width:70%"></u></i><span>هدف نمایشی: حداکثر ۸ ساعت</span></div><div><small>آمادگی تجهیزات حیاتی</small><b>۹۷.۴٪</b><i><u style="width:97.4%"></u></i><span>هدف: ۹۸٪</span></div></div></div>
 <div class="card maintenance-visual-card"><div class="cardhead"><div><h3>وضعیت دستورکارها</h3><span class="sub">توزیع تعداد · کل ۱۰۰٪</span></div><span class="ov-chip">WORK ORDERS</span></div><div class="wo-donut"><div class="wo-ring"><div><b>۱۸</b><small>باز</small></div></div><div class="wo-legend"><span><i class="wo-blue"></i>برنامه‌ریزی‌شده <b>۴۶٪</b></span><span><i class="wo-amber"></i>در حال اجرا <b>۲۸٪</b></span><span><i class="wo-red"></i>در انتظار قطعه <b>۱۶٪</b></span><span><i class="wo-slate"></i>تکمیل‌شده <b>۱۰٪</b></span></div></div><div class="maintenance-foot"><span>دستورکار باز</span><b>۱۸ مورد</b></div></div>
@@ -1411,7 +1466,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -1792,6 +1847,38 @@ root.querySelector('#sciRows').innerHTML=rows.map(x=>{const c=x.stock/x.use,stat
 root.querySelector('#sciLog').textContent='نمایش '+fa(rows.length)+' قلم از '+fa(items.length)+' قلم نمونه؛ '+fa(low.length)+' قلم زیر نقطه سفارش و '+fa(risk.length)+' قلم با زمان تأمین طولانی در این فیلتر.';
 }
 ['#sciCompany','#sciGroup','#sciHorizon'].forEach(sel=>root.querySelector(sel).addEventListener('change',render));render();})();
+
+
+/* Procurement demo register: filtering and local-only follow-up status */
+(function(){const root=document.getElementById('procurement');if(!root)return;
+const companies={sablan:'پتروشیمی سبلان',siraf:'سیراف انرژی',lavan:'شیمیایی لاوان',pole:'قطب پتروشیمی سپهر لاوان'};
+const states={review:'در حال بررسی',quote:'استعلام',approved:'تأییدشده',ordered:'سفارش‌گذاری‌شده',delayed:'دارای تأخیر'};
+const rows=[
+{id:'PR-1405-021',co:'sablan',item:'کیت آب‌بندی کمپرسور C-401',supplier:'تجهیز صنعت پارس',state:'quote',date:'۱۴۰۵/۱۰/۰۵'},
+{id:'PO-1405-014',co:'sablan',item:'یاتاقان تجهیز دوار',supplier:'پایا قطعه جنوب',state:'delayed',date:'۱۴۰۵/۰۹/۲۸'},
+{id:'PR-1405-026',co:'siraf',item:'مواد مصرفی فرایندی',supplier:'تأمین شیمی آریا',state:'review',date:'۱۴۰۵/۱۰/۱۲'},
+{id:'PO-1405-019',co:'siraf',item:'شیرآلات صنعتی',supplier:'کنترل‌گستر',state:'ordered',date:'۱۴۰۵/۱۰/۰۲'},
+{id:'PR-1405-031',co:'lavan',item:'موتور پمپ انتقال',supplier:'الکتروصنعت نوین',state:'approved',date:'۱۴۰۵/۱۰/۱۸'},
+{id:'PO-1405-022',co:'lavan',item:'ملزومات بسته‌بندی',supplier:'بسته‌بند جنوب',state:'delayed',date:'۱۴۰۵/۰۹/۲۹'},
+{id:'PR-1405-034',co:'pole',item:'شیر کنترلی یدکی',supplier:'کنترل‌گستر',state:'quote',date:'۱۴۰۵/۱۰/۲۰'},
+{id:'PO-1405-025',co:'pole',item:'تجهیزات بارگیری',supplier:'راهکار لجستیک',state:'ordered',date:'۱۴۰۵/۱۰/۰۸'},
+{id:'PR-1405-038',co:'sablan',item:'مواد شیمیایی تصفیه',supplier:'تأمین شیمی آریا',state:'review',date:'۱۴۰۵/۱۰/۲۲'},
+{id:'PR-1405-041',co:'siraf',item:'قطعات ابزار دقیق',supplier:'دقیق‌سازان',state:'approved',date:'۱۴۰۵/۱۰/۲۵'}];
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const suppliers=[['تجهیز صنعت پارس',91],['پایا قطعه جنوب',84],['تأمین شیمی آریا',88],['کنترل‌گستر',79],['راهکار لجستیک',86]];
+let reviewed=new Set();
+function render(){const co=root.querySelector('#prcCompany').value,st=root.querySelector('#prcState').value,q=root.querySelector('#prcSearch').value.trim().toLowerCase();
+const filtered=rows.filter(x=>(co==='all'||x.co===co)&&(st==='all'||x.state===st)&&[x.id,x.item,x.supplier,companies[x.co]].some(v=>v.toLowerCase().includes(q)));
+const counts=Object.fromEntries(Object.keys(states).map(k=>[k,rows.filter(x=>x.state===k).length]));
+root.querySelector('#prcOpen').textContent=fa(rows.filter(x=>x.state!=='approved').length+8);
+root.querySelector('#prcQuotes').textContent=fa(counts.quote+4);root.querySelector('#prcOrders').textContent=fa(counts.ordered+7);root.querySelector('#prcLate').textContent=fa(counts.delayed);
+root.querySelector('#prcPipeline').innerHTML=[['review','بررسی'],['quote','استعلام'],['approved','تأیید'],['ordered','سفارش'],['delayed','تأخیر']].map(([k,n])=>'<div class="prc-stage"><b>'+fa(counts[k])+'</b><small>'+n+'</small></div>').join('');
+root.querySelector('#prcRows').innerHTML=filtered.map(x=>'<tr><td>'+x.id+'</td><td>'+companies[x.co]+'</td><td>'+x.item+'</td><td>'+x.supplier+'</td><td>'+states[x.state]+'</td><td>'+x.date+'</td><td><span class="prc-pill '+(x.state==='delayed'?'danger':x.state==='quote'||x.state==='review'?'warn':'')+'">'+(reviewed.has(x.id)?'بررسی‌شده':states[x.state])+'</span></td><td><button class="prc-action" data-review="'+x.id+'">'+(reviewed.has(x.id)?'ثبت شد':'ثبت بررسی')+'</button></td></tr>').join('')||'<tr><td colspan="8">پرونده‌ای با این فیلتر پیدا نشد.</td></tr>';
+root.querySelector('#prcLog').textContent='نمایش '+fa(filtered.length)+' پرونده از '+fa(rows.length)+' پرونده نمونه. ثبت بررسی فقط در همین نشست مرورگر باقی می‌ماند.';
+root.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>{reviewed.add(b.dataset.review);render();root.querySelector('#prcLog').textContent='علامت بررسی نمایشی برای '+b.dataset.review+' ثبت شد؛ هیچ تأیید خرید یا تعهد قراردادی ایجاد نشده است.';}));
+}
+root.querySelector('#prcSuppliers').innerHTML=suppliers.map(x=>'<div class="prc-supplier"><strong>'+x[0]+'</strong><b>'+fa(x[1])+' / ۱۰۰</b><i><u style="width:'+x[1]+'%"></u></i></div>').join('');
+['#prcCompany','#prcState'].forEach(sel=>root.querySelector(sel).addEventListener('change',render));root.querySelector('#prcSearch').addEventListener('input',render);render();})();
 
 function updatePoc(){
  const company=document.getElementById('pocCompany')?.value||'all';
