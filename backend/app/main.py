@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from typing import Any
+from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Query
@@ -429,8 +429,8 @@ def alerts(
 def kpi_observations(
     kpi_code: str,
     company_id: str | None = None,
-    from_ts: datetime | None = Query(None, alias="from"),
-    to_ts: datetime | None = Query(None, alias="to"),
+    from_ts: Annotated[datetime | None, Query(alias="from")] = None,
+    to_ts: Annotated[datetime | None, Query(alias="to")] = None,
     principal: dict = Depends(require_scope("kpis:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
