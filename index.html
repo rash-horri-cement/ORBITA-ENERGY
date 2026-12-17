@@ -1018,6 +1018,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="crisiscenter"><span class="ico">⚠</span>مدیریت بحران و فرماندهی رخداد</button>
 <button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
 <button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
 <button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
@@ -2014,6 +2015,74 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 
 
 
+
+<section class="section" id="crisiscenter">
+ <style>
+ #crisiscenter .cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:14px 0}
+ #crisiscenter .cr-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+ #crisiscenter .cr-muted{font-size:12px;color:var(--muted)}
+ #crisiscenter .cr-num{font-size:27px;font-weight:800;color:var(--deep);margin:7px 0}
+ #crisiscenter .cr-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+ #crisiscenter select,#crisiscenter input,#crisiscenter textarea{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+ #crisiscenter button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--surface);color:var(--ink)}
+ #crisiscenter table{width:100%;border-collapse:collapse;min-width:720px}
+ #crisiscenter th,#crisiscenter td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}
+ #crisiscenter th{color:var(--muted)}
+ #crisiscenter .cr-table{overflow:auto}
+ #crisiscenter .cr-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#e7edf3;color:#29445a}
+ #crisiscenter .cr-red{background:#ffe0e0;color:#9e2929}#crisiscenter .cr-amber{background:#fff0d6;color:#87550b}#crisiscenter .cr-green{background:#e1f2e7;color:#28633d}
+ #crisiscenter .cr-step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ #crisiscenter .cr-step b{min-width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--deep)}
+ #crisiscenter .cr-banner{padding:12px;border-radius:10px;background:var(--mint);margin:10px 0}
+ #crisiscenter .cr-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+ @media(max-width:640px){#crisiscenter .cr-card{padding:11px}}
+ </style>
+ <div class="pagehead"><div><h1>مرکز مدیریت بحران و فرماندهی رخداد</h1><p>نمای یکپارچه وضعیت رخدادها، هماهنگی تیم‌ها، ثبت تصمیم‌ها و پیگیری بازگشت به شرایط پایدار</p></div><div class="date">Crisis Management · Incident Command</div></div>
+ <div class="alert" style="margin-bottom:14px">این مرکز یک نمونه نمایشی برای تمرین ساختار مدیریت بحران است. رخدادها، تماس‌ها، مسئولیت‌ها و زمان‌ها ساختگی‌اند؛ هیچ سامانه هشدار، مرکز تماس، شبکه عملیاتی یا نهاد امدادی به آن متصل نیست. ثبت موارد در این صفحه به‌معنای اعلام یا مدیریت یک بحران واقعی نیست.</div>
+ <div class="cr-toolbar">
+  <select id="crCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>تجارت بین‌الملل سکو</option><option>هلدینگ</option></select>
+  <select id="crSeverity"><option value="all">همه سطوح</option><option>سطح ۱</option><option>سطح ۲</option><option>سطح ۳</option></select>
+  <select id="crState"><option value="all">همه وضعیت‌ها</option><option>در حال ارزیابی</option><option>در حال هماهنگی</option><option>تحت کنترل</option><option>بسته‌شده</option></select>
+  <button id="crExport">خروجی CSV</button><button id="crPrint">چاپ نمای بحران</button>
+ </div>
+ <div class="cr-grid">
+  <div class="cr-card"><div class="cr-muted">رخدادهای ثبت‌شده</div><div class="cr-num" id="crTotal">۵</div><div class="cr-muted">در فهرست نمونه</div></div>
+  <div class="cr-card"><div class="cr-muted">رخدادهای فعال</div><div class="cr-num" id="crActive">۴</div><div class="cr-muted">نیازمند هماهنگی</div></div>
+  <div class="cr-card"><div class="cr-muted">جلسات فرماندهی برنامه‌ریزی‌شده</div><div class="cr-num">۲</div><div class="cr-muted">برنامه تمرینی نمایشی</div></div>
+  <div class="cr-card"><div class="cr-muted">اقدامات پیگیری‌شده</div><div class="cr-num" id="crProgress">۶۸٪</div><div class="cr-muted">درصد نمونه و غیرعملیاتی</div></div>
+ </div>
+ <div class="cr-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="cr-card"><h3>ساختار فرماندهی رخداد</h3>
+   <div class="cr-step"><b>۱</b><div><strong>فرمانده رخداد</strong><div class="cr-muted">تعیین اولویت‌ها، تصویب تصمیم‌ها و هماهنگی سطح مدیریتی</div></div></div>
+   <div class="cr-step"><b>۲</b><div><strong>عملیات</strong><div class="cr-muted">هماهنگی واحدهای تخصصی و پیگیری وضعیت خدمات و تولید</div></div></div>
+   <div class="cr-step"><b>۳</b><div><strong>برنامه‌ریزی و اطلاعات</strong><div class="cr-muted">ثبت وضعیت، پیش‌بینی نیازها و تهیه گزارش موقعیت</div></div></div>
+   <div class="cr-step"><b>۴</b><div><strong>پشتیبانی و منابع</strong><div class="cr-muted">هماهنگی منابع، تأمین خدمات و پشتیبانی موردنیاز</div></div></div>
+   <div class="cr-step"><b>۵</b><div><strong>ارتباطات و ثبت تصمیم</strong><div class="cr-muted">اطلاع‌رسانی تأییدشده، ثبت تصمیم‌ها و نگهداری سوابق</div></div></div>
+  </div>
+  <div class="cr-card"><h3>چرخه استاندارد مدیریت رخداد</h3>
+   <div class="cr-banner"><b>تشخیص و ثبت</b><div class="cr-muted">ثبت منبع گزارش، زمان، محل کلی و اطلاعات تأییدشده</div></div>
+   <div class="cr-banner"><b>ارزیابی و سطح‌بندی</b><div class="cr-muted">بررسی اثر بر افراد، محیط‌زیست، دارایی و تداوم خدمت</div></div>
+   <div class="cr-banner"><b>هماهنگی و اقدام</b><div class="cr-muted">ارجاع به مسئولان مجاز و پیگیری برنامه مصوب سازمان</div></div>
+   <div class="cr-banner"><b>بازگشت و درس‌آموخته</b><div class="cr-muted">تأیید پایداری، بستن رخداد و ثبت بهبودهای بعدی</div></div>
+  </div>
+ </div>
+ <div class="cr-card" style="margin:14px 0"><h3>فهرست رخدادها</h3><div class="cr-table"><table><thead><tr><th>شناسه</th><th>شرکت / حوزه</th><th>شرح رخداد نمونه</th><th>سطح</th><th>فرمانده / مالک</th><th>وضعیت</th><th>آخرین به‌روزرسانی</th></tr></thead><tbody id="crRows"></tbody></table></div><div id="crCount" class="cr-muted" style="margin-top:9px"></div></div>
+ <div class="cr-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="cr-card"><h3>ثبت رخداد تمرینی</h3><p class="cr-muted">فرم فقط یک رکورد نمایشی به فهرست همین نشست اضافه می‌کند.</p>
+   <div class="cr-form"><input id="crNewTitle" placeholder="عنوان رخداد تمرینی"><select id="crNewCompany"><option>هلدینگ</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>تجارت بین‌الملل سکو</option></select><select id="crNewSeverity"><option>سطح ۱</option><option>سطح ۲</option><option>سطح ۳</option></select><select id="crNewOwner"><option>فرمانده کشیک</option><option>مدیر عملیات</option><option>مدیر HSE</option><option>مدیر پشتیبانی</option></select></div>
+   <button id="crAdd" style="margin-top:10px">افزودن رخداد تمرینی</button><div id="crFormMsg" class="cr-muted" style="margin-top:8px" aria-live="polite"></div>
+  </div>
+  <div class="cr-card"><h3>گزارش وضعیت فرماندهی</h3><div class="cr-muted">الگوی گزارش موقعیت برای نشست‌های هماهنگی</div>
+   <div class="cr-step"><b>۱</b><div><strong>وضعیت فعلی</strong><div class="cr-muted">شرح کوتاه و تأییدشده از وضعیت رخداد</div></div></div>
+   <div class="cr-step"><b>۲</b><div><strong>اثر و اولویت</strong><div class="cr-muted">اثر بر افراد، محیط‌زیست، تولید و خدمات حیاتی</div></div></div>
+   <div class="cr-step"><b>۳</b><div><strong>تصمیم‌ها و مسئولان</strong><div class="cr-muted">تصمیم مصوب، مسئول پیگیری و موعد بازبینی</div></div></div>
+   <div class="cr-step"><b>۴</b><div><strong>نیازهای پشتیبانی</strong><div class="cr-muted">منابع یا هماهنگی‌های موردنیاز برای ادامه کار</div></div></div>
+   <div class="cr-step"><b>۵</b><div><strong>شرایط خاتمه</strong><div class="cr-muted">معیارهای تأیید بازگشت به وضعیت پایدار</div></div></div>
+  </div>
+ </div>
+ <div class="cr-card"><h3>ثبت تصمیم‌های جلسه فرماندهی</h3><div class="cr-form"><input id="crDecision" placeholder="عنوان تصمیم یا مصوبه"><input id="crDecisionOwner" placeholder="مسئول پیگیری"><input id="crDecisionDue" placeholder="موعد بازبینی"></div><button id="crSaveDecision" style="margin-top:10px">ثبت تصمیم نمایشی</button><div id="crDecisionLog" class="cr-muted" style="margin-top:9px" aria-live="polite">هنوز تصمیمی در این نشست ثبت نشده است.</div></div>
+</section>
+
 <section class="section" id="ermbcm">
  <style>
  #ermbcm .erm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
@@ -2199,7 +2268,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3247,6 +3316,27 @@ const filtered=()=>risks.filter(r=>($('ermCompany').value==='all'||r.company===$
 function render(){const a=filtered();$('ermRows').innerHTML=a.map(r=>'<tr><td><b>'+r.id+'</b><br><span class="erm-muted">'+r.company+'</span></td><td>'+r.title+'<br><span class="erm-muted">'+r.cat+'</span></td><td>'+r.p+'/5</td><td>'+r.i+'/5</td><td>'+r.score+' ← '+r.res+' <span class="erm-pill '+cls(r.res)+'">'+level(r.res)+'</span></td><td>'+r.owner+'</td><td>'+r.action+'</td><td>'+r.status+'</td></tr>').join('');$('ermCount').textContent='نمایش '+a.length+' مورد از '+risks.length+' ریسک نمونه';$('ermTotal').textContent=risks.length;$('ermSevere').textContent=risks.filter(r=>r.res>=10).length;
 const counts={};risks.forEach(r=>{const key=r.p+','+r.i;counts[key]=(counts[key]||0)+1});let html='';for(let impact=5;impact>=1;impact--)for(let prob=1;prob<=5;prob++){const score=impact*prob;const c=score>=15?'m-crit':score>=10?'m-high':score>=5?'m-med':'m-low';html+='<div class="erm-cell '+c+'" title="احتمال '+prob+'، پیامد '+impact+'">'+(counts[prob+','+impact]||'·')+'</div>'}$('ermMatrix').innerHTML=html;}
 ['ermCompany','ermCategory','ermLevel','ermSearch'].forEach(id=>$(id).addEventListener('input',render));$('ermExport').addEventListener('click',()=>{const cols=['id','company','title','cat','p','i','score','res','owner','action','status'];const csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-erm-bcm-demo.csv';a.click();URL.revokeObjectURL(a.href)});$('ermPrint').addEventListener('click',()=>window.print());$('ermActions').addEventListener('click',e=>{const b=e.target.closest('[data-erm-action]');if(!b)return;b.textContent='بازبینی ثبت شد';b.disabled=true;$('ermLog').textContent='بازبینی نمایشی در همین نشست ثبت شد؛ این تغییر به پایگاه داده ارسال نشده است.'});render();
+})();
+</script>
+
+
+<script id="orbita-crisiscenter-script">
+(()=>{const root=document.getElementById('crisiscenter');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
+let incidents=[
+{id:'CR-1405-001',company:'پتروشیمی سبلان',area:'تأمین انرژی',title:'سناریوی تمرینی محدودیت تأمین یوتیلیتی',level:'سطح ۲',owner:'مدیر عملیات',state:'در حال هماهنگی',updated:'۱۴۰۵/۰۹/۲۸'},
+{id:'CR-1405-002',company:'سیراف انرژی',area:'تجهیزات',title:'تمرین خروج تجهیز کلیدی از سرویس',level:'سطح ۲',owner:'مدیر تعمیرات',state:'تحت کنترل',updated:'۱۴۰۵/۰۹/۲۷'},
+{id:'CR-1405-003',company:'تجارت بین‌الملل سکو',area:'لجستیک',title:'تمرین اختلال در مسیر حمل صادراتی',level:'سطح ۱',owner:'مدیر لجستیک',state:'در حال ارزیابی',updated:'۱۴۰۵/۰۹/۲۶'},
+{id:'CR-1405-004',company:'هلدینگ',area:'فناوری اطلاعات',title:'تمرین عدم دسترس‌پذیری سامانه گزارش‌دهی',level:'سطح ۲',owner:'مدیر فناوری اطلاعات',state:'در حال هماهنگی',updated:'۱۴۰۵/۰۹/۲۵'},
+{id:'CR-1405-005',company:'شیمیایی لاوان',area:'محیط‌زیست',title:'تمرین بررسی گزارش زیست‌محیطی',level:'سطح ۳',owner:'مدیر HSE',state:'بسته‌شده',updated:'۱۴۰۵/۰۹/۲۴'}
+];
+const active=x=>x.state!=='بسته‌شده';
+function filtered(){return incidents.filter(x=>($('crCompany').value==='all'||x.company===$('crCompany').value)&&($('crSeverity').value==='all'||x.level===$('crSeverity').value)&&($('crState').value==='all'||x.state===$('crState').value))}
+function render(){const a=filtered();$('crRows').innerHTML=a.map(x=>'<tr><td><b>'+x.id+'</b></td><td>'+x.company+'<br><span class="cr-muted">'+x.area+'</span></td><td>'+x.title+'</td><td><span class="cr-pill '+(x.level==='سطح ۱'?'cr-red':x.level==='سطح ۲'?'cr-amber':'cr-green')+'">'+x.level+'</span></td><td>'+x.owner+'</td><td>'+x.state+'</td><td>'+x.updated+'</td></tr>').join('');$('crCount').textContent='نمایش '+a.length+' مورد از '+incidents.length+' رخداد نمونه';$('crTotal').textContent=incidents.length;$('crActive').textContent=incidents.filter(active).length}
+['crCompany','crSeverity','crState'].forEach(id=>$(id).addEventListener('change',render));
+$('crAdd').addEventListener('click',()=>{const title=$('crNewTitle').value.trim();if(!title){$('crFormMsg').textContent='برای ثبت تمرین، عنوان رخداد را وارد کنید.';return}const id='CR-DEMO-'+String(incidents.length+1).padStart(3,'0');incidents.unshift({id,company:$('crNewCompany').value,area:'تمرین سازمانی',title,level:$('crNewSeverity').value,owner:$('crNewOwner').value,state:'در حال ارزیابی',updated:'ثبت در نشست جاری'});$('crNewTitle').value='';$('crFormMsg').textContent='رخداد تمرینی '+id+' به فهرست محلی اضافه شد؛ در سرور ذخیره نشده است.';render()});
+$('crSaveDecision').addEventListener('click',()=>{const title=$('crDecision').value.trim(),owner=$('crDecisionOwner').value.trim(),due=$('crDecisionDue').value.trim();if(!title){$('crDecisionLog').textContent='عنوان تصمیم را وارد کنید.';return}$('crDecisionLog').textContent='تصمیم نمایشی: '+title+' | مسئول: '+(owner||'تعیین‌نشده')+' | موعد: '+(due||'تعیین‌نشده')+' — فقط در همین نشست مرورگر.';$('crDecision').value=''});
+$('crExport').addEventListener('click',()=>{const cols=['id','company','area','title','level','owner','state','updated'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-crisis-command-demo.csv';a.click();URL.revokeObjectURL(a.href)});
+$('crPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
 
