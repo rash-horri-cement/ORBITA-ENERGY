@@ -3917,7 +3917,7 @@ function exportSectionPDF(sectionId){
  let win=null;
  try{win=window.open('','_blank');}catch(e){}
  if(win){
-  try{win.document.open();win.document.write(doc);win.document.close();win.onload=function(){setTimeout(function(){win.focus();win.print();},700);};setTimeout(function(){try{if(!win.closed){win.focus();win.print();}}catch(e){}},1800);return;}catch(e){try{win.close();}catch(x){}}
+  try{let printStarted=false;const startPrint=function(){if(printStarted)return;printStarted=true;setTimeout(function(){try{win.focus();win.print();}catch(e){}},700);};win.document.open();win.document.write(doc);win.document.close();win.onload=startPrint;setTimeout(startPrint,1400);return;}catch(e){try{win.close();}catch(x){}}
  }
  const frame=document.createElement('iframe');
  frame.setAttribute('title','چاپ و ذخیره گزارش PDF');
