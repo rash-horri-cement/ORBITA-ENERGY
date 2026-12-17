@@ -3908,14 +3908,14 @@ async function exportSectionPDF(sectionId){
   function newPage(){
    pageNo++;
    page=document.createElement('div');page.className='orbita-pdf-page';
-   page.style.cssText='width:'+pageWidth+'px;height:'+pageHeight+'px;position:relative;overflow:hidden;background:#fff;padding:27px 32px 48px;box-sizing:border-box;page-break-after:always;break-after:page;direction:rtl;';
+   page.style.cssText='width:'+pageWidth+'px;height:'+pageHeight+'px;position:relative;overflow:hidden;background:#fff;padding:27px 32px 48px;box-sizing:border-box;page-break-after:always;break-after:page;break-inside:avoid;page-break-inside:avoid;direction:rtl;';
    const head=document.createElement('div');
    head.style.cssText='height:42px;border-bottom:2px solid #47785b;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:8px;color:#173d32;font-size:12px;font-weight:700;';
    const brand=document.createElement('span');brand.textContent='ORBITA ENERGY';
    brand.style.cssText='direction:ltr;letter-spacing:1px;color:#47785b;';
    const title=document.createElement('span');title.textContent=reportTitle;
    head.append(brand,title);
-   content=document.createElement('div');content.className='orbita-pdf-page-content';
+   content=document.createElement('div');content.className='orbita-pdf-page-content '+(sectionId==='security'?'security-page':'capabilities-page');
    content.style.cssText='height:'+contentLimit+'px;max-height:'+contentLimit+'px;overflow:hidden;width:100%;';
    const foot=document.createElement('div');
    foot.className='orbita-pdf-page-footer';
@@ -3944,6 +3944,7 @@ async function exportSectionPDF(sectionId){
   }
   function makeRow(items,cols){
    const row=document.createElement('div');
+   row.className=items.length&&items[0].classList.contains('sec-card')?'sec-grid':(items.length&&items[0].classList.contains('sec-step')?'sec-steps':'cap-grid');
    row.style.cssText='display:grid;grid-template-columns:repeat('+cols+',minmax(0,1fr));gap:10px;width:100%;margin:0 0 10px;align-items:stretch;';
    items.forEach(item=>{item.style.minWidth='0';item.style.breakInside='avoid';item.style.pageBreakInside='avoid';row.append(item);});
    return row;
