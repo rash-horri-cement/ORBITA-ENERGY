@@ -15,7 +15,7 @@
 | GET | /companies | شرکت‌های مجاز کاربر | org:read |
 | GET | /sites | سایت‌ها با فیلتر شرکت | org:read |
 | GET | /units | واحدهای فرایندی | operations:read |
-| GET | /assets | تجهیزات و وضعیت | assets:read |
+| GET | /assets | تجهیزات و وضعیت | assets:read |\n| GET | /assets/failures | تاریخچه خرابی، توقف و اثر تولید دارایی | assets:read |
 | GET | /production/records | سوابق تولید | production:read |
 | GET | /quality/results | نتایج آزمایشگاه و کیفیت | quality:read |
 | GET | /energy/readings | مصرف حامل‌های انرژی | energy:read |
