@@ -240,6 +240,39 @@ def energy_readings(
     ))
 
 
+@app.get("/api/v1/maintenance/plans", tags=["Maintenance"])
+def maintenance_plans(company_id: str | None = None, asset_id: UUID | None = None,
+    priority: str | None = None, due_state: str | None = None,
+    principal: dict = Depends(require_scope("maintenance:read")),
+    limit: int = Query(50, ge=1, le=500)):
+    if priority and priority not in {"low", "medium", "high", "critical"}:
+        raise HTTPException(status_code=400, detail="Invalid priority")
+    if due_state and due_state not in {"future", "overdue", "unscheduled"}:
+        raise HTTPException(status_code=400, detail="Invalid due_state")
+    scope = _scope(principal, "maintenance:read", company_id)
+    return _collection(_query(
+        """SELECT mp.id,mp.plan_code,s.company_id,s.id AS site_id,u.id AS unit_id,
+        a.id AS asset_id,a.asset_tag,a.name AS asset_name,a.criticality,
+        mp.strategy,mp.interval_days,mp.interval_operating_hours,mp.last_completed_at,
+        mp.next_due_at,mp.grace_days,mp.priority,mp.task_description,mp.owner_role,mp.is_active,
+        CASE WHEN mp.next_due_at IS NULL THEN 'unscheduled'
+             WHEN mp.next_due_at + make_interval(days => mp.grace_days) < now() THEN 'overdue'
+             WHEN mp.next_due_at < now() THEN 'due' ELSE 'future' END AS due_state
+        FROM maintenance_plans mp JOIN assets a ON a.id=mp.asset_id
+        JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
+        WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
+        AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        AND (CAST(:asset_id AS uuid) IS NULL OR mp.asset_id=CAST(:asset_id AS uuid))
+        AND (CAST(:priority AS text) IS NULL OR mp.priority=:priority)
+        AND (CAST(:due_state AS text) IS NULL OR
+          (CASE WHEN mp.next_due_at IS NULL THEN 'unscheduled'
+                WHEN mp.next_due_at + make_interval(days => mp.grace_days) < now() THEN 'overdue'
+                WHEN mp.next_due_at < now() THEN 'due' ELSE 'future' END)=:due_state)
+        AND mp.is_active=true ORDER BY mp.next_due_at NULLS LAST LIMIT :limit""",
+        _site_params(scope, limit, asset_id=asset_id, priority=priority, due_state=due_state),
+    ))
+
+
 @app.get("/api/v1/maintenance/work-orders", tags=["Maintenance"])
 def work_orders(
     company_id: str | None = None,
