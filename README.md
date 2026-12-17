@@ -12,6 +12,7 @@
 - مرکز هشدارهای قابل جست‌وجو و فیلتر، چاپ گزارش و خروجی CSV
 - صفحه معماری داده و بانک اطلاعاتی مرکزی شامل لایه‌های یکپارچه‌سازی، کاتالوگ KPI، کنترل کیفیت داده و اصول امنیت OT/IT
 - سند تفصیلی معماری پیشنهادی: [docs/DATA-ARCHITECTURE.md](docs/DATA-ARCHITECTURE.md)
+- کاتالوگ شاخص‌ها، قرارداد داده و حاکمیت KPI: [docs/KPI-DATA-GOVERNANCE.md](docs/KPI-DATA-GOVERNANCE.md)
 - مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
 - قرارداد API فقط‌خواندنی: [docs/API-CONTRACT.md](docs/API-CONTRACT.md)
 - ماتریس نقش‌ها و روش تخصیص دسترسی: [docs/ROLE-ACCESS-MATRIX.md](docs/ROLE-ACCESS-MATRIX.md)
