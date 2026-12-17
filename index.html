@@ -1018,6 +1018,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
 <button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
 <button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
 <button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
@@ -2012,6 +2013,66 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </div></section>
 
 
+
+<section class="section" id="ermbcm">
+ <style>
+ #ermbcm .erm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+ #ermbcm .erm-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+ #ermbcm .erm-num{font-size:27px;font-weight:800;margin:6px 0;color:var(--deep)}
+ #ermbcm .erm-muted{color:var(--muted);font-size:12px}
+ #ermbcm .erm-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+ #ermbcm select,#ermbcm input{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+ #ermbcm button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--surface);color:var(--ink)}
+ #ermbcm .erm-table{overflow:auto}#ermbcm table{width:100%;border-collapse:collapse;min-width:760px}
+ #ermbcm th,#ermbcm td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}
+ #ermbcm th{color:var(--muted);font-weight:700}
+ #ermbcm .erm-pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;background:#e8eef5;color:#24445b}
+ #ermbcm .erm-high{background:#ffeadb;color:#9a4c13}#ermbcm .erm-critical{background:#ffe0e0;color:#a52e2e}#ermbcm .erm-low{background:#e2f3e8;color:#23663d}
+ #ermbcm .erm-matrix{display:grid;grid-template-columns:repeat(5,minmax(35px,1fr));gap:5px}
+ #ermbcm .erm-cell{min-height:43px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#172b3b}
+ #ermbcm .m-low{background:#c9e8d2}#ermbcm .m-med{background:#f4e3a8}#ermbcm .m-high{background:#f4c18b}#ermbcm .m-crit{background:#e99b9b}
+ #ermbcm .erm-scenario{border-right:3px solid var(--amber);padding:10px 12px;margin:8px 0;background:var(--surface);border-radius:8px}
+ @media(max-width:650px){#ermbcm .erm-card{padding:11px}}
+ </style>
+ <div class="pagehead"><div><h1>مرکز مدیریت ریسک سازمانی و تداوم کسب‌وکار</h1><p>ثبت و ارزیابی ریسک، پایش اقدامات کنترلی، تحلیل اثر کسب‌وکار و آمادگی بازیابی خدمات حیاتی</p></div><div class="date">ERM · BCM · نسخه نمایشی</div></div>
+ <div class="alert" style="margin-bottom:14px">هشدار داده: تمام ریسک‌ها، امتیازها، مالکان، مهلت‌ها و مقادیر RTO/RPO در این صفحه نمونه و شبیه‌سازی‌شده‌اند. این اطلاعات جایگزین ارزیابی رسمی ریسک، تحلیل اثر کسب‌وکار (BIA)، تأیید مالکان ریسک یا برنامه مصوب تداوم کسب‌وکار نیستند؛ هیچ سامانه رخداد یا کنترل عملیاتی به این صفحه متصل نیست.</div>
+ <div class="erm-toolbar">
+  <select id="ermCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>تجارت بین‌الملل سکو</option><option>هلدینگ</option></select>
+  <select id="ermCategory"><option value="all">همه حوزه‌ها</option><option>عملیاتی</option><option>تأمین و انرژی</option><option>بازار و لجستیک</option><option>فناوری و داده</option><option>مالی و قراردادی</option><option>HSE و محیط‌زیست</option></select>
+  <select id="ermLevel"><option value="all">همه سطوح</option><option>بحرانی</option><option>بالا</option><option>متوسط</option><option>پایین</option></select>
+  <input id="ermSearch" placeholder="جست‌وجوی عنوان یا مالک..." />
+  <button id="ermExport">خروجی CSV</button><button id="ermPrint">چاپ گزارش</button>
+ </div>
+ <div class="erm-grid">
+  <div class="erm-card"><div class="erm-muted">ریسک‌های ثبت‌شده</div><div class="erm-num" id="ermTotal">۱۲</div><div class="erm-muted">در رجیستر نمونه هلدینگ</div></div>
+  <div class="erm-card"><div class="erm-muted">ریسک‌های بالا و بحرانی</div><div class="erm-num" id="ermSevere">۶</div><div class="erm-muted">نیازمند بازبینی مالک ریسک</div></div>
+  <div class="erm-card"><div class="erm-muted">اقدامات سررسیدگذشته</div><div class="erm-num">۳</div><div class="erm-muted">بر اساس تاریخ‌های نمایشی</div></div>
+  <div class="erm-card"><div class="erm-muted">پوشش برنامه پاسخ</div><div class="erm-num">۷۵٪</div><div class="erm-muted">شاخص نمونه، نه وضعیت واقعی</div></div>
+ </div>
+ <div class="erm-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="erm-card"><h3>ماتریس احتمال × پیامد</h3><div class="erm-muted">تعداد ریسک‌های نمونه در هر خانه · محور عمودی: پیامد، افقی: احتمال</div><div id="ermMatrix" class="erm-matrix" style="margin-top:12px"></div><div class="erm-muted" style="margin-top:8px">سبز: پایین · زرد: متوسط · نارنجی: بالا · قرمز: بحرانی</div></div>
+  <div class="erm-card"><h3>سناریوهای تداوم کسب‌وکار</h3>
+   <div class="erm-scenario"><b>اختلال در تأمین گاز خوراک</b><div class="erm-muted">اولویت: بالا · بررسی منابع جایگزین و سناریوی کاهش بار</div></div>
+   <div class="erm-scenario"><b>قطع برق و یوتیلیتی</b><div class="erm-muted">اولویت: بحرانی · ارزیابی پشتیبان برق و توالی راه‌اندازی ایمن</div></div>
+   <div class="erm-scenario"><b>اختلال بندر و مسیر صادرات</b><div class="erm-muted">اولویت: بالا · مسیرهای جایگزین حمل و مدیریت موجودی</div></div>
+   <div class="erm-scenario"><b>عدم دسترس‌پذیری سامانه‌های داده</b><div class="erm-muted">اولویت: بالا · بازیابی نسخه پشتیبان و تداوم فرایندهای دستی کنترل‌شده</div></div>
+   <div class="erm-scenario"><b>خروج تجهیز کلیدی از سرویس</b><div class="erm-muted">اولویت: بالا · قطعات بحرانی، تعمیرات و ظرفیت جایگزین</div></div>
+  </div>
+ </div>
+ <div class="erm-card" style="margin:14px 0"><h3>رجیستر ریسک سازمانی</h3><div class="erm-table"><table><thead><tr><th>شناسه / شرکت</th><th>ریسک و حوزه</th><th>احتمال</th><th>پیامد</th><th>امتیاز ذاتی ← باقیمانده</th><th>مالک</th><th>اقدام کنترلی / موعد</th><th>وضعیت</th></tr></thead><tbody id="ermRows"></tbody></table></div><div id="ermCount" class="erm-muted" style="margin-top:10px"></div></div>
+ <div class="erm-card" style="margin:14px 0"><h3>برنامه‌های تداوم خدمات حیاتی</h3><div class="erm-table"><table><thead><tr><th>خدمت / فرایند حیاتی</th><th>شرکت</th><th>RTO هدف</th><th>RPO هدف</th><th>وابستگی کلیدی</th><th>راهکار تداوم نمونه</th><th>آخرین آزمون</th></tr></thead><tbody>
+ <tr><td>تأمین یوتیلیتی تولید</td><td>پتروشیمی سبلان</td><td>۴ ساعت</td><td>۱ ساعت</td><td>برق، بخار، آب</td><td>توالی بازیابی و منابع پشتیبان</td><td>۱۴۰۵/۰۷/۱۵</td></tr>
+ <tr><td>تولید و بارگیری محصول</td><td>سیراف انرژی</td><td>۸ ساعت</td><td>۲ ساعت</td><td>تجهیزات و لجستیک</td><td>اولویت‌بندی سفارش و ظرفیت جایگزین</td><td>۱۴۰۵/۰۶/۲۸</td></tr>
+ <tr><td>اسناد فروش و صادرات</td><td>تجارت بین‌الملل سکو</td><td>۱۲ ساعت</td><td>۴ ساعت</td><td>ERP، بانک اسناد، حمل</td><td>فرایند جایگزین مستند و نسخه پشتیبان</td><td>۱۴۰۵/۰۸/۰۲</td></tr>
+ <tr><td>گزارش‌دهی مدیریتی</td><td>هلدینگ</td><td>۲۴ ساعت</td><td>۸ ساعت</td><td>انبار داده و شبکه</td><td>بازیابی نسخه پشتیبان و گزارش جایگزین</td><td>۱۴۰۵/۰۷/۲۰</td></tr>
+ </tbody></table></div><div class="erm-muted" style="margin-top:8px">RTO و RPO صرفاً مقادیر آزمایشی‌اند و باید از طریق BIA، تحلیل وابستگی‌ها و تصویب مالکان فرایند تعیین شوند.</div></div>
+ <div class="erm-card"><h3>پیگیری اقدامات کاهنده ریسک</h3><div class="erm-table"><table><thead><tr><th>اقدام</th><th>مالک</th><th>موعد</th><th>وضعیت نمایشی</th><th>ثبت بازبینی</th></tr></thead><tbody id="ermActions">
+ <tr><td>تکمیل تحلیل وابستگی یوتیلیتی</td><td>مدیر عملیات</td><td>۱۴۰۵/۱۰/۰۵</td><td><span class="erm-pill erm-high">در حال انجام</span></td><td><button data-erm-action="0">ثبت بازبینی</button></td></tr>
+ <tr><td>بازنگری سناریوی حمل جایگزین</td><td>مدیر بازرگانی</td><td>۱۴۰۵/۰۹/۲۸</td><td><span class="erm-pill erm-critical">نیازمند پیگیری</span></td><td><button data-erm-action="1">ثبت بازبینی</button></td></tr>
+ <tr><td>آزمون بازیابی نسخه پشتیبان</td><td>مدیر فناوری اطلاعات</td><td>۱۴۰۵/۱۰/۱۲</td><td><span class="erm-pill erm-low">برنامه‌ریزی‌شده</span></td><td><button data-erm-action="2">ثبت بازبینی</button></td></tr>
+ </tbody></table></div><div id="ermLog" class="erm-muted" style="margin-top:10px" aria-live="polite">ثبت بازبینی فقط در همین نشست مرورگر نمایش داده می‌شود و در سامانه مرکزی ذخیره نمی‌شود.</div></div>
+</section>
+
 <section class="section" id="watercenter">
  <div class="pagehead"><div><h1>مرکز هوشمندی آب و محیط‌زیست</h1><p>پایش منابع آب، مصرف فرایندی، تصفیه‌خانه، پساب و انطباق شاخص‌های زیست‌محیطی</p></div><div class="date">Water & Environmental Intelligence · نسخه نمایشی</div></div>
  <div class="alert" style="margin-bottom:14px">تمام اعداد، نتایج کیفیت آب، حدود و وضعیت‌ها ساختگی و نمایشی‌اند. این صفحه به کنتورها، آزمایشگاه، تصفیه‌خانه، سامانه پایش پیوسته یا مراجع محیط‌زیستی متصل نیست و برای اثبات انطباق قانونی یا ایمنی آب قابل استفاده نیست.</div>
@@ -2138,7 +2199,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3163,4 +3224,30 @@ $('pmoForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormDa
 $('pmoExport').addEventListener('click',()=>{const rows=[['کد','عنوان','شرکت','پیمانکار','شروع','پایان','پیشرفت برنامه','پیشرفت واقعی','انحراف','وضعیت'],...filtered().map(x=>[x.code,x.title,x.company,x.contractor,x.start,x.finish,x.planned,x.actual,x.actual-x.planned,x.state])];const blob=new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='orbita-pmo-demo.csv';a.click();URL.revokeObjectURL(url);});
 $('pmoPrint').addEventListener('click',()=>window.print());render();})();
 </script></script>
+
+<script id="orbita-ermbcm-script">
+(()=>{const root=document.getElementById('ermbcm');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
+const risks=[
+{id:'ER-001',company:'پتروشیمی سبلان',title:'نوسان یا محدودیت تأمین گاز خوراک',cat:'تأمین و انرژی',p:4,i:5,owner:'مدیر زنجیره تأمین',score:20,res:15,action:'تنوع‌بخشی سناریوهای تأمین · ۱۴۰۵/۱۰/۰۵',status:'در حال کنترل'},
+{id:'ER-002',company:'سیراف انرژی',title:'کاهش دسترس‌پذیری تجهیز دوار کلیدی',cat:'عملیاتی',p:4,i:4,owner:'مدیر تعمیرات',score:16,res:12,action:'تحلیل قابلیت اطمینان و قطعات بحرانی · ۱۴۰۵/۱۰/۰۸',status:'نیازمند پیگیری'},
+{id:'ER-003',company:'تجارت بین‌الملل سکو',title:'تأخیر در مسیر حمل و صادرات',cat:'بازار و لجستیک',p:4,i:4,owner:'مدیر لجستیک',score:16,res:12,action:'ارزیابی مسیرها و ظرفیت جایگزین · ۱۴۰۵/۱۰/۰۲',status:'در حال کنترل'},
+{id:'ER-004',company:'هلدینگ',title:'اختلال در دسترس‌پذیری داده‌های مدیریتی',cat:'فناوری و داده',p:3,i:5,owner:'مدیر فناوری اطلاعات',score:15,res:10,action:'بازبینی بازیابی و تداوم سرویس · ۱۴۰۵/۱۰/۱۲',status:'در حال کنترل'},
+{id:'ER-005',company:'شیمیایی لاوان',title:'تغییر الزامات زیست‌محیطی',cat:'HSE و محیط‌زیست',p:3,i:4,owner:'مدیر HSE',score:12,res:9,action:'پایش الزامات و برنامه انطباق · ۱۴۰۵/۱۰/۱۵',status:'برنامه‌ریزی‌شده'},
+{id:'ER-006',company:'هلدینگ',title:'تمرکز مطالبات و ریسک نقدینگی',cat:'مالی و قراردادی',p:3,i:4,owner:'مدیر مالی',score:12,res:9,action:'سناریوی جریان نقد و حدود اعتباری · ۱۴۰۵/۱۰/۱۰',status:'نیازمند پیگیری'},
+{id:'ER-007',company:'پتروشیمی سبلان',title:'نوسان کیفیت آب ورودی',cat:'HSE و محیط‌زیست',p:3,i:3,owner:'مدیر خدمات فنی',score:9,res:6,action:'تقویت کنترل کیفیت ورودی · ۱۴۰۵/۱۰/۱۸',status:'در حال کنترل'},
+{id:'ER-008',company:'سیراف انرژی',title:'تأخیر در تأمین قطعات یدکی',cat:'تأمین و انرژی',p:3,i:3,owner:'مدیر تدارکات',score:9,res:6,action:'بازنگری اقلام با زمان تأمین طولانی · ۱۴۰۵/۱۰/۲۰',status:'برنامه‌ریزی‌شده'},
+{id:'ER-009',company:'تجارت بین‌الملل سکو',title:'تغییر شرایط قرارداد مشتری',cat:'مالی و قراردادی',p:2,i:4,owner:'مدیر قراردادها',score:8,res:6,action:'بازبینی بندهای قراردادی · ۱۴۰۵/۱۰/۲۲',status:'در حال کنترل'},
+{id:'ER-010',company:'شیمیایی لاوان',title:'توقف مقطعی خط بسته‌بندی',cat:'عملیاتی',p:2,i:3,owner:'مدیر تولید',score:6,res:4,action:'تحلیل علل توقف و اقدام اصلاحی · ۱۴۰۵/۱۰/۲۵',status:'برنامه‌ریزی‌شده'},
+{id:'ER-011',company:'هلدینگ',title:'عدم تکمیل مستندات تداوم فرایند',cat:'فناوری و داده',p:2,i:3,owner:'دبیر کمیته ریسک',score:6,res:4,action:'تکمیل BIA فرایندهای اولویت‌دار · ۱۴۰۵/۱۰/۲۸',status:'در حال کنترل'},
+{id:'ER-012',company:'سیراف انرژی',title:'تغییرات برنامه تعمیرات اساسی',cat:'عملیاتی',p:2,i:2,owner:'مدیر برنامه‌ریزی',score:4,res:3,action:'هماهنگی برنامه و منابع · ۱۴۰۵/۱۱/۰۲',status:'برنامه‌ریزی‌شده'}
+];
+const level=n=>n>=15?'بحرانی':n>=10?'بالا':n>=5?'متوسط':'پایین';
+const cls=n=>n>=15?'erm-critical':n>=10?'erm-high':n>=5?'':'erm-low';
+const filtered=()=>risks.filter(r=>($('ermCompany').value==='all'||r.company===$('ermCompany').value)&&($('ermCategory').value==='all'||r.cat===$('ermCategory').value)&&($('ermLevel').value==='all'||level(r.res)===$('ermLevel').value)&&((r.title+' '+r.owner+' '+r.id).toLowerCase().includes($('ermSearch').value.trim().toLowerCase())));
+function render(){const a=filtered();$('ermRows').innerHTML=a.map(r=>'<tr><td><b>'+r.id+'</b><br><span class="erm-muted">'+r.company+'</span></td><td>'+r.title+'<br><span class="erm-muted">'+r.cat+'</span></td><td>'+r.p+'/5</td><td>'+r.i+'/5</td><td>'+r.score+' ← '+r.res+' <span class="erm-pill '+cls(r.res)+'">'+level(r.res)+'</span></td><td>'+r.owner+'</td><td>'+r.action+'</td><td>'+r.status+'</td></tr>').join('');$('ermCount').textContent='نمایش '+a.length+' مورد از '+risks.length+' ریسک نمونه';$('ermTotal').textContent=risks.length;$('ermSevere').textContent=risks.filter(r=>r.res>=10).length;
+const counts={};risks.forEach(r=>{const key=r.p+','+r.i;counts[key]=(counts[key]||0)+1});let html='';for(let impact=5;impact>=1;impact--)for(let prob=1;prob<=5;prob++){const score=impact*prob;const c=score>=15?'m-crit':score>=10?'m-high':score>=5?'m-med':'m-low';html+='<div class="erm-cell '+c+'" title="احتمال '+prob+'، پیامد '+impact+'">'+(counts[prob+','+impact]||'·')+'</div>'}$('ermMatrix').innerHTML=html;}
+['ermCompany','ermCategory','ermLevel','ermSearch'].forEach(id=>$(id).addEventListener('input',render));$('ermExport').addEventListener('click',()=>{const cols=['id','company','title','cat','p','i','score','res','owner','action','status'];const csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-erm-bcm-demo.csv';a.click();URL.revokeObjectURL(a.href)});$('ermPrint').addEventListener('click',()=>window.print());$('ermActions').addEventListener('click',e=>{const b=e.target.closest('[data-erm-action]');if(!b)return;b.textContent='بازبینی ثبت شد';b.disabled=true;$('ermLog').textContent='بازبینی نمایشی در همین نشست ثبت شد؛ این تغییر به پایگاه داده ارسال نشده است.'});render();
+})();
+</script>
+
 </body></html>
