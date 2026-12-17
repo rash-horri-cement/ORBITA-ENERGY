@@ -1018,6 +1018,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="reliabilitycenter"><span class="ico">⚙</span>قابلیت اطمینان و نگهداری تجهیزات</button>
 <button data-page="crisiscenter"><span class="ico">⚠</span>مدیریت بحران و فرماندهی رخداد</button>
 <button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
 <button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
@@ -2016,6 +2017,75 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 
 
 
+
+<section class="section" id="reliabilitycenter">
+ <style>
+ #reliabilitycenter .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:14px 0}
+ #reliabilitycenter .rc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+ #reliabilitycenter .rc-muted{font-size:12px;color:var(--muted)}
+ #reliabilitycenter .rc-num{font-size:27px;font-weight:800;color:var(--deep);margin:7px 0}
+ #reliabilitycenter .rc-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+ #reliabilitycenter select,#reliabilitycenter input{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+ #reliabilitycenter button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--surface);color:var(--ink)}
+ #reliabilitycenter table{width:100%;border-collapse:collapse;min-width:760px}
+ #reliabilitycenter th,#reliabilitycenter td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}
+ #reliabilitycenter th{color:var(--muted)}#reliabilitycenter .rc-table{overflow:auto}
+ #reliabilitycenter .rc-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#e8eef5;color:#29445a}
+ #reliabilitycenter .rc-good{background:#e1f2e7;color:#28633d}#reliabilitycenter .rc-warn{background:#fff0d6;color:#87550b}#reliabilitycenter .rc-bad{background:#ffe0e0;color:#9e2929}
+ #reliabilitycenter .rc-bars{display:grid;gap:10px;margin-top:12px}
+ #reliabilitycenter .rc-bar{display:grid;grid-template-columns:115px 1fr 48px;gap:8px;align-items:center;font-size:12px}
+ #reliabilitycenter .rc-track{height:10px;background:var(--mint);border-radius:20px;overflow:hidden}
+ #reliabilitycenter .rc-track span{display:block;height:100%;background:var(--amber);border-radius:20px}
+ @media(max-width:640px){#reliabilitycenter .rc-card{padding:11px}#reliabilitycenter .rc-bar{grid-template-columns:90px 1fr 40px}}
+ </style>
+ <div class="pagehead"><div><h1>مرکز هوشمندی قابلیت اطمینان و نگهداری تجهیزات</h1><p>پایش سلامت دارایی‌ها، تحلیل خرابی، عملکرد تعمیرات و آمادگی تعمیرات اساسی در سطح هلدینگ</p></div><div class="date">Asset Reliability Intelligence · نسخه نمایشی</div></div>
+ <div class="alert" style="margin-bottom:14px">تمام داده‌های تجهیز، ساعات کارکرد، خرابی‌ها، MTBF، MTTR، OEE و وضعیت دستورکارها نمونه و شبیه‌سازی‌شده‌اند. این صفحه به PLC، DCS، SCADA، حسگر وضعیت، CMMS یا سامانه واقعی تعمیرات متصل نیست. هیچ فرمان یا دستورکار واقعی از این صفحه صادر نمی‌شود.</div>
+ <div class="rc-toolbar">
+  <select id="rcCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option></select>
+  <select id="rcArea"><option value="all">همه نواحی</option><option>فرایندی</option><option>یوتیلیتی</option><option>برق و ابزار دقیق</option><option>بسته‌بندی و بارگیری</option></select>
+  <select id="rcCriticality"><option value="all">همه کلاس‌ها</option><option>بحرانی</option><option>مهم</option><option>عمومی</option></select>
+  <input id="rcSearch" placeholder="جست‌وجوی تجهیز یا تگ..." />
+  <button id="rcExport">خروجی CSV</button><button id="rcPrint">چاپ گزارش</button>
+ </div>
+ <div class="rc-grid">
+  <div class="rc-card"><div class="rc-muted">آمادگی عملیاتی تجهیزات</div><div class="rc-num">۹۶.۴٪</div><div class="rc-muted">شاخص نمونه هلدینگ</div></div>
+  <div class="rc-card"><div class="rc-muted">MTBF متوسط</div><div class="rc-num">۱٬۲۸۰ ساعت</div><div class="rc-muted">میانگین بین خرابی‌ها · نمونه</div></div>
+  <div class="rc-card"><div class="rc-muted">MTTR متوسط</div><div class="rc-num">۶.۸ ساعت</div><div class="rc-muted">میانگین زمان تعمیر · نمونه</div></div>
+  <div class="rc-card"><div class="rc-muted">OEE تجمیعی</div><div class="rc-num">۸۷.۶٪</div><div class="rc-muted">دسترس‌پذیری × عملکرد × کیفیت · نمونه</div></div>
+  <div class="rc-card"><div class="rc-muted">دستورکارهای باز</div><div class="rc-num" id="rcOpen">۱۸</div><div class="rc-muted">شامل برنامه‌ریزی و اجرا</div></div>
+  <div class="rc-card"><div class="rc-muted">تجهیزات نیازمند توجه</div><div class="rc-num" id="rcAttention">۴</div><div class="rc-muted">بر اساس وضعیت نمونه</div></div>
+ </div>
+ <div class="rc-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="rc-card"><h3>شاخص آمادگی به تفکیک شرکت</h3><div class="rc-bars">
+   <div class="rc-bar"><span>پتروشیمی سبلان</span><div class="rc-track"><span style="width:97%"></span></div><b>۹۷٪</b></div>
+   <div class="rc-bar"><span>سیراف انرژی</span><div class="rc-track"><span style="width:94%"></span></div><b>۹۴٪</b></div>
+   <div class="rc-bar"><span>شیمیایی لاوان</span><div class="rc-track"><span style="width:96%"></span></div><b>۹۶٪</b></div>
+  </div></div>
+  <div class="rc-card"><h3>توزیع نوع نگهداری</h3><div class="rc-bars">
+   <div class="rc-bar"><span>پیشگیرانه</span><div class="rc-track"><span style="width:72%"></span></div><b>۷۲٪</b></div>
+   <div class="rc-bar"><span>پیش‌بینانه</span><div class="rc-track"><span style="width:18%"></span></div><b>۱۸٪</b></div>
+   <div class="rc-bar"><span>اصلاحی</span><div class="rc-track"><span style="width:10%"></span></div><b>۱۰٪</b></div>
+  </div><div class="rc-muted">ترکیب فرضی فعالیت‌های نگهداری؛ نیازمند تطبیق با کدهای واقعی CMMS است.</div></div>
+ </div>
+ <div class="rc-card" style="margin:14px 0"><h3>فهرست سلامت دارایی‌های کلیدی</h3><div class="rc-table"><table><thead><tr><th>تگ تجهیز</th><th>شرکت / ناحیه</th><th>شرح تجهیز</th><th>کلاس بحرانی</th><th>MTBF نمونه</th><th>MTTR نمونه</th><th>وضعیت سلامت</th><th>وضعیت نگهداری</th></tr></thead><tbody id="rcAssets"></tbody></table></div><div id="rcCount" class="rc-muted" style="margin-top:9px"></div></div>
+ <div class="rc-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="rc-card"><h3>تحلیل خرابی‌های تکرارشونده</h3><div class="rc-bars">
+   <div class="rc-bar"><span>آب‌بندی و نشتی</span><div class="rc-track"><span style="width:78%"></span></div><b>۷ مورد</b></div>
+   <div class="rc-bar"><span>یاتاقان و ارتعاش</span><div class="rc-track"><span style="width:56%"></span></div><b>۵ مورد</b></div>
+   <div class="rc-bar"><span>ابزار دقیق</span><div class="rc-track"><span style="width:44%"></span></div><b>۴ مورد</b></div>
+   <div class="rc-bar"><span>برق و کنترل</span><div class="rc-track"><span style="width:33%"></span></div><b>۳ مورد</b></div>
+  </div><div class="rc-muted">طبقه‌بندی نمونه برای نمایش تحلیل علل؛ آمار واقعی خرابی نیست.</div></div>
+  <div class="rc-card"><h3>آمادگی تعمیرات اساسی</h3>
+   <div class="rc-bar"><span>دامنه کار</span><div class="rc-track"><span style="width:88%"></span></div><b>۸۸٪</b></div>
+   <div class="rc-bar"><span>قطعات یدکی</span><div class="rc-track"><span style="width:76%"></span></div><b>۷۶٪</b></div>
+   <div class="rc-bar"><span>پیمانکاران</span><div class="rc-track"><span style="width:82%"></span></div><b>۸۲٪</b></div>
+   <div class="rc-bar"><span>مجوزها و مدارک</span><div class="rc-track"><span style="width:91%"></span></div><b>۹۱٪</b></div>
+   <div class="rc-muted" style="margin-top:10px">درصدهای آماده‌سازی صرفاً شاخص نمایشی هستند و تأیید آمادگی اجرایی محسوب نمی‌شوند.</div>
+  </div>
+ </div>
+ <div class="rc-card"><h3>برنامه اقدام و پیگیری تعمیرات</h3><div class="rc-table"><table><thead><tr><th>شناسه دستورکار</th><th>تجهیز</th><th>نوع فعالیت</th><th>اولویت</th><th>مسئول نمونه</th><th>موعد</th><th>وضعیت</th><th>بازبینی</th></tr></thead><tbody id="rcWork"></tbody></table></div><div id="rcLog" class="rc-muted" style="margin-top:9px" aria-live="polite">بازبینی‌ها نمایشی و محدود به نشست جاری هستند.</div></div>
+</section>
+
 <section class="section" id="crisiscenter">
  <style>
  #crisiscenter .cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:14px 0}
@@ -2268,7 +2338,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3337,6 +3407,37 @@ $('crAdd').addEventListener('click',()=>{const title=$('crNewTitle').value.trim(
 $('crSaveDecision').addEventListener('click',()=>{const title=$('crDecision').value.trim(),owner=$('crDecisionOwner').value.trim(),due=$('crDecisionDue').value.trim();if(!title){$('crDecisionLog').textContent='عنوان تصمیم را وارد کنید.';return}$('crDecisionLog').textContent='تصمیم نمایشی: '+title+' | مسئول: '+(owner||'تعیین‌نشده')+' | موعد: '+(due||'تعیین‌نشده')+' — فقط در همین نشست مرورگر.';$('crDecision').value=''});
 $('crExport').addEventListener('click',()=>{const cols=['id','company','area','title','level','owner','state','updated'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-crisis-command-demo.csv';a.click();URL.revokeObjectURL(a.href)});
 $('crPrint').addEventListener('click',()=>window.print());render();
+})();
+</script>
+
+
+<script id="orbita-reliabilitycenter-script">
+(()=>{const root=document.getElementById('reliabilitycenter');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
+const assets=[
+{tag:'SB-P-101A',company:'پتروشیمی سبلان',area:'فرایندی',name:'پمپ انتقال فرایندی A',critical:'بحرانی',mtbf:1420,mttr:5.2,health:'پایدار',maint:'پیشگیرانه'},
+{tag:'SB-C-201',company:'پتروشیمی سبلان',area:'فرایندی',name:'کمپرسور فرایندی',critical:'بحرانی',mtbf:980,mttr:9.4,health:'نیازمند توجه',maint:'پایش وضعیت'},
+{tag:'SB-B-110',company:'پتروشیمی سبلان',area:'یوتیلیتی',name:'بویلر خدماتی',critical:'بحرانی',mtbf:1680,mttr:7.1,health:'پایدار',maint:'پیشگیرانه'},
+{tag:'SB-M-310',company:'پتروشیمی سبلان',area:'برق و ابزار دقیق',name:'موتور الکتریکی',critical:'مهم',mtbf:1220,mttr:4.8,health:'پایدار',maint:'پیش‌بینانه'},
+{tag:'SE-P-021',company:'سیراف انرژی',area:'فرایندی',name:'پمپ خوراک',critical:'بحرانی',mtbf:870,mttr:10.2,health:'نیازمند توجه',maint:'اصلاحی'},
+{tag:'SE-E-104',company:'سیراف انرژی',area:'برق و ابزار دقیق',name:'تابلو برق MCC',critical:'مهم',mtbf:1350,mttr:3.6,health:'پایدار',maint:'پیشگیرانه'},
+{tag:'SE-C-301',company:'سیراف انرژی',area:'یوتیلیتی',name:'مبدل حرارتی',critical:'مهم',mtbf:1100,mttr:6.3,health:'پایش شود',maint:'پیش‌بینانه'},
+{tag:'SL-PK-009',company:'شیمیایی لاوان',area:'بسته‌بندی و بارگیری',name:'خط بسته‌بندی',critical:'مهم',mtbf:1560,mttr:4.1,health:'پایدار',maint:'پیشگیرانه'},
+{tag:'SL-P-014',company:'شیمیایی لاوان',area:'فرایندی',name:'پمپ سیرکولاسیون',critical:'عمومی',mtbf:1840,mttr:2.8,health:'پایدار',maint:'پیشگیرانه'},
+{tag:'SL-INS-04',company:'شیمیایی لاوان',area:'برق و ابزار دقیق',name:'ترانسمیتر فشار',critical:'مهم',mtbf:920,mttr:3.2,health:'پایش شود',maint:'پیش‌بینانه'}
+];
+const work=[
+{id:'WO-1405-031',tag:'SB-C-201',type:'بازبینی وضعیت و ارتعاش',priority:'بالا',owner:'تعمیرات مکانیک',due:'۱۴۰۵/۱۰/۰۳',state:'در حال برنامه‌ریزی'},
+{id:'WO-1405-032',tag:'SE-P-021',type:'بررسی علت خرابی تکراری',priority:'بحرانی',owner:'تعمیرات فرایند',due:'۱۴۰۵/۱۰/۰۱',state:'نیازمند پیگیری'},
+{id:'WO-1405-033',tag:'SB-B-110',type:'بازرسی پیشگیرانه',priority:'متوسط',owner:'تعمیرات ثابت',due:'۱۴۰۵/۱۰/۱۲',state:'برنامه‌ریزی‌شده'},
+{id:'WO-1405-034',tag:'SL-PK-009',type:'سرویس دوره‌ای',priority:'متوسط',owner:'تعمیرات بسته‌بندی',due:'۱۴۰۵/۱۰/۱۵',state:'برنامه‌ریزی‌شده'}
+];
+const filtered=()=>assets.filter(x=>($('rcCompany').value==='all'||x.company===$('rcCompany').value)&&($('rcArea').value==='all'||x.area===$('rcArea').value)&&($('rcCriticality').value==='all'||x.critical===$('rcCriticality').value)&&((x.tag+' '+x.name).toLowerCase().includes($('rcSearch').value.trim().toLowerCase())));
+function render(){const a=filtered();$('rcAssets').innerHTML=a.map(x=>'<tr><td><b>'+x.tag+'</b></td><td>'+x.company+'<br><span class="rc-muted">'+x.area+'</span></td><td>'+x.name+'</td><td>'+x.critical+'</td><td>'+x.mtbf.toLocaleString('fa-IR')+' ساعت</td><td>'+x.mttr.toLocaleString('fa-IR')+' ساعت</td><td><span class="rc-pill '+(x.health==='پایدار'?'rc-good':x.health==='نیازمند توجه'?'rc-bad':'rc-warn')+'">'+x.health+'</span></td><td>'+x.maint+'</td></tr>').join('');$('rcCount').textContent='نمایش '+a.length+' تجهیز از '+assets.length+' دارایی نمونه';$('rcAttention').textContent=assets.filter(x=>x.health!=='پایدار').length;$('rcOpen').textContent=work.length;
+$('rcWork').innerHTML=work.map((x,i)=>'<tr><td>'+x.id+'</td><td>'+x.tag+'</td><td>'+x.type+'</td><td>'+x.priority+'</td><td>'+x.owner+'</td><td>'+x.due+'</td><td>'+x.state+'</td><td><button data-rc-review="'+i+'">ثبت بازبینی</button></td></tr>').join('')}
+['rcCompany','rcArea','rcCriticality','rcSearch'].forEach(id=>$(id).addEventListener('input',render));
+$('rcWork').addEventListener('click',e=>{const b=e.target.closest('[data-rc-review]');if(!b)return;b.textContent='ثبت شد';b.disabled=true;$('rcLog').textContent='بازبینی نمایشی برای '+work[Number(b.dataset.rcReview)].id+' ثبت شد؛ در سامانه CMMS ذخیره نشده است.'});
+$('rcExport').addEventListener('click',()=>{const cols=['tag','company','area','name','critical','mtbf','mttr','health','maint'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-asset-reliability-demo.csv';a.click();URL.revokeObjectURL(a.href)});
+$('rcPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
 
