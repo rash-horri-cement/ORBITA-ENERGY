@@ -20,7 +20,7 @@ This is a secured-read-only API starter, not a production deployment. GitHub Pag
 - Alerts and KPIs: `GET /api/v1/alerts`, `GET /api/v1/kpis/observations`
 - Workforce: `GET /api/v1/workforce/summary` (aggregate counts only)
 
-All collection endpoints enforce both the OIDC token scope and database-backed role permission. The API resolves the caller by the exact `iss` + `sub` identity pair and checks that the account is active. Company-wide assignments are enforced in the current API. Site-only assignments are recorded in the schema but deliberately denied by the current endpoint guard until every query has an explicit site filter; this is fail-closed behavior, not a missing permission workaround. A token-supplied `company_ids` claim is never treated as an authorization source.
+All collection endpoints enforce both the OIDC token scope and database-backed role permission. The API resolves the caller by the exact `iss` + `sub` identity pair and checks that the account is active. Site-level assignments are now enforced in site-linked endpoints: sites, production, quality, assets, energy, work orders, alerts, KPIs and aggregate workforce. Every such query filters by the exact authorized `site_id` values or by explicitly company-wide assignments. Company-level entities without a site key (projects and shipments) require company-wide scope. A token-supplied `company_ids` claim is never treated as an authorization source.
 
 ## Role catalog
 - `holding_admin`: holding-wide read access when explicitly assigned a global scope.
@@ -50,7 +50,7 @@ ON CONFLICT(identity_provider, subject_id) DO NOTHING;
 - API exposes GET only and contains no PLC/DCS command route.
 - Workforce endpoint returns aggregate data only.
 - All API response metadata remains `simulated` until a reviewed live ingestion pipeline is enabled.
-- Company-level access is checked server-side on every business endpoint. Site-only assignments are currently denied by the API until all endpoint queries have explicit site-level predicates.
+- Company and site scope are checked server-side on every business endpoint. Site-only users cannot read company-level project or shipment records; mixed company/site records are filtered by exact site IDs.
 
 ## Tests and CI
 Run from this directory:
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 python -m compileall -q app tests
 pytest -q
 ```
-GitHub Actions runs compilation and unit tests on backend changes. The CI workflow validates the OpenAPI YAML, initializes PostgreSQL 16 from the schema, applies the RBAC migration twice to verify re-application, and runs authorization unit tests. These checks do not replace a full API integration test suite or independent security review.
+GitHub Actions runs compilation and unit tests on backend changes. The CI workflow validates the OpenAPI YAML, initializes PostgreSQL 16 from the schema, applies the RBAC migration twice to verify re-application, and runs authorization and API scope unit tests. These checks do not replace a full API integration test suite or independent security review.
 
 ## Before production
 Configure real OIDC, secret management, TLS, rate limiting, structured audit logging, backup/restore, database migrations, monitoring, integration tests and an independent security review. Confirm the legal company/site hierarchy and role matrix with the holding. Connect OT data only through approved read-only historian/gateway infrastructure in a segmented OT/DMZ design. No production data or credentials belong in this repository.
