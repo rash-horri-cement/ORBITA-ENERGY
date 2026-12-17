@@ -317,6 +317,24 @@
 .sablan-event-row small{display:block;color:var(--muted);font-size:9px;line-height:1.8}
 .sablan-event-time{font-size:8px;color:var(--muted);white-space:nowrap}
 @media(max-width:720px){#sablanEventPanels{grid-template-columns:1fr!important}}
+
+/* Sablan asset condition and maintenance work orders */
+.sablan-maint-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:0 0 15px}
+.sablan-asset-table{width:100%;border-collapse:collapse;font-size:10px}
+.sablan-asset-table th,.sablan-asset-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.sablan-asset-table th{color:var(--muted);font-weight:600;background:#f6fafc}
+.sablan-health{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.sablan-health i{width:7px;height:7px;border-radius:50%;background:#168b68}
+.sablan-health.watch i{background:#e2a72a}.sablan-health.service i{background:#d95752}
+.sablan-workorders{display:grid;gap:9px}
+.sablan-wo{padding:11px;border:1px solid var(--line);border-radius:9px;background:#fbfdfe}
+.sablan-wo-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sablan-wo b{font-size:10px}.sablan-wo small{display:block;color:var(--muted);font-size:9px;line-height:1.8;margin-top:5px}
+.sablan-wo button,.sablan-create-wo{border:1px solid #c9dce6;background:#eff7fa;color:#0b6489;border-radius:7px;padding:6px 9px;font:inherit;font-size:9px;cursor:pointer}
+.sablan-wo-state{font-size:9px;color:#946d1b;background:#fff6dd;border-radius:20px;padding:4px 7px}
+.sablan-wo-state.done{background:#e7f5ed;color:#27764f}
+.sablan-maint-foot{font-size:9px;color:var(--muted);margin-top:10px;line-height:1.8}
+@media(max-width:850px){.sablan-maint-grid{grid-template-columns:1fr}.sablan-asset-table-wrap{overflow-x:auto}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -827,6 +845,26 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="card"><div class="cardhead"><div><h3>هشدارهای واحد منتخب</h3><span class="sub">نمونه رخدادهای مرتبط با واحد</span></div><span class="ov-chip" id="sablanAlarmCount">۰ هشدار</span></div><div id="sablanUnitAlarms" class="sablan-event-list"></div></div>
  <div class="card"><div class="cardhead"><div><h3>تاریخچه رخدادهای واحد</h3><span class="sub">آخرین رویدادهای ثبت‌شده در سناریوی نمونه</span></div><span class="ov-chip">EVENTS</span></div><div id="sablanUnitEvents" class="sablan-event-list"></div></div>
 </div>
+<div class="sablan-maint-grid" id="sablanMaintenancePanel">
+ <div class="card">
+  <div class="cardhead"><div><h3>وضعیت تجهیزات دوار و کلیدی</h3><span class="sub">پایش سلامت و آمادگی تجهیز · داده نمونه</span></div><span class="ov-chip">ASSET HEALTH</span></div>
+  <div class="sablan-asset-table-wrap"><table class="sablan-asset-table"><thead><tr><th>تجهیز</th><th>وضعیت</th><th>سلامت</th><th>ارتعاش</th><th>اقدام</th></tr></thead><tbody>
+   <tr data-asset-row="C-401"><td>کمپرسور گاز سنتز C-401</td><td><span class="sablan-health watch"><i></i>تحت پایش</span></td><td>۸۶٪</td><td>۴.۸ mm/s</td><td><button class="sablan-create-wo" data-create-wo="C-401">ایجاد دستورکار</button></td></tr>
+   <tr data-asset-row="P-210A"><td>پمپ خوراک P-210A</td><td><span class="sablan-health"><i></i>آماده‌به‌کار</span></td><td>۹۷٪</td><td>۲.۱ mm/s</td><td><button class="sablan-create-wo" data-create-wo="P-210A">ایجاد دستورکار</button></td></tr>
+   <tr data-asset-row="P-210B"><td>پمپ رزرو P-210B</td><td><span class="sablan-health"><i></i>آماده‌به‌کار</span></td><td>۹۵٪</td><td>۲.۴ mm/s</td><td><button class="sablan-create-wo" data-create-wo="P-210B">ایجاد دستورکار</button></td></tr>
+   <tr data-asset-row="K-110"><td>کمپرسور هوای ابزار دقیق K-110</td><td><span class="sablan-health"><i></i>در سرویس</span></td><td>۹۴٪</td><td>۲.۷ mm/s</td><td><button class="sablan-create-wo" data-create-wo="K-110">ایجاد دستورکار</button></td></tr>
+   <tr data-asset-row="E-320"><td>مبدل حرارتی E-320</td><td><span class="sablan-health"><i></i>پایدار</span></td><td>۹۸٪</td><td>—</td><td><button class="sablan-create-wo" data-create-wo="E-320">ایجاد دستورکار</button></td></tr>
+  </tbody></table></div>
+  <div class="sablan-maint-foot">شاخص سلامت، ارتعاش و وضعیت بهره‌برداری صرفاً برای نمایش رابط کاربری شبیه‌سازی شده‌اند و آستانه‌های واقعی سازنده یا سایت نیستند.</div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><div><h3>دستورکارهای تعمیرات</h3><span class="sub">پیوند هشدار تجهیز به پیگیری نگهداری</span></div><span class="ov-chip" id="sablanWoCount">۱ مورد</span></div>
+  <div class="sablan-workorders" id="sablanWorkOrders">
+   <div class="sablan-wo" data-wo-id="WO-DEMO-001"><div class="sablan-wo-top"><b>WO-DEMO-001 · کمپرسور C-401</b><span class="sablan-wo-state">در انتظار بررسی</span></div><small>منشأ: هشدار ارتعاش نمونه · اقدام پیشنهادی: بازبینی روند ارتعاش و بررسی سوابق تعمیراتی توسط تیم مجاز.</small><div style="margin-top:8px"><button data-close-wo="WO-DEMO-001">ثبت انجام بررسی</button></div></div>
+  </div>
+  <div class="sablan-maint-foot">ایجاد یا بستن دستورکار در این نسخه فقط وضعیت نمایشی صفحه را تغییر می‌دهد؛ هیچ درخواست واقعی تعمیراتی یا فرمانی به تجهیزات ارسال نمی‌شود.</div>
+ </div>
+</div>
 <div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
   <svg viewBox="0 0 460 150" role="img" aria-label="نمودار نمونه تولید هفت روزه"><g class="sab-grid"><path d="M32 20H445M32 55H445M32 90H445M32 125H445"/></g><path class="sab-area" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43V125H32Z"/><path class="sab-line" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43"/><g class="sab-dots"><circle cx="32" cy="91" r="4"/><circle cx="98" cy="72" r="4"/><circle cx="164" cy="80" r="4"/><circle cx="230" cy="48" r="4"/><circle cx="296" cy="60" r="4"/><circle cx="362" cy="34" r="4"/><circle cx="428" cy="43" r="4"/></g><g class="sab-value-labels"><text x="32" y="79">۲۳۸۰</text><text x="98" y="60">۲۴۲۰</text><text x="164" y="68">۲۴۰۵</text><text x="230" y="36">۲۴۶۰</text><text x="296" y="48">۲۴۳۵</text><text x="362" y="22">۲۴۹۰</text><text x="428" y="31">۲۴۸۰</text></g><g class="sab-axis"><text x="32" y="144">۱</text><text x="98" y="144">۲</text><text x="164" y="144">۳</text><text x="230" y="144">۴</text><text x="296" y="144">۵</text><text x="362" y="144">۶</text><text x="428" y="144">۷</text></g></svg>
@@ -1278,5 +1316,24 @@ updateCompanyComparison('plan');
  nodes.forEach((node,i)=>{node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label','نمایش جزئیات '+units[i].name);node.addEventListener('click',()=>select(i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});});
  function select(i){const u=units[i];renderUnitHistory(i);renderUnitEvents(i);nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
  select(0);
+})();
+
+// Demo-only asset-to-maintenance workflow. No external system or equipment commands.
+(()=>{
+ const list=document.getElementById('sablanWorkOrders');if(!list)return;
+ let seq=2;
+ const count=()=>{const el=document.getElementById('sablanWoCount');if(el)el.textContent=list.querySelectorAll('.sablan-wo').length+' مورد';};
+ document.addEventListener('click',e=>{
+  const create=e.target.closest('[data-create-wo]');
+  if(create){const id=create.getAttribute('data-create-wo');const asset=create.closest('tr')?.querySelector('td')?.textContent||id;const wo='WO-DEMO-'+String(seq++).padStart(3,'0');
+   const card=document.createElement('div');card.className='sablan-wo';card.dataset.woId=wo;
+   const top=document.createElement('div');top.className='sablan-wo-top';const title=document.createElement('b');title.textContent=wo+' · '+asset;const state=document.createElement('span');state.className='sablan-wo-state';state.textContent='جدید · نیازمند تخصیص';top.append(title,state);
+   const detail=document.createElement('small');detail.textContent='منشأ: ثبت دستی در نسخه نمایشی · اقدام: ارزیابی اولیه توسط مسئول تعمیرات و تعیین اولویت.';
+   const actions=document.createElement('div');actions.style.marginTop='8px';const btn=document.createElement('button');btn.textContent='ثبت انجام بررسی';btn.dataset.closeWo=wo;actions.append(btn);card.append(top,detail,actions);list.prepend(card);count();create.textContent='دستورکار ایجاد شد';create.disabled=true;
+  }
+  const close=e.target.closest('[data-close-wo]');
+  if(close){const card=close.closest('.sablan-wo');if(!card)return;const state=card.querySelector('.sablan-wo-state');if(state){state.textContent='بررسی ثبت شد';state.classList.add('done');}close.disabled=true;close.textContent='ثبت شد';}
+ });
+ count();
 })();
 </script></body></html>
