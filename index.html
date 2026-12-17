@@ -131,6 +131,47 @@
 .sab-quality-legend b{grid-column:2;color:#17445f}
 @media(max-width:1000px){.sablan-analytics{grid-template-columns:1fr 1fr}.sablan-chart-card:first-child{grid-column:1/-1}}
 @media(max-width:620px){.sablan-analytics{grid-template-columns:1fr}.sablan-chart-card:first-child{grid-column:auto}}
+
+/* Executive project portfolio visuals */
+.project-visual-suite{display:grid;grid-template-columns:1.45fr .8fr 1fr;gap:13px;margin:0 0 15px}
+.project-visual-card{padding:14px 15px;min-width:0;overflow:hidden}
+.gantt-head,.gantt-row{display:grid;grid-template-columns:minmax(90px,1.1fr) 42px minmax(100px,1.6fr);align-items:center;gap:9px}
+.gantt-head{font-size:8px;color:#8da0ad;padding:9px 0 6px;border-bottom:1px solid #e8eef2}
+.gantt-row{padding:11px 0;border-bottom:1px solid #edf1f4}
+.gantt-row>b{font-size:9px;color:#38566a;font-weight:600}
+.gantt-row>strong{font-size:10px;color:#1686b2}
+.gantt-row>strong.risk-text{color:#c58c16}
+.gantt-track{height:9px;background:#edf2f5;border-radius:10px;position:relative;overflow:visible}
+.gantt-track i{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#0d739d,#36a3bd)}
+.gantt-track i.risk-fill{background:linear-gradient(90deg,#d49a24,#edc45c)}
+.gantt-track u{position:absolute;top:-3px;height:15px;border-left:2px dashed #d49a24;text-decoration:none}
+.gantt-legend{display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;font-size:8px;color:#8496a2}
+.gantt-legend span{display:flex;align-items:center;gap:5px}
+.gantt-legend i{width:13px;height:6px;border-radius:5px;background:#1686b2}
+.gantt-legend u{height:12px;border-left:2px dashed #d49a24}
+.portfolio-ring{width:132px;height:132px;border-radius:50%;margin:16px auto 13px;background:conic-gradient(#1686b2 0 62.5%,#e8b63e 62.5% 87.5%,#c96a55 87.5% 100%);display:grid;place-items:center;position:relative}
+.portfolio-ring:before{content:"";position:absolute;inset:13px;background:white;border-radius:50%}
+.portfolio-ring>div{z-index:1;display:grid;text-align:center}
+.portfolio-ring b{font-size:27px;color:#173f59;line-height:1.1}
+.portfolio-ring small{font-size:9px;color:#8295a1}
+.portfolio-legend{display:grid;gap:8px}
+.portfolio-legend span{display:flex;align-items:center;gap:7px;font-size:9px;color:#718796}
+.portfolio-legend b{margin-right:auto;color:#244b64}
+.portfolio-legend i{width:8px;height:8px;border-radius:50%}
+.p-ontrack{background:#1686b2}.p-watch{background:#e8b63e}.p-risk{background:#c96a55}
+.procurement-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:17px 0}
+.procurement-stats>div{background:#f4f7f9;border:1px solid #e9eff2;border-radius:9px;padding:10px 7px;display:grid;gap:3px}
+.procurement-stats small{font-size:8px;color:#81939e}
+.procurement-stats b{font-size:20px;color:#173f59}
+.procurement-stats em{font-size:8px;color:#91a0a9;font-style:normal}
+.procurement-bars{display:grid;gap:12px}
+.procurement-bars>div{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;font-size:8px;color:#718796}
+.procurement-bars i{grid-column:1/2;height:7px;border-radius:8px;background:#edf2f5;overflow:hidden}
+.procurement-bars u{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#1686b2,#e8b63e);text-decoration:none}
+.procurement-bars b{grid-column:2;grid-row:2;color:#244b64;font-size:9px}
+.project-note{margin-top:12px;padding-top:9px;border-top:1px solid #edf1f4;color:#8999a3;font-size:8px;line-height:1.8}
+@media(max-width:1050px){.project-visual-suite{grid-template-columns:1fr 1fr}.project-gantt{grid-column:1/-1}}
+@media(max-width:620px){.project-visual-suite{grid-template-columns:1fr}.project-gantt{grid-column:auto}.gantt-head,.gantt-row{grid-template-columns:minmax(85px,1fr) 38px minmax(90px,1.3fr);gap:6px}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -649,7 +690,25 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </section>
 <section class="section" id="projects"><div class="pagehead"><div><h1>پروژه‌ها و توسعه</h1><p>کنترل یکپارچه پیشرفت، زمان، هزینه، پیمانکار و ریسک</p></div><div class="date">سبد پروژه‌ها · داده نمونه</div></div>
 <div class="grid kpis"><div class="card"><div class="kpi-top">پیشرفت وزنی سبد</div><div class="value">۶۸.۷٪</div><div class="trend down">۱.۳٪ عقب‌تر از برنامه</div></div><div class="card"><div class="kpi-top">پروژه‌های فعال</div><div class="value">۸</div><div class="trend">در چند شرکت گروه</div></div><div class="card"><div class="kpi-top">بسته‌های در معرض ریسک</div><div class="value">۳</div><div class="trend down">نیازمند پیگیری</div></div><div class="card"><div class="kpi-top">نقاط عطف تکمیل‌شده</div><div class="value">۲۱ از ۲۸</div><div class="trend">۷۵٪ تحقق</div></div></div>
-<div class="card"><div class="cardhead"><h3>پیشرفت پروژه‌ها و بسته‌های کاری</h3><span class="sub">پیشرفت تجمعی در برابر برنامه</span></div><table class="table"><thead><tr><th>پروژه / بسته کاری</th><th>شرکت</th><th>پیشرفت واقعی</th><th>پیشرفت برنامه</th><th>وضعیت</th><th>ریسک</th></tr></thead><tbody>
+<div class="project-visual-suite">
+ <div class="card project-visual-card project-gantt"><div class="cardhead"><div><h3>نقشه زمان‌بندی و پیشرفت بسته‌ها</h3><span class="sub">مقایسه پیشرفت واقعی با برنامه · نمونه</span></div><span class="ov-chip">SCHEDULE</span></div>
+  <div class="gantt-head"><span>بسته کاری</span><span>پیشرفت</span><span>برنامه زمانی</span></div>
+  <div class="gantt-row"><b>مهندسی و طراحی</b><strong>۸۲٪</strong><div class="gantt-track"><i style="width:82%"></i><u style="left:85%"></u></div></div>
+  <div class="gantt-row"><b>تأمین تجهیزات</b><strong class="risk-text">۶۱٪</strong><div class="gantt-track"><i class="risk-fill" style="width:61%"></i><u style="left:70%"></u></div></div>
+  <div class="gantt-row"><b>زیرساخت عملیاتی</b><strong>۷۳٪</strong><div class="gantt-track"><i style="width:73%"></i><u style="left:70%"></u></div></div>
+  <div class="gantt-row"><b>مدارک راه‌اندازی</b><strong>۹۱٪</strong><div class="gantt-track"><i style="width:91%"></i><u style="left:90%"></u></div></div>
+  <div class="gantt-legend"><span><i></i> پیشرفت واقعی</span><span><u></u> نقطه هدف برنامه</span></div>
+ </div>
+ <div class="card project-visual-card"><div class="cardhead"><div><h3>وضعیت سبد پروژه‌ها</h3><span class="sub">تفکیک نمونه پروژه‌های فعال</span></div><span class="ov-chip">PORTFOLIO</span></div>
+  <div class="portfolio-ring"><div><b>۸</b><small>پروژه فعال</small></div></div>
+  <div class="portfolio-legend"><span><i class="p-ontrack"></i> طبق برنامه <b>۵</b></span><span><i class="p-watch"></i> نیازمند توجه <b>۲</b></span><span><i class="p-risk"></i> پرریسک <b>۱</b></span></div>
+ </div>
+ <div class="card project-visual-card"><div class="cardhead"><div><h3>پایش تدارکات و تأمین</h3><span class="sub">وضعیت بسته‌های تأمین نمونه</span></div><span class="ov-chip">PROCUREMENT</span></div>
+  <div class="procurement-stats"><div><small>درخواست خرید</small><b>۲۴</b><em>بسته</em></div><div><small>سفارش ثبت‌شده</small><b>۱۸</b><em>بسته</em></div><div><small>تحویل‌شده</small><b>۱۲</b><em>بسته</em></div></div>
+  <div class="procurement-bars"><div><span>درخواست تا سفارش</span><i><u style="width:75%"></u></i><b>۷۵٪</b></div><div><span>سفارش تا تحویل</span><i><u style="width:66.7%"></u></i><b>۶۶.۷٪</b></div></div>
+  <div class="project-note">نمایش نمونه؛ زمان تأمین و تأخیر واقعی باید از سامانه تدارکات دریافت شود.</div>
+ </div>
+</div><div class="card"><div class="cardhead"><h3>پیشرفت پروژه‌ها و بسته‌های کاری</h3><span class="sub">پیشرفت تجمعی در برابر برنامه</span></div><table class="table"><thead><tr><th>پروژه / بسته کاری</th><th>شرکت</th><th>پیشرفت واقعی</th><th>پیشرفت برنامه</th><th>وضعیت</th><th>ریسک</th></tr></thead><tbody>
 <tr><td>بسته مهندسی و طراحی</td><td>سیراف انرژی</td><td><b>۸۲٪</b><div class="progress"><i style="width:82%"></i></div></td><td>۸۵٪</td><td><span class="tag warn">کمی عقب‌مانده</span></td><td><span class="tag">کم</span></td></tr>
 <tr><td>تأمین تجهیزات اصلی</td><td>سیراف انرژی</td><td><b>۶۱٪</b><div class="progress"><i class="warn" style="width:61%"></i></div></td><td>۷۰٪</td><td><span class="tag warn">نیازمند توجه</span></td><td><span class="tag warn">متوسط</span></td></tr>
 <tr><td>توسعه زیرساخت عملیاتی</td><td>شیمیایی لاوان</td><td><b>۷۳٪</b><div class="progress"><i style="width:73%"></i></div></td><td>۷۰٪</td><td><span class="tag">طبق برنامه</span></td><td><span class="tag warn">متوسط</span></td></tr>
