@@ -2508,7 +2508,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
   <h1>مرکز امنیت و حفاظت اطلاعات</h1>
   <p>چارچوب پیشنهادی برای حفاظت از داده‌ها، کاربران، زیرساخت دیجیتال و شبکه‌های صنعتی شرکت‌های گروه. اصل راهبردی: سامانه مدیریتی فقط داده مجاز و اعتبارسنجی‌شده دریافت می‌کند و مسیر فرمان‌دهی به تجهیزات کنترل صنعتی ندارد.</p>
  </div>
- <div class="sec-actions"><button class="sec-btn primary" type="button" onclick="window.print()">⎙ چاپ گزارش امنیتی / ذخیره PDF</button><button class="sec-btn" type="button" onclick="document.getElementById('securityChecklist').scrollIntoView({behavior:'smooth'})">رفتن به چک‌لیست اجرا</button></div>
+ <div class="sec-actions"><button class="sec-btn primary" id="securityPdfButton" type="button" onclick="exportSecurityPDF()">⬇ دریافت مستقیم گزارش PDF</button><button class="sec-btn" type="button" onclick="document.getElementById('securityChecklist').scrollIntoView({behavior:'smooth'})">رفتن به چک‌لیست اجرا</button></div>
  <div class="sec-grid">
   <article class="sec-card"><div class="sec-kpi">۰</div><h3>مسیر فرمان از ORBITA به PLC/DCS</h3><p>هدف طراحی: نبود مسیر کنترلی و ممنوعیت ارسال فرمان از داشبورد مدیریتی.</p></article>
   <article class="sec-card"><div class="sec-kpi">۳</div><h3>ناحیه اصلی معماری</h3><p>شبکه OT کارخانه، ناحیه واسط صنعتی DMZ و شبکه IT/مرکزی هلدینگ با مرزبندی روشن.</p></article>
@@ -2586,6 +2586,50 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </div></main></div>
 <script>
 const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',capabilities:'قابلیت‌ها و امکانات سامانه',security:'امنیت و معماری حفاظت اطلاعات',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',wastecenter:'مدیریت پسماند و اقتصاد چرخشی',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+async function exportSecurityPDF(){
+ const button=document.getElementById('securityPdfButton');
+ const section=document.getElementById('security');
+ if(!button||!section){alert('بخش امنیت پیدا نشد.');return;}
+ const original=button.textContent;
+ button.disabled=true;button.textContent='در حال ساخت فایل PDF…';
+ let clone=null;
+ try{
+  if(!window.html2pdf){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    script.onload=resolve;
+    script.onerror=()=>reject(new Error('کتابخانه PDF بارگذاری نشد.'));
+    document.head.appendChild(script);
+   });
+  }
+  clone=section.cloneNode(true);
+  clone.querySelectorAll('.sec-actions').forEach(el=>el.remove());
+  clone.style.cssText='display:block!important;position:fixed;left:-20000px;top:0;width:1100px;max-width:none;padding:28px;background:#ffffff;color:#172b24;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
+  clone.querySelectorAll('.sec-card,.sec-step,.sec-table-wrap,.sec-standards,.sec-callout,.sec-architecture,.sec-flow').forEach(el=>{
+   el.style.breakInside='avoid';el.style.pageBreakInside='avoid';
+  });
+  clone.querySelectorAll('h1,h2,h3,h4,p,b,span,small,td,th,text').forEach(el=>{el.style.color='#172b24';});
+  clone.querySelectorAll('.sec-card,.sec-step').forEach(el=>{
+   el.style.background='#f7faf8';el.style.border='1px solid #dce8df';el.style.borderRadius='8px';
+  });
+  document.body.appendChild(clone);
+  await html2pdf().set({
+   margin:[8,8,10,8],
+   filename:'ORBITA-ENERGY-Security-Framework-1405.pdf',
+   image:{type:'jpeg',quality:0.97},
+   html2canvas:{scale:1.7,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:1160},
+   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+   pagebreak:{mode:['css','legacy'],avoid:['.sec-card','.sec-step']}
+  }).from(clone).save();
+ }catch(error){
+  console.error(error);
+  alert('ساخت PDF انجام نشد. این دکمه برای ساخت فایل به اینترنت و بارگذاری کتابخانه PDF نیاز دارد. داشبورد را در Chrome باز کن و دوباره امتحان کن.');
+ }finally{
+  if(clone)clone.remove();
+  button.disabled=false;button.textContent=original;
+ }
+}
 async function exportCapabilitiesPDF(){
  const button=document.getElementById('capPdfButton');
  const section=document.getElementById('capabilities');
