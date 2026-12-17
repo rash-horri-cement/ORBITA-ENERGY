@@ -28,6 +28,9 @@ def test_site_scoped_endpoints_never_return_another_sites_rows(monkeypatch):
     alert_a, alert_b = str(uuid4()), str(uuid4())
     kpi_a, kpi_b = str(uuid4()), str(uuid4())
     workforce_a, workforce_b = str(uuid4()), str(uuid4())
+    failure_a, failure_b = str(uuid4()), str(uuid4())
+    plan_a, plan_b = str(uuid4()), str(uuid4())
+    fmea_a, fmea_b = str(uuid4()), str(uuid4())
     marker = "it-" + uuid4().hex[:12]
     principal = {"iss": "integration-test", "sub": "site-a"}
     try:
@@ -94,6 +97,40 @@ def test_site_scoped_endpoints_never_return_another_sites_rows(monkeypatch):
             """), {"a": work_a, "b": work_b, "aa": asset_a, "ab": asset_b,
                   "ca": marker + "-WO-A", "cb": marker + "-WO-B"})
             conn.execute(text("""
+                INSERT INTO failure_events
+                  (id,asset_id,failure_code,failure_mode,severity,failure_status,
+                   detected_at,source_system,source_record_id)
+                VALUES
+                  (:a,:aa,:ca,'Seal leakage','high','open',now(),'integration',:sa),
+                  (:b,:ab,:cb,'Bearing wear','medium','open',now(),'integration',:sb)
+            """), {"a": failure_a, "b": failure_b, "aa": asset_a, "ab": asset_b,
+                  "ca": marker + "-FE-A", "cb": marker + "-FE-B",
+                  "sa": marker + "-failure-A", "sb": marker + "-failure-B"})
+            conn.execute(text("""
+                INSERT INTO maintenance_plans
+                  (id,plan_code,asset_id,strategy,interval_days,next_due_at,priority,
+                   task_description,owner_role,source_system,source_record_id)
+                VALUES
+                  (:a,:ca,:aa,'time_based',30,now()-interval '2 days','high',
+                   'Inspect asset A','maintenance','integration',:sa),
+                  (:b,:cb,:ab,'inspection',14,now()-interval '2 days','medium',
+                   'Inspect asset B','maintenance','integration',:sb)
+            """), {"a": plan_a, "b": plan_b, "aa": asset_a, "ab": asset_b,
+                  "ca": marker + "-PM-A", "cb": marker + "-PM-B",
+                  "sa": marker + "-plan-A", "sb": marker + "-plan-B"})
+            conn.execute(text("""
+                INSERT INTO asset_fmea
+                  (id,asset_id,fmea_code,failure_mode,failure_effect,severity,occurrence,
+                   detection,action_status,source_system,source_record_id)
+                VALUES
+                  (:a,:aa,:ca,'Seal failure','Leak and reduced availability',8,4,5,
+                   'planned','integration',:sa),
+                  (:b,:ab,:cb,'Bearing failure','Unexpected unit stoppage',7,3,4,
+                   'planned','integration',:sb)
+            """), {"a": fmea_a, "b": fmea_b, "aa": asset_a, "ab": asset_b,
+                  "ca": marker + "-FMEA-A", "cb": marker + "-FMEA-B",
+                  "sa": marker + "-fmea-A", "sb": marker + "-fmea-B"})
+            conn.execute(text("""
                 INSERT INTO alerts(id,company_id,site_id,unit_id,alert_code,severity,
                                     title,occurred_at,source_system)
                 VALUES (:a,:company,:sa,:ua,:ca,'warning','Alert A',now(),'integration'),
@@ -137,6 +174,12 @@ def test_site_scoped_endpoints_never_return_another_sites_rows(monkeypatch):
              {energy_a}, "id"),
             (main.work_orders(company_id=company_id, principal=principal, limit=100),
              {work_a}, "id"),
+            (main.asset_failures(company_id=company_id, principal=principal, limit=100),
+             {failure_a}, "id"),
+            (main.maintenance_plans(company_id=company_id, principal=principal, limit=100),
+             {plan_a}, "id"),
+            (main.asset_fmea(company_id=company_id, principal=principal, limit=100),
+             {fmea_a}, "id"),
             (main.alerts(company_id=company_id, principal=principal, limit=100),
              {alert_a}, "id"),
             (main.kpi_observations(kpi_code="site_test", company_id=company_id,
@@ -154,6 +197,12 @@ def test_site_scoped_endpoints_never_return_another_sites_rows(monkeypatch):
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM workforce_observations WHERE id IN (:a,:b)"),
                          {"a": workforce_a, "b": workforce_b})
+            conn.execute(text("DELETE FROM asset_fmea WHERE id IN (:a,:b)"),
+                         {"a": fmea_a, "b": fmea_b})
+            conn.execute(text("DELETE FROM maintenance_plans WHERE id IN (:a,:b)"),
+                         {"a": plan_a, "b": plan_b})
+            conn.execute(text("DELETE FROM failure_events WHERE id IN (:a,:b)"),
+                         {"a": failure_a, "b": failure_b})
             conn.execute(text("DELETE FROM kpi_observations WHERE id IN (:a,:b)"),
                          {"a": kpi_a, "b": kpi_b})
             conn.execute(text("DELETE FROM alerts WHERE id IN (:a,:b)"),
