@@ -65,7 +65,7 @@ paths:
         - { $ref: '#/components/parameters/CompanyId' }
         - { name: asset_id, in: query, schema: { type: string, format: uuid } }
         - { name: priority, in: query, schema: { type: string, enum: [low, medium, high, critical] } }
-        - { name: due_state, in: query, schema: { type: string, enum: [future, overdue, unscheduled] } }
+        - { name: due_state, in: query, schema: { type: string, enum: [future, due, overdue, unscheduled] } }
         - { $ref: '#/components/parameters/Limit' }
       responses:
         '200': { $ref: '#/components/responses/Collection' }
