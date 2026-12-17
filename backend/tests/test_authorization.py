@@ -25,9 +25,10 @@ def test_missing_company_scope_is_denied(principal):
         _authorized_company_ids(principal)
     assert error.value.status_code == 403
 
-def test_invalid_company_uuid_is_denied():
+@pytest.mark.parametrize("claim", [["not-a-uuid"], [COMPANY_A, 123]])
+def test_invalid_company_scope_entry_is_denied(claim):
     with pytest.raises(HTTPException) as error:
-        _authorized_company_ids({"company_ids": ["not-a-uuid"]})
+        _authorized_company_ids({"company_ids": claim})
     assert error.value.status_code == 403
 
 def test_collection_is_marked_simulated_until_live_ingestion_exists():
