@@ -12,6 +12,15 @@ bearer = HTTPBearer(auto_error=False)
 def jwks_client() -> PyJWKClient:
     return PyJWKClient(get_settings().oidc_jwks_url, cache_keys=True)
 
+def extract_scopes(principal: dict[str, Any]) -> set[str]:
+    """Normalize OIDC scope claims without treating malformed claims as permissions."""
+    raw = principal.get("scope", "")
+    if isinstance(raw, str):
+        return {item for item in raw.split() if item}
+    if isinstance(raw, list) and all(isinstance(item, str) for item in raw):
+        return {item for item in raw if item}
+    return set()
+
 def current_principal(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
 ) -> dict[str, Any]:
@@ -35,9 +44,7 @@ def current_principal(
 
 def require_scope(required_scope: str):
     def dependency(principal: dict[str, Any] = Depends(current_principal)) -> dict[str, Any]:
-        raw = principal.get("scope", "")
-        scopes = set(raw.split()) if isinstance(raw, str) else set(raw or [])
-        if required_scope not in scopes:
+        if required_scope not in extract_scopes(principal):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient scope")
         return principal
     return dependency
