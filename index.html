@@ -13,6 +13,28 @@
 @media(max-width:720px){.modal-kpis,.modulegrid{grid-template-columns:1fr}.company-modal{padding:10px}.modalbox{padding:15px}}
 
 .process-flow{display:flex;align-items:stretch;gap:7px;overflow-x:auto;padding:8px 2px 14px;direction:rtl}.process-node{flex:1 0 135px;min-height:130px;border:1px solid #dce8df;border-radius:11px;background:linear-gradient(180deg,#fbfdfb,#f2f7f3);padding:12px;display:flex;flex-direction:column;gap:8px}.process-index{font-size:10px;color:#72947b;font-weight:800}.process-node b{font-size:11px;line-height:1.7}.process-node small{font-size:9px;color:var(--muted);line-height:1.7}.process-node .status{margin-top:auto;align-self:flex-start}.process-link{align-self:center;color:#71917a;font-size:17px;font-weight:700;flex:0 0 12px}.process-foot{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:10px}
+
+/* Executive company comparison */
+.exec-compare{margin:0 0 15px}
+.exec-compare-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.exec-table{width:100%;border-collapse:collapse;font-size:12px}
+.exec-table th,.exec-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.exec-table th{color:var(--muted);font-weight:600}
+.exec-table tr:last-child td{border-bottom:0}
+.variance-positive{color:#65c99a;font-weight:700}
+.variance-negative{color:#e8a34b;font-weight:700}
+.variance-critical{color:#ef7777;font-weight:700}
+.compare-metric{display:flex;gap:8px;align-items:center}
+.compare-metric select{max-width:180px}
+.compare-list{display:grid;gap:15px;padding:8px 2px}
+.compare-row{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:12px}
+.compare-track{height:9px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden}
+.compare-fill{height:100%;background:var(--amber);border-radius:20px}
+.compare-fill.low{background:#d79b45}
+.compare-fill.high{background:#65c99a}
+.exec-insight{padding:12px 14px;border:1px solid rgba(232,182,62,.22);background:rgba(232,182,62,.06);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:12px}
+.exec-foot{font-size:10px;color:var(--muted);margin-top:10px}
+@media(max-width:850px){.exec-compare-grid{grid-template-columns:1fr}.exec-table{min-width:560px}.exec-table-wrap{overflow-x:auto}.compare-row{grid-template-columns:92px 1fr 48px}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -252,6 +274,25 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="plant"><div class="planttop"><span class="plantname">سیراف انرژی</span><span class="status warn">● نیازمند توجه</span></div><div class="plantmetric"><span>پیشرفت برنامه</span><b>۷۴٪</b></div><div class="progress"><i class="warn" style="width:74%"></i></div><div class="plantmetric"><span>ریسک زمان‌بندی</span><b>متوسط</b></div></div>
 <div class="plant"><div class="planttop"><span class="plantname">شیمیایی لاوان</span><span class="status">● پایدار</span></div><div class="plantmetric"><span>تحقق برنامه</span><b>۹۱٪</b></div><div class="progress"><i style="width:91%"></i></div><div class="plantmetric"><span>آمادگی تجهیزات</span><b>۹۴٪</b></div></div>
 </div></div>
+
+<div class="card exec-compare">
+ <div class="cardhead"><h3>مقایسه عملکرد شرکت‌ها و انحراف از هدف</h3><div class="compare-metric"><span class="sub">شاخص مقایسه</span><select id="companyCompareMetric" aria-label="شاخص مقایسه شرکت‌ها" onchange="updateCompanyComparison(this.value)"><option value="plan">تحقق هدف / برنامه</option><option value="availability">آمادگی / دسترس‌پذیری</option><option value="energy">شاخص مصرف انرژی</option></select></div></div>
+ <div class="exec-compare-grid">
+  <div class="exec-table-wrap"><table class="exec-table"><thead><tr><th>شرکت / حوزه</th><th id="compareTargetHead">هدف</th><th id="compareActualHead">عملکرد</th><th>انحراف</th><th>ارزیابی</th></tr></thead><tbody id="companyCompareRows">
+   <tr><td>پتروشیمی سبلان</td><td>۱۰۰٪</td><td>۹۶٪</td><td class="variance-negative">۴- واحد</td><td>نیازمند پیگیری</td></tr>
+   <tr><td>شیمیایی لاوان</td><td>۱۰۰٪</td><td>۹۱٪</td><td class="variance-negative">۹- واحد</td><td>نیازمند پیگیری</td></tr>
+   <tr><td>سیراف انرژی</td><td>۸۰٪</td><td>۷۴٪</td><td class="variance-negative">۶- واحد</td><td>ریسک زمان‌بندی</td></tr>
+   <tr><td>SITCO</td><td>۱۰ محموله</td><td>۸ محموله</td><td class="variance-negative">۲- محموله</td><td>نیازمند پیگیری</td></tr>
+  </tbody></table></div>
+  <div><div class="sub" id="compareChartTitle">میزان تحقق هدف به تفکیک حوزه</div><div class="compare-list" id="companyCompareBars">
+   <div class="compare-row"><span>سبلان</span><div class="compare-track"><div class="compare-fill" style="width:96%"></div></div><b>۹۶٪</b></div>
+   <div class="compare-row"><span>لاوان</span><div class="compare-track"><div class="compare-fill low" style="width:91%"></div></div><b>۹۱٪</b></div>
+   <div class="compare-row"><span>سیراف</span><div class="compare-track"><div class="compare-fill low" style="width:92.5%"></div></div><b>۹۲.۵٪</b></div>
+   <div class="compare-row"><span>SITCO</span><div class="compare-track"><div class="compare-fill low" style="width:80%"></div></div><b>۸۰٪</b></div>
+  </div><div class="exec-insight" id="companyCompareInsight">در این نمونه، بیشترین فاصله نسبی از هدف در SITCO دیده می‌شود. برای تصمیم‌گیری باید ماهیت شاخص‌ها و وزن هر حوزه جداگانه بررسی شود.</div></div>
+ </div>
+ <div class="exec-foot">تمام ارقام نمونه و شبیه‌سازی‌شده‌اند. شاخص‌های ناهم‌جنس (تولید، پروژه، صادرات) صرفاً در سطح تحقق هدف مقایسه شده‌اند و با هم جمع یا میانگین‌گیری نمی‌شوند.</div>
+</div>
 <div class="card"><div class="cardhead"><h3>آخرین هشدارها و رویدادهای مدیریتی</h3><span class="sub">نمونه داده آزمایشی</span></div><table class="table"><thead><tr><th>واحد</th><th>شرح رویداد</th><th>اولویت</th><th>وضعیت</th></tr></thead><tbody><tr><td>سیراف انرژی</td><td>انحراف از برنامه زمان‌بندی یکی از بسته‌های اجرایی</td><td><span class="tag warn">متوسط</span></td><td>در حال پیگیری</td></tr><tr><td>پتروشیمی سبلان</td><td>افزایش مصرف ویژه انرژی نسبت به خط مبنا</td><td><span class="tag warn">متوسط</span></td><td>ارجاع به بهره‌برداری</td></tr><tr><td>تجارت بین‌الملل سکو</td><td>نیاز به تکمیل اسناد یک محموله صادراتی</td><td><span class="tag red">بالا</span></td><td>باز</td></tr></tbody></table></div></section>
 <section class="section" id="companies"><div class="pagehead"><div><h1>شرکت‌های گروه</h1><p>ورود به نمای تخصصی هر شرکت؛ ساختار قابل تنظیم بر اساس چارت رسمی هلدینگ</p></div></div><div class="alert">توجه: انتساب حقوقی شرکت‌ها در این نسخه به‌صورت ساختار کاری پیشنهادی نمایش داده شده و باید با چارت رسمی هلدینگ تطبیق داده شود.</div><div class="grid companygrid">
 <div class="card"><div class="company"><div class="companyicon">🏭</div><div><h3>شرکت صنعتی پتروشیمی سبلان</h3><p>پایش زنجیره تولید متانول، خوراک، ریفرمینگ، گاز سنتز، سنتز، تقطیر، مخازن و بارگیری.</p></div></div><div class="companyfoot"><span>پنل تولید و فرایند</span><b>مشاهده جزئیات ←</b></div></div>
@@ -475,6 +516,37 @@ document.getElementById('alertPriority')?.addEventListener('change',filterAlerts
 function exportExecutiveReport(){const rows=[...document.querySelectorAll('#executiveTable tr')];const csv=rows.map(r=>[...r.cells].map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\s+/g,' ').trim()+'"').join(',')).join('\r\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ORBITA-ENERGY-executive-report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
 document.getElementById('execPeriod')?.addEventListener('change',e=>{document.getElementById('execPeriodNote').textContent='دوره گزارش: '+e.target.value+' · داده‌های نمونه تا ۱۴۰۵/۰۹/۲۰';});
 
+
+const companyComparison={
+ plan:{target:'هدف',actual:'عملکرد',title:'میزان تحقق هدف به تفکیک حوزه',rows:[
+  ['پتروشیمی سبلان','۱۰۰٪','۹۶٪','۴- واحد','نیازمند پیگیری',96],
+  ['شیمیایی لاوان','۱۰۰٪','۹۱٪','۹- واحد','نیازمند پیگیری',91],
+  ['سیراف انرژی','۸۰٪','۷۴٪','۶- واحد','ریسک زمان‌بندی',92.5],
+  ['SITCO','۱۰ محموله','۸ محموله','۲- محموله','نیازمند پیگیری',80]
+ ],insight:'در این نمونه، بیشترین فاصله نسبی از هدف در SITCO دیده می‌شود. برای تصمیم‌گیری باید ماهیت شاخص‌ها و وزن هر حوزه جداگانه بررسی شود.'},
+ availability:{target:'هدف آمادگی',actual:'آمادگی نمونه',title:'آمادگی تجهیزات / پوشش عملیاتی',rows:[
+  ['پتروشیمی سبلان','۹۸٪','۹۸٪','۰ واحد','مطابق هدف',100],
+  ['شیمیایی لاوان','۹۶٪','۹۴٪','۲- واحد','نیازمند پایش',97.9],
+  ['سیراف انرژی','۹۵٪','۹۰٪','۵- واحد','نیازمند پیگیری',94.7],
+  ['خدمات مشترک','۹۸٪','۹۷.۸٪','۰.۲- واحد','نزدیک به هدف',99.8]
+ ],insight:'آمادگی تجهیزات فقط برای واحدهای عملیاتی معنا دارد؛ مقدار خدمات مشترک در این نما شاخص پوشش خدمت است و هم‌ارز Availability فنی نیست.'},
+ energy:{target:'خط مبنا',actual:'شاخص مصرف',title:'مصرف ویژه انرژی نسبت به خط مبنا (۱۰۰)',rows:[
+  ['پتروشیمی سبلان','۱۰۰','۱۰۲.۴','۲.۴+٪','بالاتر از مبنا',97.6],
+  ['شیمیایی لاوان','۱۰۰','۱۰۲.۱','۲.۱+٪','بالاتر از مبنا',97.9],
+  ['سیراف انرژی','—','—','—','داده قابل مقایسه ندارد',0],
+  ['SITCO','—','—','—','داده قابل مقایسه ندارد',0]
+ ],insight:'در شاخص مصرف انرژی، مقدار بالاتر از ۱۰۰ یعنی مصرف ویژه بیشتر از خط مبناست. برای سیراف و SITCO داده هم‌سنخ تعریف نشده و مقایسه انجام نمی‌شود.'}
+};
+function updateCompanyComparison(metric){
+ const d=companyComparison[metric]||companyComparison.plan;
+ document.getElementById('compareTargetHead').textContent=d.target;
+ document.getElementById('compareActualHead').textContent=d.actual;
+ document.getElementById('compareChartTitle').textContent=d.title;
+ document.getElementById('companyCompareRows').innerHTML=d.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="'+(r[5]===0?'':metric==='energy'?'variance-negative':r[5]>=98?'variance-positive':'variance-negative')+'">'+r[3]+'</td><td>'+r[4]+'</td></tr>').join('');
+ document.getElementById('companyCompareBars').innerHTML=d.rows.map(r=>'<div class="compare-row"><span>'+r[0].replace('پتروشیمی ','').replace('شیمیایی ','')+'</span><div class="compare-track"><div class="compare-fill '+(r[5]>=98?'high':r[5]>0?'low':'')+'" style="width:'+r[5]+'%"></div></div><b>'+(r[5]?String(r[5]).replace('.',',')+'٪':'—')+'</b></div>').join('');
+ document.getElementById('companyCompareInsight').textContent=d.insight;
+}
+
 function updateHistoricalTrends(period){
  const sets={
  '7':{p:[72,76,73,81,78,88,91],e:[108,106,109,104,103,101,99],a:[94,95,93,96,95,97,96],pv:'۱۰۱.۴',ev:'۱۰۲.۹',av:'۹۵.۱٪',cap:'۷ روز · مقادیر روزانه',insight:'برداشت نمونه: در چند روز پایانی، شاخص تولید بهتر شده و مصرف ویژه انرژی کاهش یافته است؛ برای تأیید این الگو باید تغییر خوراک، بار تولید و توقفات بررسی شوند.'},
@@ -513,4 +585,5 @@ document.addEventListener('fullscreenchange',()=>document.body.classList.toggle(
 function updateMonitorClock(){const el=document.getElementById('monitorClock');if(el)el.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}
 updateMonitorClock();window.setInterval(updateMonitorClock,1000);
 updateHistoricalTrends('30');
+updateCompanyComparison('plan');
 </script></body></html>
