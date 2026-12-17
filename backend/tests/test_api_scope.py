@@ -116,3 +116,35 @@ def test_site_user_cannot_read_company_level_shipments(monkeypatch):
     with pytest.raises(HTTPException) as error:
         main.shipments(company_id=COMPANY_A, principal=principal(), limit=10)
     assert error.value.status_code == 403
+
+
+@pytest.mark.parametrize("endpoint,permission,site_predicate", [
+    (main.assets, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
+    (main.energy_readings, "energy:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
+    (main.work_orders, "maintenance:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
+    (main.workforce_summary, "people:read", "site_id=ANY(CAST(:site_ids AS uuid[]))"),
+])
+def test_site_scoped_collections_apply_site_filter(monkeypatch, endpoint, permission, site_predicate):
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    endpoint(company_id=None, principal=principal(), limit=17)
+    assert site_predicate in captured["sql"]
+    assert captured["params"]["site_ids"] == [SITE_A]
+    assert captured["params"]["wide_ids"] == []
+    assert captured["params"]["limit"] == 17
+
+
+def test_kpi_observations_limit_company_rows_to_company_wide_scope(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    main.kpi_observations(kpi_code="OEE", company_id=None, principal=principal(), limit=12)
+    assert "site_id IS NULL AND company_id=ANY(CAST(:wide_ids AS uuid[]))" in captured["sql"]
+    assert captured["params"]["site_ids"] == [SITE_A]
+    assert captured["params"]["wide_ids"] == []
+    assert captured["params"]["kpi_code"] == "OEE"
