@@ -335,6 +335,28 @@
 .sablan-wo-state.done{background:#e7f5ed;color:#27764f}
 .sablan-maint-foot{font-size:9px;color:var(--muted);margin-top:10px;line-height:1.8}
 @media(max-width:850px){.sablan-maint-grid{grid-template-columns:1fr}.sablan-asset-table-wrap{overflow-x:auto}}
+
+<style id="orbita-sablan-pm-cbm">
+.sablan-pm-panel{margin:0 0 15px}
+.sablan-pm-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sablan-pm-toolbar select{background:#071f33;color:#edf5f8;border:1px solid #31566d;border-radius:7px;padding:7px 9px;font:inherit;font-size:10px}
+.sablan-pm-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.sablan-pm-stat{padding:10px;border:1px solid #1c4058;border-radius:9px;background:#0a2b43}
+.sablan-pm-stat small{display:block;color:#a9becc;font-size:9px}
+.sablan-pm-stat b{display:block;color:#f2f7fa;font-size:19px;margin-top:5px}
+.sablan-pm-table-wrap{overflow-x:auto}
+.sablan-pm-table{width:100%;border-collapse:collapse;min-width:720px;font-size:10px}
+.sablan-pm-table th,.sablan-pm-table td{padding:10px 8px;text-align:right;border-bottom:1px solid #1c4058;white-space:nowrap}
+.sablan-pm-table th{color:#d8e7ef;background:#10334d}
+.sablan-pm-table td{color:#eaf2f6}
+.sablan-pm-pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#174f49;color:#8fe0bc;font-size:9px}
+.sablan-pm-pill.due{background:#443719;color:#f4d477}
+.sablan-pm-pill.late{background:#512b35;color:#ffb2aa}
+.sablan-pm-action{border:1px solid #31566d;background:#0a2b43;color:#eaf2f6;border-radius:7px;padding:6px 8px;font:inherit;font-size:9px;cursor:pointer}
+.sablan-pm-action:disabled{opacity:.55;cursor:default}
+.sablan-pm-note{font-size:9px;color:#a9becc;line-height:1.9;margin-top:10px}
+@media(max-width:720px){.sablan-pm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sablan-pm-toolbar{width:100%}}
+</style>
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -865,6 +887,26 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
   <div class="sablan-maint-foot">ایجاد یا بستن دستورکار در این نسخه فقط وضعیت نمایشی صفحه را تغییر می‌دهد؛ هیچ درخواست واقعی تعمیراتی یا فرمانی به تجهیزات ارسال نمی‌شود.</div>
  </div>
 </div>
+
+<div class="card sablan-pm-panel" id="sablanPmPanel">
+ <div class="cardhead"><div><h3>برنامه نگهداری پیشگیرانه و پایش وضعیت (PM / CBM)</h3><span class="sub">تقویم سرویس، ساعات کارکرد و اولویت دارایی‌ها · داده نمونه</span></div>
+  <div class="sablan-pm-toolbar"><select id="sablanPmFilter" aria-label="فیلتر وضعیت سرویس"><option value="all">همه وضعیت‌ها</option><option value="late">سررسید گذشته</option><option value="due">نزدیک سررسید</option><option value="ok">طبق برنامه</option></select></div>
+ </div>
+ <div class="sablan-pm-summary">
+  <div class="sablan-pm-stat"><small>کل برنامه‌های نمونه</small><b id="sablanPmTotal">۵</b></div>
+  <div class="sablan-pm-stat"><small>نیازمند اقدام / بررسی</small><b id="sablanPmDue">۲</b></div>
+  <div class="sablan-pm-stat"><small>طبق برنامه</small><b id="sablanPmOk">۳</b></div>
+  <div class="sablan-pm-stat"><small>تکمیل‌شده در این نشست</small><b id="sablanPmDone">۰</b></div>
+ </div>
+ <div class="sablan-pm-table-wrap"><table class="sablan-pm-table"><thead><tr><th>تجهیز</th><th>کارکرد نمونه</th><th>تناوب برنامه</th><th>سررسید بعدی</th><th>اهمیت</th><th>وضعیت</th><th>پیگیری</th></tr></thead><tbody id="sablanPmRows">
+  <tr data-pm-status="due"><td>کمپرسور گاز سنتز C-401</td><td>۷,۸۲۰ ساعت</td><td>هر ۸,۰۰۰ ساعت</td><td>۱۸۰ ساعت باقی‌مانده</td><td>بحرانی</td><td><span class="sablan-pm-pill due">نزدیک سررسید</span></td><td><button class="sablan-pm-action" data-pm-review="C-401">ثبت بازبینی برنامه</button></td></tr>
+  <tr data-pm-status="ok"><td>پمپ خوراک P-210A</td><td>۳,۱۲۰ ساعت</td><td>هر ۴,۰۰۰ ساعت</td><td>۸۸۰ ساعت باقی‌مانده</td><td>زیاد</td><td><span class="sablan-pm-pill">طبق برنامه</span></td><td><button class="sablan-pm-action" data-pm-review="P-210A">ثبت بازبینی برنامه</button></td></tr>
+  <tr data-pm-status="ok"><td>پمپ رزرو P-210B</td><td>۲,۴۱۰ ساعت</td><td>هر ۴,۰۰۰ ساعت</td><td>۱,۵۹۰ ساعت باقی‌مانده</td><td>متوسط</td><td><span class="sablan-pm-pill">طبق برنامه</span></td><td><button class="sablan-pm-action" data-pm-review="P-210B">ثبت بازبینی برنامه</button></td></tr>
+  <tr data-pm-status="late"><td>کمپرسور هوای ابزار دقیق K-110</td><td>۶,۰۸۰ ساعت</td><td>هر ۶,۰۰۰ ساعت</td><td>۸۰ ساعت عبور از بازه</td><td>زیاد</td><td><span class="sablan-pm-pill late">نیازمند بررسی</span></td><td><button class="sablan-pm-action" data-pm-review="K-110">ثبت بازبینی برنامه</button></td></tr>
+  <tr data-pm-status="ok"><td>مبدل حرارتی E-320</td><td>۵,۶۰۰ ساعت</td><td>بازبینی دوره‌ای</td><td>۴۰۰ ساعت تا بازبینی</td><td>متوسط</td><td><span class="sablan-pm-pill">طبق برنامه</span></td><td><button class="sablan-pm-action" data-pm-review="E-320">ثبت بازبینی برنامه</button></td></tr>
+ </tbody></table></div>
+ <div class="sablan-pm-note">این برنامه صرفاً داده نمایشی است. تناوب سرویس، ساعات کارکرد و اولویت‌ها باید از دستورالعمل سازنده، شرایط واقعی سایت، سوابق خرابی و تأیید واحد مهندسی قابلیت اطمینان استخراج شوند. ثبت بازبینی فقط وضعیت محلی همین صفحه را تغییر می‌دهد و به CMMS یا تجهیز واقعی فرمان نمی‌فرستد.</div>
+</div>
 <div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
   <svg viewBox="0 0 460 150" role="img" aria-label="نمودار نمونه تولید هفت روزه"><g class="sab-grid"><path d="M32 20H445M32 55H445M32 90H445M32 125H445"/></g><path class="sab-area" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43V125H32Z"/><path class="sab-line" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43"/><g class="sab-dots"><circle cx="32" cy="91" r="4"/><circle cx="98" cy="72" r="4"/><circle cx="164" cy="80" r="4"/><circle cx="230" cy="48" r="4"/><circle cx="296" cy="60" r="4"/><circle cx="362" cy="34" r="4"/><circle cx="428" cy="43" r="4"/></g><g class="sab-value-labels"><text x="32" y="79">۲۳۸۰</text><text x="98" y="60">۲۴۲۰</text><text x="164" y="68">۲۴۰۵</text><text x="230" y="36">۲۴۶۰</text><text x="296" y="48">۲۴۳۵</text><text x="362" y="22">۲۴۹۰</text><text x="428" y="31">۲۴۸۰</text></g><g class="sab-axis"><text x="32" y="144">۱</text><text x="98" y="144">۲</text><text x="164" y="144">۳</text><text x="230" y="144">۴</text><text x="296" y="144">۵</text><text x="362" y="144">۶</text><text x="428" y="144">۷</text></g></svg>
@@ -1335,5 +1377,42 @@ updateCompanyComparison('plan');
   if(close){const card=close.closest('.sablan-wo');if(!card)return;const state=card.querySelector('.sablan-wo-state');if(state){state.textContent='بررسی ثبت شد';state.classList.add('done');}close.disabled=true;close.textContent='ثبت شد';}
  });
  count();
+})();
+
+/* Demo-only PM/CBM review tracker */
+(function(){
+ const panel=document.getElementById('sablanPmPanel');if(!panel)return;
+ const rows=panel.querySelector('#sablanPmRows');
+ const filter=panel.querySelector('#sablanPmFilter');
+ const total=panel.querySelector('#sablanPmTotal');
+ const due=panel.querySelector('#sablanPmDue');
+ const ok=panel.querySelector('#sablanPmOk');
+ const done=panel.querySelector('#sablanPmDone');
+ let completed=0;
+ function refresh(){
+  const all=[...rows.querySelectorAll('tr')];
+  let pending=0,planned=0;
+  all.forEach(row=>{
+   const state=row.dataset.pmStatus;
+   if(state==='done')completed++;
+   else if(state==='ok')planned++;
+   else pending++;
+   row.hidden=filter.value!=='all' && state!==filter.value;
+  });
+  total.textContent=all.length.toLocaleString('fa-IR');
+  due.textContent=pending.toLocaleString('fa-IR');
+  ok.textContent=planned.toLocaleString('fa-IR');
+  done.textContent=all.filter(x=>x.dataset.pmStatus==='done').length.toLocaleString('fa-IR');
+ }
+ filter.addEventListener('change',refresh);
+ panel.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-pm-review]');if(!btn)return;
+  const row=btn.closest('tr');if(!row)return;
+  row.dataset.pmStatus='done';
+  const pill=row.querySelector('.sablan-pm-pill');
+  if(pill){pill.className='sablan-pm-pill';pill.textContent='بازبینی ثبت شد';}
+  btn.textContent='ثبت شد';btn.disabled=true;refresh();
+ });
+ refresh();
 })();
 </script></body></html>
