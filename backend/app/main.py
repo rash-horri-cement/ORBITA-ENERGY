@@ -429,9 +429,13 @@ def alerts(
 def kpi_observations(
     kpi_code: str,
     company_id: str | None = None,
+    from_ts: datetime | None = Query(None, alias="from"),
+    to_ts: datetime | None = Query(None, alias="to"),
     principal: dict = Depends(require_scope("kpis:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
+    if from_ts and to_ts and from_ts > to_ts:
+        raise HTTPException(status_code=400, detail="'from' must be earlier than or equal to 'to'")
     scope = _scope(principal, "kpis:read", company_id)
     return _collection(_query(
         """SELECT id,company_id,site_id,unit_id,kpi_code,period_start,period_end,
@@ -440,8 +444,11 @@ def kpi_observations(
         ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR
          (site_id IS NULL AND company_id=ANY(CAST(:wide_ids AS uuid[]))))
         AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
-        AND kpi_code=:kpi_code ORDER BY period_start DESC LIMIT :limit""",
-        _site_params(scope, limit, kpi_code=kpi_code),
+        AND kpi_code=:kpi_code
+        AND (CAST(:from_ts AS timestamptz) IS NULL OR period_start >= CAST(:from_ts AS timestamptz))
+        AND (CAST(:to_ts AS timestamptz) IS NULL OR period_end <= CAST(:to_ts AS timestamptz))
+        ORDER BY period_start DESC LIMIT :limit""",
+        _site_params(scope, limit, kpi_code=kpi_code, from_ts=from_ts, to_ts=to_ts),
     ))
 
 
