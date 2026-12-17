@@ -59,7 +59,7 @@ if parser.html_attrs.get("lang") not in {"fa", "fa-IR"}:
     fail("root html lang must be fa or fa-IR")
 if parser.html_attrs.get("dir") != "rtl":
     fail("root html dir must be rtl")
-if not re.search(r'name=["']viewport["']', source, re.I):
+if not re.search(r"name=['\"]viewport['\"]", source, re.I):
     fail("responsive viewport meta tag is missing")
 
 for marker in ("شبیه‌سازی", "PLC", "DCS", "SCADA"):
