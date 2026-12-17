@@ -1038,6 +1038,17 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <style id="orbita-governance-style">
 .gov-wrap{display:grid;gap:14px}.gov-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:13px;background:#fff;border:1px solid var(--line);border-radius:13px}.gov-toolbar label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.gov-toolbar select,.gov-toolbar input,.gov-form input,.gov-form select,.gov-form textarea{border:1px solid var(--line);border-radius:8px;padding:9px;background:#f8fbfd;color:var(--ink);font:inherit;min-width:135px}.gov-btn{border:1px solid #d5e2e9;background:#f5f9fb;color:#17445f;padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit}.gov-btn.primary{background:#0b496e;color:#fff;border-color:#0b496e}.gov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gov-kpi,.gov-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.gov-kpi small{color:var(--muted)}.gov-kpi strong{display:block;font-size:25px;margin:7px 0;color:#123e5b}.gov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gov-panel h3{margin:0 0 12px;color:#17445f;font-size:15px}.gov-tablewrap{overflow:auto}.gov-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.gov-table th,.gov-table td{padding:10px;border-bottom:1px solid #edf1f4;text-align:right}.gov-table th{color:#718796;background:#f7fafb}.gov-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef4f7;color:#416276;font-size:11px}.gov-status.warn{background:#fff3dc;color:#96691e}.gov-status.good{background:#e8f5ed;color:#347650}.gov-status.bad{background:#fcebea;color:#a34c48}.gov-progress{height:8px;background:#edf3f6;border-radius:12px;overflow:hidden;min-width:70px}.gov-progress i{display:block;height:100%;background:linear-gradient(90deg,#0b5278,#e6b64e)}.gov-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gov-form label{display:grid;gap:5px;color:var(--muted);font-size:12px}.gov-form textarea{grid-column:1/-1;min-height:65px}.gov-form button{justify-self:start}.gov-timeline{display:grid;gap:9px}.gov-step{display:flex;gap:10px;align-items:start;padding:9px;background:#f7fafb;border-radius:9px;font-size:12px;line-height:1.8}.gov-step b{color:#17445f}.gov-foot{font-size:11px;line-height:1.9;color:#7c8e99;background:#f7fafb;border:1px dashed #d4e0e7;border-radius:10px;padding:10px}@media(max-width:850px){.gov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gov-grid{grid-template-columns:1fr}}@media(max-width:560px){.gov-form{grid-template-columns:1fr}.gov-form textarea{grid-column:auto}}@media print{.sidebar,.topbar,.gov-toolbar,.gov-form,.gov-actions{display:none!important}.section{display:none!important}#governance{display:block!important}.gov-panel,.gov-kpi{break-inside:avoid;box-shadow:none}}
 </style>
+<style id="orbita-hardening-style">
+/* ORBITA interaction + status visibility hardening */
+.status:not(.warn):not(.off),.dot:not(.alt){animation:orbitaIndicatorBlink .85s steps(2,end) infinite!important;}
+.status:not(.warn):not(.off){text-shadow:0 0 7px rgba(35,190,105,.85)!important;}
+.dot:not(.alt){box-shadow:0 0 0 3px rgba(35,190,105,.18),0 0 10px rgba(35,190,105,.9)!important;}
+@keyframes orbitaIndicatorBlink{0%,100%{opacity:1;filter:brightness(1.25) drop-shadow(0 0 5px rgba(35,190,105,.95));}50%{opacity:.35;filter:brightness(.85) drop-shadow(0 0 1px rgba(35,190,105,.25));}}
+@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt){animation:orbitaIndicatorBlink 1.4s ease-in-out infinite!important;}}
+.nav button{touch-action:manipulation;cursor:pointer;position:relative;z-index:2;}
+.company-visual-card{cursor:pointer;touch-action:manipulation;}
+.company-visual-card:focus-visible,.company-visual-card:hover{outline:2px solid #e8b63e;outline-offset:2px;}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
@@ -2514,7 +2525,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
   <h1>مرکز امنیت و حفاظت اطلاعات</h1>
   <p>چارچوب پیشنهادی برای حفاظت از داده‌ها، کاربران، زیرساخت دیجیتال و شبکه‌های صنعتی شرکت‌های گروه. اصل راهبردی: سامانه مدیریتی فقط داده مجاز و اعتبارسنجی‌شده دریافت می‌کند و مسیر فرمان‌دهی به تجهیزات کنترل صنعتی ندارد.</p>
  </div>
- <div class="sec-actions"><button class="sec-btn primary" id="securityPdfButton" type="button" onclick="exportSecurityPDF()">⬇ دریافت مستقیم گزارش PDF</button><button class="sec-btn" type="button" onclick="document.getElementById('securityChecklist').scrollIntoView({behavior:'smooth'})">رفتن به چک‌لیست اجرا</button></div>
+ <div class="sec-actions"><button class="sec-btn primary" id="securityPdfButton" type="button" onclick="exportSecurityPDF()">چاپ گزارش / ذخیره به‌صورت PDF</button><button class="sec-btn" type="button" onclick="document.getElementById('securityChecklist').scrollIntoView({behavior:'smooth'})">رفتن به چک‌لیست اجرا</button></div>
  <div class="sec-grid">
   <article class="sec-card"><div class="sec-kpi">۰</div><h3>مسیر فرمان از ORBITA به PLC/DCS</h3><p>هدف طراحی: نبود مسیر کنترلی و ممنوعیت ارسال فرمان از داشبورد مدیریتی.</p></article>
   <article class="sec-card"><div class="sec-kpi">۳</div><h3>ناحیه اصلی معماری</h3><p>شبکه OT کارخانه، ناحیه واسط صنعتی DMZ و شبکه IT/مرکزی هلدینگ با مرزبندی روشن.</p></article>
@@ -2592,90 +2603,34 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </div></main></div>
 <script>
 const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',capabilities:'قابلیت‌ها و امکانات سامانه',security:'امنیت و معماری حفاظت اطلاعات',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',wastecenter:'مدیریت پسماند و اقتصاد چرخشی',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
-async function ensureHtml2Pdf(){
- if(window.html2pdf)return;
- const urls=[
-  'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
-  'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'
- ];
- let lastError;
- for(const url of urls){
-  try{
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src=url;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error('PDF library unavailable'));};
-    document.head.appendChild(script);
-   });
-   if(window.html2pdf)return;
-  }catch(e){lastError=e;}
- }
- throw lastError||new Error('PDF library unavailable');
+function openReportPrint(reportId,title){
+ const source=document.getElementById(reportId);
+ if(!source){alert('محتوای گزارش پیدا نشد.');return;}
+ const popup=window.open('','_blank');
+ if(!popup){alert('مرورگر پنجره گزارش را مسدود کرده است. اجازه بازشدن پنجره جدید (Pop-ups) را برای این سایت فعال کن و دوباره بزن.');return;}
+ const report=source.cloneNode(true);
+ report.classList.remove('section','active');
+ report.style.cssText='display:block!important;visibility:visible!important;width:100%;max-width:none;margin:0;padding:18px;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;';
+ report.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
+ const styles=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ popup.document.open();
+ popup.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+styles+'\n@page{size:A4;margin:12mm}body{margin:0!important;background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}.section{display:block!important}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec-actions,.cap-actions,.cap-print{display:none!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media print{body{background:#fff!important}}</style></head><body></body></html>');
+ popup.document.body.appendChild(popup.document.importNode(report,true));
+ popup.document.close();
+ popup.document.title=title;
+ popup.onload=()=>setTimeout(()=>{try{popup.focus();popup.print();}catch(e){alert('گزارش باز شد. از منوی چاپ مرورگر گزینه Save as PDF را انتخاب کن.');}},500);
+ setTimeout(()=>{try{if(!popup.closed&&popup.document.readyState==='complete'){popup.focus();popup.print();}}catch(e){}},1200);
 }
-function offerPdfDownload(blob,filename,button){
- if(!(blob instanceof Blob)||blob.size<5000)throw new Error('Generated PDF is empty or incomplete');
- const url=URL.createObjectURL(blob);
- const wrap=button.parentElement;
- let panel=wrap.querySelector('.pdf-download-ready');
- if(!panel){panel=document.createElement('div');panel.className='pdf-download-ready';panel.style.cssText='flex-basis:100%;margin-top:8px;padding:12px;border:1px solid #b9d8c4;border-radius:9px;background:#eff8f1;color:#17452d;font-size:12px;line-height:1.9;';wrap.appendChild(panel);}
- panel.innerHTML='';
- const msg=document.createElement('div');msg.textContent='گزارش PDF با موفقیت ساخته شد. برای ذخیره روی پیوند «دانلود فایل PDF» بزنید؛ اگر دانلود در مرورگر محدود بود، «باز کردن PDF» را انتخاب کنید.';panel.appendChild(msg);
- const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='⬇ دانلود فایل PDF';download.style.cssText='display:inline-block;margin:8px 12px 0 0;padding:8px 13px;border-radius:7px;background:#17452d;color:#fff;text-decoration:none;font-weight:700;';
- const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener';open.textContent='باز کردن PDF';open.style.cssText='display:inline-block;margin:8px 0 0;padding:8px 13px;border-radius:7px;border:1px solid #8ab59a;color:#17452d;text-decoration:none;font-weight:700;';
- panel.append(download,open);
-}
-async function exportSecurityPDF(){
- const button=document.getElementById('securityPdfButton'),section=document.getElementById('security');
- if(!button||!section){alert('بخش امنیت پیدا نشد.');return;}
- const original=button.textContent;button.disabled=true;button.textContent='در حال ساخت PDF…';
- let clone=null;
- try{
-  await ensureHtml2Pdf();
-  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  clone=section.cloneNode(true);
-  clone.classList.remove('section');
-  clone.style.setProperty('display','block','important');
-  clone.style.setProperty('visibility','visible','important');
-  clone.querySelectorAll('.sec-actions,.pdf-download-ready').forEach(el=>el.remove());
-  if(clone.innerText.trim().length<500)throw new Error('Security report content is missing');
-  clone.style.cssText='display:block!important;position:absolute;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:28px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#172b24;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
-  clone.querySelectorAll('.sec-card,.sec-step,.sec-table-wrap,.sec-standards,.sec-callout,.sec-architecture,.sec-flow').forEach(el=>{el.style.breakInside='avoid';el.style.pageBreakInside='avoid';});
-  clone.querySelectorAll('h1,h2,h3,h4,p,b,span,small,td,th,text').forEach(el=>el.style.color='#172b24');
-  clone.querySelectorAll('.sec-card,.sec-step').forEach(el=>{el.style.background='#f7faf8';el.style.border='1px solid #dce8df';el.style.borderRadius='8px';});
-  document.body.appendChild(clone);
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  const blob=await html2pdf().set({margin:[8,8,10,8],image:{type:'jpeg',quality:.97},html2canvas:{scale:1.7,useCORS:true,backgroundColor:'#fff',logging:false,windowWidth:1160},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.sec-card','.sec-step']}}).from(clone).outputPdf('blob');
-  offerPdfDownload(blob,'ORBITA-ENERGY-Security-Framework-1405.pdf',button);
- }catch(error){console.error(error);alert('ساخت PDF انجام نشد. اتصال اینترنت را بررسی کن و داشبورد را در Chrome باز کن.');}
- finally{if(clone)clone.remove();button.disabled=false;button.textContent=original;}
-}
-async function exportCapabilitiesPDF(){
- const button=document.getElementById('capPdfButton'),section=document.getElementById('capabilities');
- if(!button||!section){alert('بخش قابلیت‌ها پیدا نشد.');return;}
- const original=button.textContent;button.disabled=true;button.textContent='در حال ساخت PDF…';
- let clone=null;
- try{
-  await ensureHtml2Pdf();
-  clone=section.cloneNode(true);
-  clone.classList.remove('section');
-  clone.style.setProperty('display','block','important');
-  clone.style.setProperty('visibility','visible','important');
-  clone.querySelectorAll('.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
-  if(clone.innerText.trim().length<500)throw new Error('Capabilities report content is missing');
-  clone.style.cssText='display:block!important;position:absolute;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:34px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
-  clone.querySelectorAll('.cap-group,.cap-item').forEach(el=>{el.style.breakInside='avoid';el.style.pageBreakInside='avoid';});
-  clone.querySelectorAll('h1,h2,h3,p,span,b').forEach(el=>el.style.color='#17212b');
-  clone.querySelectorAll('.cap-item').forEach(el=>{el.style.background='#f5f7f8';el.style.border='1px solid #dce3e8';el.style.borderRadius='8px';el.style.padding='12px';});
-  clone.querySelectorAll('.cap-number').forEach(el=>el.style.color='#a66b12');
-  clone.querySelectorAll('.cap-notice').forEach(el=>{el.style.background='#fff7e8';el.style.color='#513b19';el.style.padding='14px';});
-  document.body.appendChild(clone);
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  const blob=await html2pdf().set({margin:[8,8,10,8],image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff',logging:false,windowWidth:1160},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.cap-item']}}).from(clone).outputPdf('blob');
-  offerPdfDownload(blob,'ORBITA-ENERGY-Capabilities-1405.pdf',button);
- }catch(error){console.error(error);alert('ساخت PDF انجام نشد. اتصال اینترنت را بررسی کن و داشبورد را در Chrome باز کن.');}
- finally{if(clone)clone.remove();button.disabled=false;button.textContent=original;}
-}
+function exportSecurityPDF(){openReportPrint('security','ORBITA ENERGY - Security Framework 1405');}
+function exportCapabilitiesPDF(){openReportPrint('capabilities','ORBITA ENERGY - Capabilities 1405');}
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelector('.nav')?.addEventListener('click',event=>{const button=event.target.closest('button[data-page]');if(!button)return;const target=document.getElementById(button.dataset.page);if(!target){console.error('ORBITA page target missing:',button.dataset.page);return;}showPage(button.dataset.page);});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('.nav button[data-page]');
+ if(button){event.preventDefault();const page=button.getAttribute('data-page');if(document.getElementById(page)){showPage(page);}else{console.error('ORBITA missing navigation target:',page);}return;}
+ const card=event.target.closest('#overview .company-visual-card');
+ if(card){const cards=[...document.querySelectorAll('#overview .company-visual-card')];const index=cards.indexOf(card);const page=['sablan','projects','production'][index]||'companies';if(document.getElementById(page))showPage(page);}
+});
+document.querySelectorAll('#overview .company-visual-card').forEach((card,index)=>{card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label','مشاهده جزئیات '+(card.querySelector('h3')?.textContent||'شرکت'));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();const page=['sablan','projects','production'][index]||'companies';if(document.getElementById(page))showPage(page);}});});
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 const sidebar=document.getElementById('sidebar');
 const menuButton=document.getElementById('menu');
