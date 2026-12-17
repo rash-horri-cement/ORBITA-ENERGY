@@ -1022,6 +1022,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="reliabilitycenter"><span class="ico">⚙</span>قابلیت اطمینان و نگهداری تجهیزات</button>
 <button data-page="crisiscenter"><span class="ico">⚠</span>مدیریت بحران و فرماندهی رخداد</button>
 <button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
+<button data-page="waterstewardship"><span class="ico">♧</span>راهبری آب و بازچرخانی</button>
 <button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
 <button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
 <button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
@@ -2264,7 +2265,45 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </tbody></table></div><div id="ermLog" class="erm-muted" style="margin-top:10px" aria-live="polite">ثبت بازبینی فقط در همین نشست مرورگر نمایش داده می‌شود و در سامانه مرکزی ذخیره نمی‌شود.</div></div>
 </section>
 
-<section class="section" id="watercenter">
+
+<section class="section" id="waterstewardship">
+<style>
+#waterstewardship .ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
+#waterstewardship .ws-card,#waterstewardship .ws-panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+#waterstewardship .ws-muted{font-size:12px;color:var(--muted)}
+#waterstewardship .ws-val{font-size:26px;font-weight:850;color:var(--deep);margin:7px 0}
+#waterstewardship .ws-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#waterstewardship select,#waterstewardship input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+#waterstewardship .ws-bars{display:grid;gap:12px}
+#waterstewardship .ws-row{display:grid;grid-template-columns:135px 1fr 70px;gap:9px;align-items:center;font-size:12px}
+#waterstewardship .ws-track{height:13px;background:var(--line);border-radius:20px;overflow:hidden}
+#waterstewardship .ws-fill{height:100%;background:linear-gradient(90deg,#2c8a83,#8ac7b2);border-radius:20px}
+#waterstewardship table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px}
+#waterstewardship td,#waterstewardship th{padding:10px;text-align:right;border-bottom:1px solid var(--line)}
+#waterstewardship button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+</style>
+<div class="section-head"><div><div class="eyebrow">WATER STEWARDSHIP & CIRCULARITY</div><h2>مرکز راهبری منابع آب و بازچرخانی</h2><p class="ws-muted">مدیریت چرخه آب، کاهش برداشت، استفاده مجدد و ریسک وابستگی منابع در سطح هلدینگ</p></div><div><button id="wsCsv">خروجی CSV</button><button id="wsPrint">چاپ</button></div></div>
+<div class="alert">تمام داده‌ها و شاخص‌های این مرکز نمونه و ساختگی هستند. ارزیابی ریسک حوضه آبریز، مجوز برداشت، کیفیت آب و انطباق محیط‌زیستی باید با داده‌های معتبر سایت و مراجع رسمی انجام شود.</div>
+<div class="ws-toolbar"><select id="wsCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option></select><select id="wsView"><option value="all">همه شاخص‌ها</option><option value="برداشت">برداشت</option><option value="بازچرخانی">بازچرخانی</option><option value="تخلیه">تخلیه</option></select><input id="wsSearch" placeholder="جست‌وجوی شاخص یا شرکت"/></div>
+<div class="ws-grid">
+<div class="ws-card"><div class="ws-muted">کل برداشت آب</div><div class="ws-val">۱٫۰۶ <small>میلیون m³</small></div><div class="ws-muted">نمونه دوره‌ای</div></div>
+<div class="ws-card"><div class="ws-muted">نرخ بازچرخانی</div><div class="ws-val">۳۸٫۵٪</div><div class="ws-muted">شاخص تجمیعی نمونه</div></div>
+<div class="ws-card"><div class="ws-muted">شدت مصرف آب</div><div class="ws-val">۲٫۷۴</div><div class="ws-muted">m³ به ازای تن محصول</div></div>
+<div class="ws-card"><div class="ws-muted">وابستگی به آب تازه</div><div class="ws-val">۶۱٫۵٪</div><div class="ws-muted">از کل تأمین نمونه</div></div>
+<div class="ws-card"><div class="ws-muted">ظرفیت بازچرخانی استفاده‌نشده</div><div class="ws-val">۱۲٪</div><div class="ws-muted">فرصت برآوردی، نیازمند مطالعه</div></div>
+</div>
+<div class="ws-grid">
+<div class="ws-panel"><h3>چرخه آب در هلدینگ</h3><div class="ws-bars" id="wsCycle"></div><p class="ws-muted">مقادیر حجمی نمایشی؛ ورودی‌ها و خروجی‌ها برای نمایش ساختار تراز هستند.</p></div>
+<div class="ws-panel"><h3>نرخ بازچرخانی شرکت‌ها</h3><div class="ws-bars" id="wsReuse"></div><p class="ws-muted">درصدهای نمونه برای مقایسه داخلی، نه سنجش انطباق.</p></div>
+</div>
+<div class="ws-panel"><h3>دفتر شاخص‌های مدیریت آب</h3><div style="overflow:auto"><table><thead><tr><th>شرکت</th><th>شاخص</th><th>مقدار</th><th>واحد</th><th>هدف نمایشی</th><th>وضعیت</th></tr></thead><tbody id="wsTable"></tbody></table></div></div>
+<div class="ws-grid">
+<div class="ws-panel"><h3>برنامه‌های بهبود و بازچرخانی</h3><div style="overflow:auto"><table><tbody><tr><td>ممیزی تراز آب و تعیین نقاط اندازه‌گیری</td><td>اولویت ۱</td></tr><tr><td>مطالعه استفاده مجدد از جریان‌های قابل بازیابی</td><td>اولویت ۱</td></tr><tr><td>کاهش اتلاف شبکه و پایش نشتی</td><td>اولویت ۲</td></tr><tr><td>ارزیابی بهینه‌سازی برج‌های خنک‌کن</td><td>مطالعه تخصصی</td></tr><tr><td>تکمیل شناسنامه مجوزها و محدودیت برداشت</td><td>اولویت ۱</td></tr></tbody></table></div></div>
+<div class="ws-panel"><h3>چارچوب ریسک منابع آب</h3><ul><li>وابستگی سایت به منبع آب و تنوع منابع تأمین</li><li>پایداری کمی و کیفی منبع در افق‌های زمانی مختلف</li><li>محدودیت‌های مجوز برداشت و تخلیه</li><li>تاب‌آوری تأمین در سناریوهای اختلال</li><li>کیفیت داده، کالیبراسیون و قابلیت ممیزی</li></ul></div>
+</div>
+<div class="ws-panel"><h3>یادداشت اجرایی</h3><p>پیش از تعیین اهداف کاهش مصرف، مرز سازمانی و فرایندی، روش محاسبه شدت آب، کیفیت محصول و مبنای تولید باید برای تمام سایت‌ها یکسان‌سازی شود. پروژه‌های بازچرخانی نیز باید پس از بررسی فنی، کیفیت موردنیاز، مجوزها و ارزیابی اثرات اجرا شوند.</p><p class="ws-muted">این صفحه به کنتور، تصفیه‌خانه، آزمایشگاه، سامانه پایش پیوسته یا منابع رسمی متصل نیست؛ هیچ داده زنده یا فرمان کنترلی ندارد.</p></div>
+</section>
+\n<section class="section" id="watercenter">
  <div class="pagehead"><div><h1>مرکز هوشمندی آب و محیط‌زیست</h1><p>پایش منابع آب، مصرف فرایندی، تصفیه‌خانه، پساب و انطباق شاخص‌های زیست‌محیطی</p></div><div class="date">Water & Environmental Intelligence · نسخه نمایشی</div></div>
  <div class="alert" style="margin-bottom:14px">تمام اعداد، نتایج کیفیت آب، حدود و وضعیت‌ها ساختگی و نمایشی‌اند. این صفحه به کنتورها، آزمایشگاه، تصفیه‌خانه، سامانه پایش پیوسته یا مراجع محیط‌زیستی متصل نیست و برای اثبات انطباق قانونی یا ایمنی آب قابل استفاده نیست.</div>
  <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
@@ -2390,7 +2429,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3528,6 +3567,35 @@ $('ucLoad').innerHTML=loads.map(x=>'<div class="uc-barrow"><span>'+x.t+'</span><
 ['ucCompany','ucUtility','ucSearch','ucPeriod'].forEach(id=>$(id).addEventListener('input',render));
 $('ucCsv').addEventListener('click',()=>{const cols=['company','utility','input','use','unit'];const csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-utilities-demo.csv';a.click();URL.revokeObjectURL(a.href);});
 $('ucPrint').addEventListener('click',()=>window.print());render();
+})();
+</script>
+\n
+<script id="orbita-waterstewardship-script">
+(()=>{
+const $=id=>document.getElementById(id);if(!$('wsTable'))return;
+const rows=[
+{c:'پتروشیمی سبلان',k:'برداشت',v:420000,u:'m³',t:'400,000',s:'بررسی'},
+{c:'پتروشیمی سبلان',k:'بازچرخانی',v:41,u:'٪',t:'45٪',s:'فرصت بهبود'},
+{c:'پتروشیمی سبلان',k:'تخلیه',v:68000,u:'m³',t:'طبق مجوز سایت',s:'نیازمند راستی‌آزمایی'},
+{c:'سیراف انرژی',k:'برداشت',v:355000,u:'m³',t:'340,000',s:'بررسی'},
+{c:'سیراف انرژی',k:'بازچرخانی',v:36,u:'٪',t:'40٪',s:'فرصت بهبود'},
+{c:'شیمیایی لاوان',k:'برداشت',v:285000,u:'m³',t:'280,000',s:'بررسی'},
+{c:'شیمیایی لاوان',k:'بازچرخانی',v:38,u:'٪',t:'42٪',s:'فرصت بهبود'},
+{c:'قطب پتروشیمی سپهر لاوان',k:'تخلیه',v:42000,u:'m³',t:'طبق مجوز سایت',s:'نیازمند راستی‌آزمایی'}
+];
+const companies=['پتروشیمی سبلان','سیراف انرژی','شیمیایی لاوان'];
+const cycle=[['آب تازه و انتقالی',100],['مصرف فرایندی و خدماتی',79],['بازچرخانی داخلی',38],['تخلیه و خروجی ثبت‌شده',21]];
+const $fmt=n=>Number(n).toLocaleString('fa-IR');
+function filtered(){let c=$('wsCompany').value,k=$('wsView').value,s=$('wsSearch').value.trim();return rows.filter(r=>(c==='all'||r.c===c)&&(k==='all'||r.k===k)&&(!s||(r.c+' '+r.k).includes(s)));}
+function render(){
+const d=filtered();$('wsTable').innerHTML=d.map(r=>'<tr><td>'+r.c+'</td><td>'+r.k+'</td><td>'+$fmt(r.v)+'</td><td>'+r.u+'</td><td>'+r.t+'</td><td>'+r.s+'</td></tr>').join('')||'<tr><td colspan="6">موردی یافت نشد.</td></tr>';
+$('wsCycle').innerHTML=cycle.map(x=>'<div class="ws-row"><span>'+x[0]+'</span><div class="ws-track"><div class="ws-fill" style="width:'+x[1]+'%"></div></div><b>'+x[1]+'٪</b></div>').join('');
+const rates=[['سبلان',41],['سیراف',36],['لاوان',38],['قطب سپهر لاوان',34]];
+$('wsReuse').innerHTML=rates.map(x=>'<div class="ws-row"><span>'+x[0]+'</span><div class="ws-track"><div class="ws-fill" style="width:'+x[1]+'%"></div></div><b>'+x[1]+'٪</b></div>').join('');
+}
+['wsCompany','wsView','wsSearch'].forEach(id=>$(id).addEventListener('input',render));
+$('wsCsv').addEventListener('click',()=>{let cols=['c','k','v','u','t','s'];let csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-water-stewardship-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+$('wsPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
 \n</body></html>
