@@ -60,3 +60,64 @@ def test_http_production_route_rejects_company_outside_scope(monkeypatch):
         params={"company_id": "22222222-2222-4222-8222-222222222222"},
     )
     assert response.status_code == 403
+
+
+def test_http_site_scoped_routes_apply_database_scope(monkeypatch):
+    access = {
+        "company_ids": [COMPANY],
+        "site_ids": [SITE],
+        "company_wide_ids": [],
+    }
+    principal = {
+        "iss": "https://issuer.test/",
+        "sub": "integration-user",
+        "scope": (
+            "org:read production:read quality:read assets:read energy:read "
+            "maintenance:read alerts:read kpis:read people:read"
+        ),
+    }
+    main.app.dependency_overrides[current_principal] = lambda: principal
+    monkeypatch.setattr(main, "authorized_access", lambda *_: access)
+    captured = {}
+
+    def fake_query(sql, params):
+        captured["sql"] = sql
+        captured["params"] = params
+        return []
+
+    monkeypatch.setattr(main, "_query", fake_query)
+    client = TestClient(main.app)
+    routes = [
+        ("/api/v1/sites", {}),
+        ("/api/v1/production/records", {}),
+        ("/api/v1/quality/results", {}),
+        ("/api/v1/assets", {}),
+        ("/api/v1/energy/readings", {}),
+        ("/api/v1/maintenance/work-orders", {}),
+        ("/api/v1/alerts", {}),
+        ("/api/v1/kpis/observations", {"kpi_code": "OEE"}),
+        ("/api/v1/workforce/summary", {}),
+    ]
+
+    for path, params in routes:
+        response = client.get(path, params=params)
+        assert response.status_code == 200, (path, response.text)
+        assert captured["params"]["site_ids"] == [SITE], path
+        assert captured["params"]["wide_ids"] == [], path
+        assert "site_ids" in captured["sql"], path
+        assert response.json()["meta"]["data_status"] == "simulated"
+
+
+def test_http_company_level_shipments_reject_site_only_scope(monkeypatch):
+    principal = {
+        "iss": "https://issuer.test/",
+        "sub": "integration-user",
+        "scope": "commerce:read",
+    }
+    main.app.dependency_overrides[current_principal] = lambda: principal
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY], "site_ids": [SITE], "company_wide_ids": [],
+    })
+    client = TestClient(main.app)
+    response = client.get("/api/v1/shipments")
+    assert response.status_code == 403
