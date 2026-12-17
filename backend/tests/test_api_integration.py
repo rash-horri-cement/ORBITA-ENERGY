@@ -95,6 +95,7 @@ def test_http_site_scoped_routes_apply_database_scope(monkeypatch):
         ("/api/v1/assets/failures", {}),
         ("/api/v1/energy/readings", {}),
         ("/api/v1/maintenance/work-orders", {}),
+        ("/api/v1/maintenance/plans", {}),
         ("/api/v1/alerts", {}),
         ("/api/v1/kpis/observations", {"kpi_code": "OEE"}),
         ("/api/v1/workforce/summary", {}),
