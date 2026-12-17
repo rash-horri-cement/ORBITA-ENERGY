@@ -644,6 +644,13 @@
 #carboncenter .ec-muted{opacity:.7;font-size:11px}
 #carboncenter .toolbar select{padding:9px;border-radius:8px;border:1px solid var(--line,#26364a);background:var(--panel,#101d2d);color:inherit}
 
+
+/* ORBITA WATER & ENVIRONMENT */
+#watercenter .we-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,#26364a);font-size:12px}
+#watercenter .we-track{height:9px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 12px}
+#watercenter .we-track span{display:block;height:100%;background:var(--accent,#e9b64f)}
+#watercenter .toolbar select{padding:9px;border-radius:8px;border:1px solid var(--line,#26364a);background:var(--panel,#101d2d);color:inherit}
+
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -1011,6 +1018,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
 <button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
 <button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
 <button data-page="suppliers"><span class="ico">♧</span>مدیریت تأمین‌کنندگان</button>
@@ -2003,6 +2011,28 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="oar-log" id="oarLog" aria-live="polite">نمایش ۷ دارایی نمونه از فهرست شبیه‌سازی‌شده. دکمه ایجاد دستورکار فقط یک رویداد نمایشی در همین صفحه ثبت می‌کند و به CMMS متصل نیست.</div>
 </div></section>
 
+
+<section class="section" id="watercenter">
+ <div class="pagehead"><div><h1>مرکز هوشمندی آب و محیط‌زیست</h1><p>پایش منابع آب، مصرف فرایندی، تصفیه‌خانه، پساب و انطباق شاخص‌های زیست‌محیطی</p></div><div class="date">Water & Environmental Intelligence · نسخه نمایشی</div></div>
+ <div class="alert" style="margin-bottom:14px">تمام اعداد، نتایج کیفیت آب، حدود و وضعیت‌ها ساختگی و نمایشی‌اند. این صفحه به کنتورها، آزمایشگاه، تصفیه‌خانه، سامانه پایش پیوسته یا مراجع محیط‌زیستی متصل نیست و برای اثبات انطباق قانونی یا ایمنی آب قابل استفاده نیست.</div>
+ <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+  <select id="weCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option></select>
+  <select id="weArea"><option value="all">همه جریان‌ها</option><option>آب ورودی</option><option>آب فرایندی</option><option>آب خنک‌کن</option><option>پساب خروجی</option></select>
+  <select id="wePeriod"><option value="month">ماهانه</option><option value="quarter">فصلی</option><option value="year">سالانه</option></select>
+ </div>
+ <div class="kpi-grid" id="weKpis"></div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>تراز آب و منابع تأمین</h3><div id="weBalance"></div></div>
+  <div class="card"><h3>عملکرد تصفیه و بازچرخانی</h3><div id="weTreatment"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="card-head"><h3>دفتر پایش جریان‌های آب</h3><button class="btn" id="weExport">خروجی CSV</button></div><div class="table-wrap"><table><thead><tr><th>شرکت</th><th>جریان</th><th>حجم دوره (m³)</th><th>منبع / مقصد</th><th>کیفیت نمونه نمایشی</th><th>وضعیت</th></tr></thead><tbody id="weRows"></tbody></table></div></div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>شاخص‌های محیط‌زیستی</h3><div id="weIndicators"></div></div>
+  <div class="card"><h3>هشدارها و اولویت‌های مدیریتی</h3><div id="weActions"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>حاکمیت داده و الزامات پایش</h3><ul><li>تعریف مرز مصرف و تراز آب برای هر سایت و واحد فرایندی</li><li>تفکیک برداشت، خرید، انتقال، مصرف، بازچرخانی و تخلیه</li><li>ثبت محل نمونه‌برداری، زمان، روش آزمون و زنجیره تحویل نمونه</li><li>ثبت نسخه روش آزمون و حدود مجاز بر اساس مجوز معتبر هر سایت</li><li>کالیبراسیون کنتورها و ثبت کیفیت، کامل‌بودن و منشأ داده</li><li>ثبت پسماند، انتشار هوا و رخدادهای محیط‌زیستی در رجیستر مستقل و قابل ممیزی</li></ul><p class="muted">مقادیر نمایشی هیچ‌گونه ادعای انطباق با مجوز تخلیه یا استاندارد محیط‌زیستی نیستند؛ حدود مجاز باید برای هر سایت از اسناد معتبر همان سایت وارد شوند.</p></div>
+</section>
+
 <section class="section" id="carboncenter">
  <div class="pagehead"><div><h1>مرکز هوشمندی انرژی و کربن</h1><p>پایش حامل‌های انرژی، شدت مصرف، انتشار گازهای گلخانه‌ای و عملکرد شرکت‌های هلدینگ</p></div><div class="date">Energy & Carbon Intelligence · نسخه نمایشی</div></div>
  <div class="alert" style="margin-bottom:14px">تمام اعداد مصرف، ضرایب انتشار، هزینه‌ها و روندها ساختگی و نمایشی‌اند. این صفحه به کنتورها، سامانه مدیریت انرژی، صورتحساب‌ها یا منابع رسمی انتشار متصل نیست و گزارش انتشار معتبر یا قابل ارائه برای انطباق قانونی تولید نمی‌کند.</div>
@@ -2108,7 +2138,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -2894,6 +2924,42 @@ render();
  }
  ['ecCompany','ecCarrier','ecPeriod'].forEach(id=>$(id).addEventListener('change',render));
  $('ecExport').addEventListener('click',()=>{const cols=['company','power','gas','steam','fuel','output'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+x[k]+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-energy-carbon-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+ render();
+})();
+
+
+/* ORBITA WATER & ENVIRONMENT demo */
+(()=>{
+ const root=document.getElementById('watercenter');if(!root)return;
+ const data=[
+ {company:'پتروشیمی سبلان',area:'آب ورودی',volume:182000,source:'آب صنعتی خریداری‌شده',quality:'مطابق داده نمونه',state:'پایش‌شده'},
+ {company:'پتروشیمی سبلان',area:'آب فرایندی',volume:113000,source:'واحدهای تولید',quality:'شاخص نمونه: پایدار',state:'پایش‌شده'},
+ {company:'پتروشیمی سبلان',area:'آب خنک‌کن',volume:265000,source:'مدار خنک‌کن',quality:'نیازمند بررسی دوره‌ای',state:'نیازمند بررسی'},
+ {company:'سیراف انرژی',area:'آب ورودی',volume:126000,source:'آب صنعتی',quality:'مطابق داده نمونه',state:'پایش‌شده'},
+ {company:'سیراف انرژی',area:'پساب خروجی',volume:24000,source:'تصفیه‌خانه سایت',quality:'نیازمند تأیید آزمایشگاه',state:'در انتظار نتیجه'},
+ {company:'شیمیایی لاوان',area:'آب ورودی',volume:94000,source:'آب صنعتی',quality:'مطابق داده نمونه',state:'پایش‌شده'},
+ {company:'شیمیایی لاوان',area:'پساب خروجی',volume:17800,source:'تصفیه‌خانه سایت',quality:'شاخص نمونه: پایدار',state:'پایش‌شده'},
+ {company:'قطب پتروشیمی سپهر لاوان',area:'آب ورودی',volume:78000,source:'شبکه تأمین سایت',quality:'مطابق داده نمونه',state:'پایش‌شده'},
+ {company:'قطب پتروشیمی سپهر لاوان',area:'آب فرایندی',volume:49000,source:'واحدهای صنعتی',quality:'نیازمند بررسی دوره‌ای',state:'نیازمند بررسی'}
+ ];
+ const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:0});
+ const filtered=()=>data.filter(x=>($('weCompany').value==='all'||x.company===$('weCompany').value)&&($('weArea').value==='all'||x.area===$('weArea').value));
+ function render(){
+  const rows=filtered(),factor={month:1,quarter:3,year:12}[$('wePeriod').value],total=rows.reduce((a,x)=>a+x.volume,0)*factor;
+  const incoming=rows.filter(x=>x.area==='آب ورودی').reduce((a,x)=>a+x.volume,0)*factor;
+  const effluent=rows.filter(x=>x.area==='پساب خروجی').reduce((a,x)=>a+x.volume,0)*factor;
+  const process=rows.filter(x=>x.area==='آب فرایندی').reduce((a,x)=>a+x.volume,0)*factor;
+  const checked=rows.filter(x=>x.state==='پایش‌شده').length;
+  $('weKpis').innerHTML=[['حجم جریان‌های انتخابی',fmt(total)+' m³'],['آب ورودی',fmt(incoming)+' m³'],['پساب خروجی',fmt(effluent)+' m³'],['پوشش رکوردهای پایش',Math.round(checked/Math.max(rows.length,1)*100)+'٪']].map(([a,b])=>'<div class="kpi"><div class="muted">'+a+'</div><strong>'+b+'</strong><small>داده نمایشی · '+factor+' ماه</small></div>').join('');
+  const reuse=process*.22;
+  $('weBalance').innerHTML=[['آب ورودی',incoming],['آب فرایندی ثبت‌شده',process],['پساب خروجی',effluent],['بازچرخانی فرضی',reuse]].map(([n,v])=>'<div class="we-line"><span>'+n+'</span><b>'+fmt(v)+' m³</b></div>').join('');
+  $('weTreatment').innerHTML='<div class="we-line"><span>حجم پساب ثبت‌شده</span><b>'+fmt(effluent)+' m³</b></div><div class="we-line"><span>بازچرخانی فرضی</span><b>'+fmt(reuse)+' m³</b></div><div class="we-line"><span>نسبت بازچرخانی نمونه</span><b>۲۲٪ فرضی</b></div><div class="we-line"><span>تأیید کیفیت خروجی</span><b>نیازمند داده آزمایشگاه</b></div>';
+  $('weRows').innerHTML=rows.map(x=>'<tr><td>'+x.company+'</td><td>'+x.area+'</td><td>'+fmt(x.volume*factor)+'</td><td>'+x.source+'</td><td>'+x.quality+'</td><td>'+x.state+'</td></tr>').join('')||'<tr><td colspan="6">رکوردی مطابق فیلترها نیست.</td></tr>';
+  $('weIndicators').innerHTML=[['مصرف آب به ازای تولید','نیازمند داده تولید واقعی'],['درصد بازچرخانی','۲۲٪ · فرضی'],['کیفیت پساب خروجی','نیازمند نتایج آزمایش معتبر'],['پسماند و پسماند ویژه','نیازمند ثبت وزن و مقصد'],['پایش انتشار هوا','نیازمند داده پایش معتبر']].map(([a,b])=>'<div class="we-line"><span>'+a+'</span><b>'+b+'</b></div>').join('');
+  $('weActions').innerHTML=[['کنتورهای ورودی و خروجی','تطبیق قرائت‌ها و کنترل کالیبراسیون'],['تصفیه‌خانه','بازبینی ظرفیت، عملکرد و نتایج آزمون'],['تراز آب سایت','بستن تراز با تفکیک برداشت و تخلیه'],['مجوزهای محیط‌زیستی','ثبت تاریخ اعتبار و حدود اختصاصی سایت']].map(([a,b])=>'<div class="we-line"><span><b>'+a+'</b><br><small>'+b+'</small></span><span>اقدام پیشنهادی</span></div>').join('');
+ }
+ ['weCompany','weArea','wePeriod'].forEach(id=>$(id).addEventListener('change',render));
+ $('weExport').addEventListener('click',()=>{const cols=['company','area','volume','source','quality','state'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-water-environment-demo.csv';a.click();URL.revokeObjectURL(a.href);});
  render();
 })();
 
