@@ -153,3 +153,38 @@ def test_kpi_observations_limit_company_rows_to_company_wide_scope(monkeypatch):
     assert captured["params"]["site_ids"] == [SITE_A]
     assert captured["params"]["wide_ids"] == []
     assert captured["params"]["kpi_code"] == "OEE"
+
+
+
+def test_kpi_observations_apply_time_window_filters(monkeypatch):
+    from datetime import datetime, timezone
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    end = datetime(2026, 1, 31, tzinfo=timezone.utc)
+    main.kpi_observations(
+        kpi_code="production_daily", company_id=COMPANY_A,
+        from_ts=start, to_ts=end, principal=principal(), limit=100,
+    )
+    assert captured["params"]["from_ts"] == start
+    assert captured["params"]["to_ts"] == end
+    assert "period_start >= CAST(:from_ts AS timestamptz)" in captured["sql"]
+    assert "period_end <= CAST(:to_ts AS timestamptz)" in captured["sql"]
+
+
+def test_kpi_observations_reject_reversed_time_window(monkeypatch):
+    from datetime import datetime, timezone
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    start = datetime(2026, 2, 1, tzinfo=timezone.utc)
+    end = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    with pytest.raises(HTTPException) as error:
+        main.kpi_observations(
+            kpi_code="production_daily", company_id=COMPANY_A,
+            from_ts=start, to_ts=end, principal=principal(), limit=100,
+        )
+    assert error.value.status_code == 400
