@@ -3889,7 +3889,7 @@ async function exportSectionPDF(sectionId){
   clone=section.cloneNode(true);
   clone.classList.remove('section','active');
   clone.removeAttribute('hidden');
-  clone.style.cssText='display:block!important;visibility:visible!important;position:relative!important;left:auto!important;top:auto!important;width:1100px!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;opacity:1!important;transform:none!important;padding:28px!important;margin:0!important;background:#fff!important;color:#17212b!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;box-sizing:border-box!important;';
+  clone.style.cssText='display:block!important;visibility:visible!important;position:relative!important;left:auto!important;top:auto!important;width:1100px!important;max-width:none!important;height:auto!important;min-height:100px!important;max-height:none!important;overflow:visible!important;opacity:1!important;transform:none!important;contain:none!important;padding:28px!important;margin:0!important;background:#fff!important;color:#17212b!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;box-sizing:border-box!important;';
   clone.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready,button').forEach(el=>el.remove());
   clone.querySelectorAll('*').forEach(el=>{
    el.style.animation='none';
@@ -3898,7 +3898,7 @@ async function exportSectionPDF(sectionId){
   });
   if(clone.innerText.trim().length<500)throw new Error('Report content missing');
   const host=document.createElement('div');
-  host.style.cssText='position:fixed;left:-12000px;top:0;width:1160px;height:auto;overflow:visible;z-index:-1;background:#fff;';
+  host.style.cssText='position:fixed;left:0;top:0;width:1160px;height:auto;min-height:100px;overflow:visible;z-index:-1;opacity:1;visibility:visible;pointer-events:none;background:#fff;';
   host.appendChild(clone);document.body.appendChild(host);
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const filename=sectionId==='security'?'ORBITA-ENERGY-Security-Framework-1405.pdf':'ORBITA-ENERGY-Capabilities-1405.pdf';
@@ -3932,6 +3932,40 @@ async function exportSectionPDF(sectionId){
 }
 window.exportSecurityPDF=function(){exportSectionPDF('security');};
 window.exportCapabilitiesPDF=function(){exportSectionPDF('capabilities');};
+/* Final interaction hardening: bind every menu item directly to its matching section. */
+document.querySelectorAll('.nav button[data-page]').forEach(function(button){
+ const page=button.getAttribute('data-page');
+ button.onclick=function(event){event.preventDefault();if(document.getElementById(page))showPage(page);};
+ button.style.touchAction='manipulation';
+});
+/* Route all overview cards by their actual subject, not by their position. */
+(function(){
+ const routes=[
+  [/سبلان|متانول/,'sablan'],[/سیراف|لاوان|شرکت‌های گروه|شرکت گروه/,'companies'],
+  [/پروژه|پیشرفت|سرمایه‌گذاری/,'projects'],[/تولید|عملیات|فرایند/,'production'],
+  [/انرژی|برق|بخار|یوتیلیتی/,'energy'],[/صادرات|حمل|محموله|تجارت|بازرگانی/,'commerce'],
+  [/تعمیر|نگهداری|آمادگی تجهیزات|قابلیت اطمینان/,'maintenance'],[/ریسک راهبردی|ریسک/,'strategicrisk'],
+  [/فروش|درآمد/,'revenuecycle'],[/منابع انسانی|سرمایه انسانی|پرسنل/,'people'],
+  [/تأمین|تامین|موجودی|انبار/,'supplychain'],[/کیفیت|آزمایشگاه/,'qmslims'],
+  [/ایمنی|HSE/,'hse'],[/قرارداد|حقوقی/,'legalcontracts'],[/لجستیک|تحویل/,'logisticscenter'],
+  [/آب|پسماند|کربن|محیط‌زیست/,'watercenter'],[/مالی|بودجه/,'finance'],
+  [/مشتری|CRM/,'crm'],[/گزارش|هشدار/,'reports'],[/هوش تجاری|تحلیل/,'bi-center']
+ ];
+ document.querySelectorAll('#overview .card,#overview [class*="card"],#overview [role="link"]').forEach(function(card){
+  if(card.closest('button,a,input,select,textarea'))return;
+  const text=(card.innerText||'').trim();
+  if(!text)return;
+  const match=routes.find(item=>item[0].test(text));
+  if(!match||!document.getElementById(match[1]))return;
+  card.dataset.orbitaTarget=match[1];
+  card.style.cursor='pointer';
+  card.setAttribute('role','link');
+  card.setAttribute('tabindex','0');
+  card.onclick=function(event){if(event.target.closest('button,a,input,select,textarea'))return;event.preventDefault();showPage(match[1]);};
+  card.onkeydown=function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage(match[1]);}};
+ });
+})();
+
 </script>
 <style id="orbita-final-reliability-css">
 @keyframes orbitaHeartbeatFinal{0%,100%{opacity:1;filter:brightness(1) drop-shadow(0 0 1px #35b86b)}50%{opacity:.28;filter:brightness(1.7) drop-shadow(0 0 7px #35e17c)}}
@@ -3948,4 +3982,8 @@ window.exportCapabilitiesPDF=function(){exportSectionPDF('capabilities');};
 #overview .card{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.led.green,.lamp.green,.indicator.green,.state-dot.green,.pulse-dot:not(.amber):not(.red){animation:orbitaRealBlink 1s ease-in-out infinite!important}}
 </style>
-</body></html>
+<style id="orbita-final-active-lights">
+@keyframes orbitaHardBlink{0%,100%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 6px rgba(34,220,105,.95))}50%{opacity:.22;filter:brightness(.8) drop-shadow(0 0 1px rgba(34,220,105,.1))}}
+.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot:not(.warning):not(.critical),.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-indicator:not(.warn):not(.off),.light.green,.signal.green,.pulse-dot:not(.amber):not(.red),[class~="green-led"],[data-status="active"],[data-state="active"],.process-foot .dot:not(.alt),.plant .status:not(.warn):not(.off),.monitor-led.green,.equipment-led.green,.device-led.green{animation:orbitaHardBlink 1s ease-in-out infinite!important;animation-play-state:running!important}
+.status.warn,.status.off,.dot.alt,.led.red,.lamp.red,.indicator.red,.state-dot.red,.status-indicator.warn,.pulse-dot.red,.pulse-dot.amber{animation:none!important}
+</style></body></html>
