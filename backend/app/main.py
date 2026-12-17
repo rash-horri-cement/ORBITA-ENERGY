@@ -279,8 +279,8 @@ def alerts(
         FROM alerts WHERE
         ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR company_id=ANY(CAST(:wide_ids AS uuid[])))
         AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
-        AND (:severity IS NULL OR severity=:severity)
-        AND (:status IS NULL OR status=:status)
+        AND (CAST(:severity AS text) IS NULL OR severity=:severity)
+        AND (CAST(:status AS text) IS NULL OR status=:status)
         ORDER BY occurred_at DESC LIMIT :limit""",
         _site_params(scope, limit, severity=severity, status=status),
     ))
