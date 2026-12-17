@@ -619,6 +619,9 @@
 .vcc-wrap{display:grid;gap:14px}.vcc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.vcc-card,.vcc-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.vcc-muted{color:var(--muted);font-size:10px;line-height:1.9}.vcc-num{font-size:24px;font-weight:800;margin:7px 0}.vcc-filters{display:flex;gap:8px;flex-wrap:wrap}.vcc-filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px}.vcc-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;align-items:stretch}.vcc-stage{border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;position:relative;background:rgba(255,255,255,.025)}.vcc-stage:not(:last-child):after{content:'←';position:absolute;left:-10px;top:40%;z-index:2;color:#d9aa50;font-size:15px}.vcc-stage b{display:block;font-size:19px;margin:6px 0}.vcc-stage span{font-size:10px;color:var(--muted)}.vcc-two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.vcc-table{width:100%;border-collapse:collapse;min-width:700px;font-size:11px}.vcc-table th,.vcc-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.vcc-table th{color:var(--muted);font-weight:600}.vcc-track{height:9px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden}.vcc-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#bd852d,#edc36a)}.vcc-pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:rgba(212,154,50,.13);color:#e7bd69}.vcc-pill.good{background:rgba(63,166,117,.13);color:#6bc99a}.vcc-pill.risk{background:rgba(210,85,75,.14);color:#f18a80}.vcc-list{display:grid;gap:9px}.vcc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:11px}.vcc-actions{display:flex;gap:8px;flex-wrap:wrap}.vcc-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}.vcc-btn:disabled{opacity:.6;cursor:default}
 @media(max-width:900px){.vcc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vcc-two{grid-template-columns:1fr}.vcc-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.vcc-stage:nth-child(3):after{display:none}}
 @media(max-width:520px){.vcc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vcc-stage:nth-child(2n):after{display:none}}
+
+/* ORBITA operational intelligence */
+.oi-wrap{display:grid;gap:14px}.oi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.oi-card,.oi-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.oi-muted{color:var(--muted);font-size:10px;line-height:1.9}.oi-num{font-size:24px;font-weight:800;margin:7px 0}.oi-two{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.oi-filters{display:flex;gap:8px;flex-wrap:wrap}.oi-filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px}.oi-bars{display:grid;gap:12px}.oi-bar{display:grid;grid-template-columns:120px 1fr 50px;gap:8px;align-items:center;font-size:11px}.oi-track{height:9px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}.oi-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#bd852d,#edc36a)}.oi-table{width:100%;border-collapse:collapse;min-width:680px;font-size:11px}.oi-table th,.oi-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.oi-table th{color:var(--muted);font-weight:600}.oi-tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:rgba(212,154,50,.14);color:#e7bd69}.oi-tag.good{background:rgba(63,166,117,.13);color:#6bc99a}.oi-tag.high{background:rgba(210,85,75,.14);color:#f18a80}.oi-action{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:10px;cursor:pointer}.oi-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.oi-callout{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.9}.oi-spark{display:flex;align-items:end;gap:5px;height:95px;padding:8px 0}.oi-spark i{flex:1;min-width:5px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#e7bd69,#a8782d)}@media(max-width:850px){.oi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.oi-two{grid-template-columns:1fr}.oi-bar{grid-template-columns:90px 1fr 42px}}
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -982,7 +985,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
 <button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="hse"><span class="ico">✚</span>ریسک و HSE</button>
-<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button><button data-page="valuechaincenter"><span class="ico">⛓</span>مدیریت زنجیره ارزش</button>
+<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button><button data-page="valuechaincenter"><span class="ico">⛓</span>مدیریت زنجیره ارزش</button><button data-page="operationalintelligence"><span class="ico">⌁</span>هوشمندی عملیاتی و پیش‌نگر</button>
 <button data-page="finance"><span class="ico">＄</span>مالی و بودجه</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
@@ -1520,7 +1523,39 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 
 
 
-<section class="section" id="valuechaincenter">
+
+<section class="section" id="operationalintelligence">
+ <div class="pagehead"><div><h1>مرکز هوشمندی عملیاتی و تحلیل پیش‌نگر</h1><p>پایش انحراف‌ها، روندها، ریسک‌های عملیاتی و اولویت‌بندی بررسی‌های مدیریتی</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">نسخه نمایشی و آزمایشی — تمام داده‌ها، روندها، امتیازها و هشدارها ساختگی‌اند. این صفحه از مدل آماری اعتبارسنجی‌شده یا داده زنده استفاده نمی‌کند؛ خروجی‌ها پیش‌بینی قطعی نیستند و صرفاً نمونه‌ای از طراحی قابلیت تحلیل هستند. هیچ فرمانی به PLC/DCS یا تجهیزات ارسال نمی‌شود.</div>
+ <div class="oi-wrap">
+  <div class="oi-filters"><select id="oiCompany"><option value="all">کل هلدینگ</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="sepehr">قطب پتروشیمی سپهر لاوان</option><option value="sitco">تجارت بین‌الملل سکو</option></select><select id="oiHorizon"><option value="7">۷ روز آینده</option><option value="30">۳۰ روز آینده</option><option value="90">۹۰ روز آینده</option></select></div>
+  <div class="oi-grid">
+   <div class="oi-card"><div class="oi-muted">انحراف‌های نیازمند بررسی</div><div class="oi-num" id="oiAnomalies">۷</div><div class="oi-muted">نمونه‌های شناسایی‌شده در داده آزمایشی</div></div>
+   <div class="oi-card"><div class="oi-muted">ریسک‌های اولویت بالا</div><div class="oi-num" id="oiHigh">۳</div><div class="oi-muted">بر اساس امتیاز نمایشی</div></div>
+   <div class="oi-card"><div class="oi-muted">پوشش داده قابل تحلیل</div><div class="oi-num" id="oiCoverage">۸۶٪</div><div class="oi-muted">شاخص کیفیت داده نمونه</div></div>
+   <div class="oi-card"><div class="oi-muted">اقدامات باز مدیریتی</div><div class="oi-num" id="oiActions">۵</div><div class="oi-muted">نیازمند تعیین مالک و موعد</div></div>
+  </div>
+  <div class="oi-two">
+   <div class="oi-panel"><h3>شاخص انحراف عملیاتی به تفکیک حوزه</h3><div id="oiDeviationBars" class="oi-bars"></div><p class="oi-muted">درصدها نمونه و بدون ارتباط با حدود مجاز ایمنی یا کیفیت هستند.</p></div>
+   <div class="oi-panel"><h3>روند شاخص ترکیبی</h3><div id="oiTrend" class="oi-spark"></div><div class="oi-row"><span>میانگین دوره</span><b id="oiTrendAvg">۷۸</b></div><div class="oi-row"><span>جهت روند</span><span class="oi-tag" id="oiTrendState">نوسانی</span></div><p class="oi-muted">روند صرفاً نمایشی است؛ برای تحلیل معتبر به داده تاریخی پاک‌سازی‌شده و تعریف شاخص نیاز است.</p></div>
+  </div>
+  <div class="oi-two">
+   <div class="oi-panel"><h3>نمایش نمونه پیش‌بینی پوشش موجودی</h3><div id="oiInventory" class="oi-bars"></div><p class="oi-muted">برآورد خطی آموزشی با فرض مصرف ثابت؛ اثر تغییر تولید، تأمین، کیفیت و زمان تحویل در این نسخه لحاظ نشده است.</p></div>
+   <div class="oi-panel"><h3>اولویت‌های بررسی زودهنگام</h3><div id="oiPriority"></div><div class="oi-callout" style="margin-top:10px">قاعده حاکمیتی: هر هشدار باید مالک مشخص، شواهد، سطح اطمینان، موعد بررسی و تأیید انسانی داشته باشد. هشدار تحلیلی به‌تنهایی مجوز اقدام عملیاتی نیست.</div></div>
+  </div>
+  <div class="oi-panel"><div class="pagehead" style="margin-bottom:10px"><div><h3>دفتر انحراف و بررسی مدیریتی</h3><p>نمونه‌های قابل فیلتر و ثبت وضعیت بررسی در همین نشست</p></div><span class="oi-tag">Demo only</span></div>
+   <div style="overflow:auto"><table class="oi-table"><thead><tr><th>حوزه</th><th>شرکت</th><th>موضوع</th><th>شدت نمونه</th><th>امتیاز</th><th>پیشنهاد بررسی</th><th>وضعیت</th><th>اقدام</th></tr></thead><tbody id="oiRows"></tbody></table></div>
+   <p class="oi-muted" id="oiCount" style="margin-top:8px"></p>
+  </div>
+  <div class="oi-panel"><h3>چرخه کنترل تحلیل پیش‌نگر</h3><div class="oi-grid">
+   <div><span class="oi-tag">۱ · داده</span><h4>اعتبارسنجی ورودی</h4><p class="oi-muted">کامل‌بودن، زمان‌مهر، واحد، منبع و کیفیت اندازه‌گیری</p></div>
+   <div><span class="oi-tag">۲ · تحلیل</span><h4>تشخیص انحراف</h4><p class="oi-muted">مقایسه با خط مبنا و حدود مصوب هر شاخص</p></div>
+   <div><span class="oi-tag">۳ · بازبینی</span><h4>تأیید متخصص</h4><p class="oi-muted">بررسی علت، سطح اطمینان و پیامد احتمالی</p></div>
+   <div><span class="oi-tag">۴ · پیگیری</span><h4>اقدام و اثربخشی</h4><p class="oi-muted">مالک، موعد، نتیجه و بستن اقدام با شواهد</p></div>
+  </div></div>
+ </div>
+</section>
+\n<section class="section" id="valuechaincenter">
  <div class="pagehead"><div><h1>مرکز یکپارچه مدیریت زنجیره ارزش هلدینگ</h1><p>نمای پیوسته خوراک، تولید، موجودی، فروش، تحویل و درآمد برای تصمیم‌گیری مدیرعامل</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
  <div class="alert" style="margin-bottom:14px">داشبورد تحلیلی نمایشی — داده‌های زنجیره ارزش، حجم‌ها، ارزش‌ها، وضعیت‌ها و ارتباط بین مراحل ساختگی هستند. این صفحه داده‌های واقعی بخش‌های دیگر را تجمیع نمی‌کند و به ERP، MES، LIMS، انبار، CRM، سامانه حمل یا بانک متصل نیست. هیچ فرمان عملیاتی صادر نمی‌شود.</div>
  <div class="vcc-wrap">
@@ -2507,6 +2542,41 @@ $('vccControls').innerHTML=controls.map(x=>'<div><div class="vcc-row"><span>'+x[
 $('vccCompany').addEventListener('change',render);
 $('vccPeriod').addEventListener('change',e=>{period=e.target.value;render();});
 $('vccExport').addEventListener('click',()=>{const rows=[['شرکت','محصول','خوراک','تولید','موجودی','سفارش','تحویل','درصد پیوند'],...base.map(x=>[x.name,x.product,x.feed,x.out,x.stock,x.orders,x.delivered,x.link])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-value-chain-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+render();
+})();
+
+/* ORBITA Operational Intelligence demo — no live prediction */
+(function(){
+const root=document.getElementById('operationalintelligence');if(!root)return;
+const $=id=>root.querySelector('#'+id),fa=n=>Number(n).toLocaleString('fa-IR');
+const records=[
+{co:'sablan',company:'پتروشیمی سبلان',area:'تولید',topic:'فاصله تولید واقعی و برنامه نمونه',severity:'بالا',score:84,action:'بازبینی برنامه و محدودیت خوراک'},
+{co:'sablan',company:'پتروشیمی سبلان',area:'تعمیرات',topic:'افزایش روندی شاخص سلامت تجهیز',severity:'بالا',score:88,action:'بررسی داده وضعیت و دستورکار'},
+{co:'siraf',company:'سیراف انرژی',area:'تأمین',topic:'کاهش پوشش موجودی نمونه',severity:'متوسط',score:69,action:'بازبینی نقطه سفارش و زمان تأمین'},
+{co:'lavan',company:'شیمیایی لاوان',area:'کیفیت',topic:'نوسان شاخص کیفیت نمونه',severity:'متوسط',score:63,action:'تطبیق نتایج آزمایشگاهی و روش نمونه‌برداری'},
+{co:'sepehr',company:'قطب پتروشیمی سپهر لاوان',area:'انرژی',topic:'انحراف شدت انرژی نمونه',severity:'بالا',score:81,action:'بررسی مبنای نرمال‌سازی تولید'},
+{co:'sitco',company:'تجارت بین‌الملل سکو',area:'لجستیک',topic:'ریسک تأخیر تحویل نمونه',severity:'متوسط',score:72,action:'بازبینی پنجره بارگیری و اسناد'},
+{co:'sablan',company:'پتروشیمی سبلان',area:'موجودی',topic:'عدم تطبیق رزرو و موجودی آماده',severity:'پایین',score:44,action:'تطبیق دفتر انبار با سفارش‌ها'}
+];
+let done=new Set(),horizon='7';
+const baseBy={all:[7,3,86,5],sablan:[3,2,91,2],siraf:[1,0,84,1],lavan:[1,0,82,1],sepehr:[1,1,87,1],sitco:[1,0,90,0]};
+function render(){
+const co=$('oiCompany').value,scale=horizon==='7'?1:horizon==='30'?1.5:2.1,base=baseBy[co];
+$('oiAnomalies').textContent=fa(Math.round(base[0]*scale));$('oiHigh').textContent=fa(Math.min(base[1]+(horizon==='90'?1:0),4));$('oiCoverage').textContent=fa(base[2])+'٪';$('oiActions').textContent=fa(Math.max(0,base[3]-done.size));
+const areas=[['تولید',co==='sitco'?8:72],['تجهیزات',co==='sitco'?12:58],['موجودی',co==='sitco'?18:64],['انرژی',co==='sitco'?6:49],['تحویل',co==='sitco'?67:55]];
+$('oiDeviationBars').innerHTML=areas.map(x=>'<div class="oi-bar"><span>'+x[0]+'</span><div class="oi-track"><div class="oi-fill" style="width:'+x[1]+'%"></div></div><b>'+fa(x[1])+'٪</b></div>').join('');
+const vals=horizon==='7'?[65,72,69,76,74,81,78]:horizon==='30'?[58,62,66,64,71,74,78,76,82,79]:[52,56,60,58,63,67,65,70,73,71,76,78];
+$('oiTrend').innerHTML=vals.map(v=>'<i title="'+fa(v)+'" style="height:'+v+'%"></i>').join('');$('oiTrendAvg').textContent=fa(vals.reduce((a,b)=>a+b,0)/vals.length);$('oiTrendState').textContent=vals.at(-1)>vals[0]?'روند صعودی نمونه':'نوسانی';
+const inv=[['مواد اولیه اصلی',co==='sablan'?22:18],['قطعات راهبردی',co==='all'?31:24],['مواد بسته‌بندی',co==='sitco'?38:27]];
+$('oiInventory').innerHTML=inv.map(x=>'<div class="oi-bar"><span>'+x[0]+'</span><div class="oi-track"><div class="oi-fill" style="width:'+Math.min(100,x[1]*2)+'%"></div></div><b>'+fa(x[1])+' روز</b></div>').join('');
+const priorities=[['بازبینی ریسک تجهیز', 'بالا','high'],['تطبیق برنامه تولید و خوراک','بالا','high'],['کنترل اسناد تحویل','متوسط',''],['تطبیق موجودی و سفارش','متوسط','']];
+$('oiPriority').innerHTML=priorities.map(x=>'<div class="oi-row"><span>'+x[0]+'</span><span class="oi-tag '+x[2]+'">'+x[1]+'</span></div>').join('');
+const list=records.filter(x=>co==='all'||x.co===co);
+$('oiRows').innerHTML=list.map((x,i)=>'<tr><td>'+x.area+'</td><td>'+x.company+'</td><td>'+x.topic+'</td><td><span class="oi-tag '+(x.severity==='بالا'?'high':'')+'">'+x.severity+'</span></td><td>'+fa(x.score)+'/۱۰۰</td><td>'+x.action+'</td><td><span class="oi-tag '+(done.has(x.topic)?'good':'')+'">'+(done.has(x.topic)?'بررسی شد':'باز')+'</span></td><td><button class="oi-action" data-oi="'+x.topic+'" '+(done.has(x.topic)?'disabled':'')+'>'+(done.has(x.topic)?'ثبت شد':'ثبت بررسی')+'</button></td></tr>').join('');
+$('oiCount').textContent='نمایش '+fa(list.length)+' مورد نمونه؛ وضعیت بررسی فقط در همین نشست مرورگر نگهداری می‌شود.';
+}
+$('oiCompany').addEventListener('change',render);$('oiHorizon').addEventListener('change',e=>{horizon=e.target.value;render();});
+$('oiRows').addEventListener('click',e=>{const b=e.target.closest('[data-oi]');if(!b)return;done.add(b.dataset.oi);render();});
 render();
 })();
 </script>
