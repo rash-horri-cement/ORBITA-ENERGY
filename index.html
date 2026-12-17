@@ -2630,7 +2630,32 @@ function openReportPrint(reportId,title){
  document.head.appendChild(printStyle);
  const close=()=>{overlay.remove();printStyle.remove();window.removeEventListener('afterprint',close);};
  closeButton.addEventListener('click',close);
- printButton.addEventListener('click',()=>{try{window.print();}catch(e){alert('چاپ در این مرورگر پشتیبانی نمی‌شود. گزارش روی صفحه باز است؛ آن را در Chrome باز کنید و دوباره چاپ را بزنید.');}});
+ printButton.addEventListener('click',()=>{
+  let frame;
+  try{
+   frame=document.createElement('iframe');
+   frame.setAttribute('aria-hidden','true');
+   frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+   document.body.appendChild(frame);
+   const doc=frame.contentDocument;
+   doc.open();
+   doc.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title.replace(/[<>&"]/g,'')+'</title>');
+   document.querySelectorAll('link[rel="stylesheet"],style').forEach(node=>doc.head.appendChild(node.cloneNode(true)));
+   const pageStyle=doc.createElement('style');
+   pageStyle.textContent='@page{size:A4 portrait;margin:12mm}html,body{background:#fff!important;color:#17212b!important;margin:0;padding:0;direction:rtl;font-family:Tahoma,Arial,sans-serif}body{padding:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;max-width:100%}svg,img{max-width:100%!important;height:auto!important}table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}tr,.sec-card,.sec-step,.cap-item{break-inside:avoid!important;page-break-inside:avoid!important}.sec-grid,.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sec-actions,.cap-actions,.cap-print{display:none!important}';
+   doc.head.appendChild(pageStyle);
+   const body=doc.createElement('body');
+   body.appendChild(report.cloneNode(true));
+   doc.documentElement.appendChild(body);
+   doc.close();
+   frame.contentWindow.focus();
+   frame.contentWindow.print();
+   setTimeout(()=>{if(frame&&frame.parentNode)frame.remove();},1500);
+  }catch(e){
+   if(frame&&frame.parentNode)frame.remove();
+   alert('پنجره چاپ باز نشد. لطفاً در Chrome یا Edge دوباره امتحان کنید.');
+  }
+ });
  window.addEventListener('afterprint',close);
 }
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
