@@ -31,7 +31,7 @@
 | GET | /workforce/summary | آمار تجمیعی نیروی انسانی | people:read |
 
 ## پارامترهای عمومی
-company_id، site_id و unit_id برای محدودسازی دامنه؛ from و to برای بازه زمانی (در endpointهایی که پشتیبانی می‌کنند اختیاری‌اند)؛ limit با مقدار پیش‌فرض ۵۰ و سقف ۵۰۰؛ cursor برای صفحه‌بندی؛ status و severity فقط برای منابع مرتبط. در /kpis/observations، from و to به‌صورت inclusive روی period_start و period_end اعمال می‌شوند؛ اگر from از to بزرگ‌تر باشد درخواست با 400 رد می‌شود. بازه زمانی نامعتبر یا مرتب‌سازی خارج از فهرست مجاز باید رد شود.
+company_id، site_id و unit_id برای محدودسازی دامنه؛ from و to برای بازه زمانی (در endpointهایی که پشتیبانی می‌کنند اختیاری‌اند)؛ limit با مقدار پیش‌فرض ۵۰ و سقف ۵۰۰؛ cursor برای صفحه‌بندی؛ status و severity فقط برای منابع مرتبط. در /production/records، /energy/readings و /kpis/observations، from و to اختیاری‌اند و به‌صورت inclusive روی period_start و period_end اعمال می‌شوند؛ اگر from از to بزرگ‌تر باشد درخواست با 400 رد می‌شود. بازه زمانی نامعتبر یا مرتب‌سازی خارج از فهرست مجاز باید رد شود.
 
 ## قالب پاسخ
 هر پاسخ مجموعه‌ای شامل data و meta است. meta حداقل شامل request_id، generated_at، next_cursor و data_status است. مقادیر مجاز data_status عبارت‌اند از simulated، validated، estimated و stale. فیلدهای source_systems و freshness_seconds نیز برای ردیابی منبع و تازگی داده پیشنهاد می‌شوند.
