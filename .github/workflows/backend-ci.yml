@@ -19,6 +19,7 @@ jobs:
       OIDC_ISSUER: https://issuer.test/
       OIDC_AUDIENCE: orbita-energy-api
       OIDC_JWKS_URL: https://issuer.test/.well-known/jwks.json
+      PYTHONPATH: .
     defaults:
       run:
         working-directory: backend
