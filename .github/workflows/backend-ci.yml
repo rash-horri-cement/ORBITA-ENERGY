@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "backend/**"
+      - "database/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
       - "backend/**"
+      - "database/**"
       - ".github/workflows/backend-ci.yml"
 
 jobs:
@@ -61,6 +63,8 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/002_rbac.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/003_alert_lifecycle.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/003_alert_lifecycle.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/004_asset_reliability.sql
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/004_asset_reliability.sql
       - name: Verify API database role is read-only
         env:
           PGPASSWORD: test
