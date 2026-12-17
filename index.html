@@ -681,6 +681,12 @@
 @media(max-width:760px){.security-page .sec-grid{grid-template-columns:1fr}.security-page .sec-steps{grid-template-columns:1fr}.security-page .sec-diagram{overflow-x:auto}.security-page .sec-diagram svg{min-width:760px}}
 @page{size:A4 portrait;margin:12mm}
 @media print{body{background:#fff!important}.sidebar,.topbar,.mobilemenu{display:none!important}.main,.content{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}.section{display:none!important}#security{display:block!important;visibility:visible!important}.security-page .sec-actions{display:none!important}.security-page .sec-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.security-page .sec-card,.security-page .sec-step,.security-page .sec-diagram{box-shadow:none;break-inside:avoid}.security-page .sec-section-title{break-after:avoid}.security-page .sec-footer{break-inside:avoid}}
+
+/* Active green indicators: visible heartbeat for live/active demo states */
+@keyframes orbitaGreenPulse{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(71,120,91,0))}50%{opacity:.42;filter:drop-shadow(0 0 5px rgba(71,190,112,.95))}}
+.status:not(.warn):not(.off){animation:orbitaGreenPulse 1.15s ease-in-out infinite;text-shadow:0 0 5px rgba(71,120,91,.35)}
+.dot:not(.alt){animation:orbitaGreenPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(71,120,91,.12)}
+@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt){animation:none}}
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -2606,17 +2612,16 @@ async function ensureHtml2Pdf(){
  throw lastError||new Error('PDF library unavailable');
 }
 function offerPdfDownload(blob,filename,button){
+ if(!(blob instanceof Blob)||blob.size<5000)throw new Error('Generated PDF is empty or incomplete');
  const url=URL.createObjectURL(blob);
  const wrap=button.parentElement;
  let panel=wrap.querySelector('.pdf-download-ready');
- if(!panel){panel=document.createElement('div');panel.className='pdf-download-ready';panel.style.cssText='flex-basis:100%;margin-top:8px;padding:10px 12px;border:1px solid #b9d8c4;border-radius:9px;background:#eff8f1;color:#17452d;font-size:12px;line-height:1.9;';wrap.appendChild(panel);}
+ if(!panel){panel=document.createElement('div');panel.className='pdf-download-ready';panel.style.cssText='flex-basis:100%;margin-top:8px;padding:12px;border:1px solid #b9d8c4;border-radius:9px;background:#eff8f1;color:#17452d;font-size:12px;line-height:1.9;';wrap.appendChild(panel);}
  panel.innerHTML='';
- const msg=document.createElement('div');msg.textContent='فایل PDF آماده است. اگر دانلود خودکار انجام نشد، از پیوند زیر استفاده کن.';panel.appendChild(msg);
- const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='⬇ دانلود فایل PDF';download.style.cssText='display:inline-block;margin:7px 12px 0 0;padding:7px 12px;border-radius:7px;background:#17452d;color:#fff;text-decoration:none;font-weight:700;';
- const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener';open.textContent='باز کردن PDF';open.style.cssText='display:inline-block;margin:7px 0 0;padding:7px 12px;border-radius:7px;border:1px solid #8ab59a;color:#17452d;text-decoration:none;font-weight:700;';
+ const msg=document.createElement('div');msg.textContent='گزارش PDF با موفقیت ساخته شد. برای ذخیره روی پیوند «دانلود فایل PDF» بزنید؛ اگر دانلود در مرورگر محدود بود، «باز کردن PDF» را انتخاب کنید.';panel.appendChild(msg);
+ const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='⬇ دانلود فایل PDF';download.style.cssText='display:inline-block;margin:8px 12px 0 0;padding:8px 13px;border-radius:7px;background:#17452d;color:#fff;text-decoration:none;font-weight:700;';
+ const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener';open.textContent='باز کردن PDF';open.style.cssText='display:inline-block;margin:8px 0 0;padding:8px 13px;border-radius:7px;border:1px solid #8ab59a;color:#17452d;text-decoration:none;font-weight:700;';
  panel.append(download,open);
- download.click();
- setTimeout(()=>URL.revokeObjectURL(url),10*60*1000);
 }
 async function exportSecurityPDF(){
  const button=document.getElementById('securityPdfButton'),section=document.getElementById('security');
@@ -2625,9 +2630,11 @@ async function exportSecurityPDF(){
  let clone=null;
  try{
   await ensureHtml2Pdf();
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   clone=section.cloneNode(true);
-  clone.querySelectorAll('.sec-actions').forEach(el=>el.remove());
-  clone.style.cssText='display:block!important;position:fixed;left:-20000px;top:0;width:1100px;max-width:none;padding:28px;background:#fff;color:#172b24;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
+  clone.querySelectorAll('.sec-actions,.pdf-download-ready').forEach(el=>el.remove());
+  if(clone.innerText.trim().length<500)throw new Error('Security report content is missing');
+  clone.style.cssText='display:block!important;position:fixed;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:28px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#172b24;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
   clone.querySelectorAll('.sec-card,.sec-step,.sec-table-wrap,.sec-standards,.sec-callout,.sec-architecture,.sec-flow').forEach(el=>{el.style.breakInside='avoid';el.style.pageBreakInside='avoid';});
   clone.querySelectorAll('h1,h2,h3,h4,p,b,span,small,td,th,text').forEach(el=>el.style.color='#172b24');
   clone.querySelectorAll('.sec-card,.sec-step').forEach(el=>{el.style.background='#f7faf8';el.style.border='1px solid #dce8df';el.style.borderRadius='8px';});
@@ -2645,8 +2652,9 @@ async function exportCapabilitiesPDF(){
  try{
   await ensureHtml2Pdf();
   clone=section.cloneNode(true);
-  clone.querySelectorAll('.cap-actions,.cap-print').forEach(el=>el.remove());
-  clone.style.cssText='display:block!important;position:fixed;left:-20000px;top:0;width:1100px;max-width:none;padding:34px;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
+  clone.querySelectorAll('.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
+  if(clone.innerText.trim().length<500)throw new Error('Capabilities report content is missing');
+  clone.style.cssText='display:block!important;position:fixed;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:34px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
   clone.querySelectorAll('.cap-group,.cap-item').forEach(el=>{el.style.breakInside='avoid';el.style.pageBreakInside='avoid';});
   clone.querySelectorAll('h1,h2,h3,p,span,b').forEach(el=>el.style.color='#17212b');
   clone.querySelectorAll('.cap-item').forEach(el=>{el.style.background='#f5f7f8';el.style.border='1px solid #dce3e8';el.style.borderRadius='8px';el.style.padding='12px';});
@@ -2659,7 +2667,7 @@ async function exportCapabilitiesPDF(){
  finally{if(clone)clone.remove();button.disabled=false;button.textContent=original;}
 }
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelector('.nav')?.addEventListener('click',event=>{const button=event.target.closest('button[data-page]');if(!button)return;const target=document.getElementById(button.dataset.page);if(!target){console.error('ORBITA page target missing:',button.dataset.page);return;}showPage(button.dataset.page);});
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 const sidebar=document.getElementById('sidebar');
 const menuButton=document.getElementById('menu');
