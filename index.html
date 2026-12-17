@@ -3904,6 +3904,25 @@ async function exportSectionPDF(sectionId){
   clone.querySelectorAll('table').forEach(el=>{el.style.width='100%';el.style.maxWidth='100%';el.style.tableLayout='fixed';});
   clone.querySelectorAll('img,svg,canvas').forEach(el=>{el.style.maxWidth='100%';el.style.height='auto';});
   clone.querySelectorAll('[style*="min-width"],[style*="width:"]').forEach(el=>{el.style.minWidth='0';el.style.maxWidth='100%';});
+  /* Real document pagination: start major chapters on fresh A4 pages and keep
+     headings/cards/list rows together instead of rasterizing one long sheet. */
+  const pageStyle=document.createElement('style');
+  pageStyle.textContent=`
+   *{box-sizing:border-box!important}
+   html,body{width:100%!important;margin:0!important;padding:0!important}
+   .sec-hero,.cap-head,.cap-notice{break-inside:avoid!important;page-break-inside:avoid!important}
+   .sec-section-title{break-before:page!important;page-break-before:always!important;break-after:avoid!important;page-break-after:avoid!important;margin-top:0!important;padding-top:5mm!important}
+   .sec-card,.sec-step,.cap-item,.sec-diagram,.sec-callout{break-inside:avoid!important;page-break-inside:avoid!important}
+   .cap-group{break-inside:auto!important;page-break-inside:auto!important}
+   .cap-group+.cap-group{break-before:page!important;page-break-before:always!important}
+   .cap-group h2,.sec-grid h3{break-after:avoid!important;page-break-after:avoid!important}
+   .sec-grid,.cap-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+   .sec-diagram svg{display:block!important;width:100%!important;height:auto!important;max-height:180mm!important}
+   p,li{orphans:3;widows:3}
+   table{break-inside:auto!important;page-break-inside:auto!important}
+   tr{break-inside:avoid!important;page-break-inside:avoid!important}
+  `;
+  clone.prepend(pageStyle);
   if(clone.innerText.trim().length<500)throw new Error('Report content missing');
   const host=document.createElement('div');
   host.style.cssText='position:fixed;left:0;top:0;width:780px;height:auto;min-height:100px;overflow:visible;z-index:-1;opacity:1;visibility:visible;pointer-events:none;background:#fff;';
@@ -3915,7 +3934,7 @@ async function exportSectionPDF(sectionId){
    image:{type:'jpeg',quality:.96},
    html2canvas:{scale:1.5,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0},
    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-   pagebreak:{mode:['css','legacy'],avoid:['.sec-card','.sec-step','.cap-item']}
+   pagebreak:{mode:['css','legacy'],before:['.sec-section-title','.cap-group+.cap-group'],avoid:['.sec-card','.sec-step','.cap-item','.sec-diagram','.sec-callout','.cap-head','.cap-notice']}
   }).from(clone).outputPdf('blob');
   host.remove();clone=null;
   if(!blob||blob.size<10000)throw new Error('Generated PDF is empty');
