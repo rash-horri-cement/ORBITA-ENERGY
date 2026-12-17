@@ -32,6 +32,12 @@ def readiness() -> dict[str, str]:
     except SQLAlchemyError as exc:
         raise HTTPException(status_code=503, detail="Database unavailable") from exc
 
+def _authorized_company_ids(principal: dict[str, Any]) -> list[str]:
+    company_ids = principal.get("company_ids")
+    if not isinstance(company_ids, list) or not company_ids:
+        raise HTTPException(status_code=403, detail="Company-scoped token is required")
+    return company_ids
+
 def _collection(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "data": rows,
@@ -54,9 +60,10 @@ def _query(sql: str, params: dict[str, Any]) -> list[dict[str, Any]]:
 
 @app.get("/api/v1/companies", tags=["Organization"])
 def companies(principal: dict = Depends(require_scope("org:read")), limit: int = Query(50, ge=1, le=500)):
+    company_ids = _authorized_company_ids(principal)
     return _collection(_query(
-        "SELECT id, code, name_fa, name_en, company_type, is_active FROM companies ORDER BY code LIMIT :limit",
-        {"limit": limit},
+        "SELECT id, code, name_fa, name_en, company_type, is_active FROM companies WHERE id = ANY(CAST(:ids AS uuid[])) ORDER BY code LIMIT :limit",
+        {"ids": company_ids, "limit": limit},
     ))
 
 @app.get("/api/v1/sites", tags=["Organization"])
@@ -65,21 +72,19 @@ def sites(
     principal: dict = Depends(require_scope("org:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
-    company_ids = principal.get("company_ids")
-    if company_ids and company_id and company_id not in company_ids:
+    company_ids = _authorized_company_ids(principal)
+    if company_id and company_id not in company_ids:
         raise HTTPException(status_code=403, detail="Company outside caller scope")
-    if company_ids:
-        rows = _query(
-            "SELECT id, company_id, code, name, country_code, timezone, is_active FROM sites WHERE company_id = ANY(:ids) ORDER BY code LIMIT :limit",
-            {"ids": company_ids, "limit": limit},
-        )
-    elif company_id:
+    if company_id:
         rows = _query(
             "SELECT id, company_id, code, name, country_code, timezone, is_active FROM sites WHERE company_id = :company_id ORDER BY code LIMIT :limit",
             {"company_id": company_id, "limit": limit},
         )
     else:
-        raise HTTPException(status_code=403, detail="A company-scoped token is required")
+        rows = _query(
+            "SELECT id, company_id, code, name, country_code, timezone, is_active FROM sites WHERE company_id = ANY(CAST(:ids AS uuid[])) ORDER BY code LIMIT :limit",
+            {"ids": company_ids, "limit": limit},
+        )
     return _collection(rows)
 
 @app.get("/api/v1/production/records", tags=["Operations"])
@@ -88,8 +93,8 @@ def production_records(
     principal: dict = Depends(require_scope("production:read")),
     limit: int = Query(50, ge=1, le=500),
 ):
-    allowed = principal.get("company_ids")
-    if allowed and company_id not in allowed:
+    allowed = _authorized_company_ids(principal)
+    if company_id not in allowed:
         raise HTTPException(status_code=403, detail="Company outside caller scope")
     return _collection(_query(
         """SELECT pr.id, s.company_id, pr.unit_id, pr.product_id, pr.period_start,
@@ -110,11 +115,9 @@ def alerts(
 ):
     if severity and severity not in {"info", "warning", "major", "critical"}:
         raise HTTPException(status_code=400, detail="Invalid severity")
-    company_ids = principal.get("company_ids")
-    if not company_ids:
-        raise HTTPException(status_code=403, detail="Company-scoped token is required")
+    company_ids = _authorized_company_ids(principal)
     sql = """SELECT id, company_id, alert_code, severity, status, title, occurred_at
-             FROM alerts WHERE company_id = ANY(:ids)
+             FROM alerts WHERE company_id = ANY(CAST(:ids AS uuid[]))
              AND (:severity IS NULL OR severity = :severity)
              ORDER BY occurred_at DESC LIMIT :limit"""
     return _collection(_query(sql, {"ids": company_ids, "severity": severity, "limit": limit}))
