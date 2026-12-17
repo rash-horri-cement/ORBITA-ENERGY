@@ -59,5 +59,38 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/schema.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/002_rbac.sql
           psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 -f ../database/migrations/002_rbac.sql
+      - name: Verify API database role is read-only
+        env:
+          PGPASSWORD: test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d orbita_test -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE orbita_api LOGIN PASSWORD 'ci-only-password';
+          GRANT CONNECT ON DATABASE orbita_test TO orbita_api;
+          GRANT USAGE ON SCHEMA public TO orbita_api;
+          GRANT SELECT ON ALL TABLES IN SCHEMA public TO orbita_api;
+          SELECT
+            has_table_privilege('orbita_api','production_records','SELECT') AS can_select,
+            has_table_privilege('orbita_api','production_records','INSERT') AS can_insert,
+            has_table_privilege('orbita_api','production_records','UPDATE') AS can_update,
+            has_table_privilege('orbita_api','production_records','DELETE') AS can_delete
+          \gset
+          \if :can_select
+          \else
+            \echo 'API role must have SELECT privilege'
+            \quit 1
+          \endif
+          \if :can_insert
+            \echo 'API role unexpectedly has INSERT privilege'
+            \quit 1
+          \endif
+          \if :can_update
+            \echo 'API role unexpectedly has UPDATE privilege'
+            \quit 1
+          \endif
+          \if :can_delete
+            \echo 'API role unexpectedly has DELETE privilege'
+            \quit 1
+          \endif
+          SQL
       - name: Run unit tests
         run: pytest -q
