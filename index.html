@@ -1054,7 +1054,8 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">O</div><div><strong>ORBITA</strong><small>ENERGY INTELLIGENCE</small></div></div>
 <div class="navlabel">مدیریت هلدینگ</div><nav class="nav">
 <button class="active" data-page="overview"><span class="ico">◫</span>نمای کلان هلدینگ</button>
-<button data-page="strategy"><span class="ico">◎</span>استراتژی و عملکرد هلدینگ</button>\n<button data-page="strategicrisk"><span class="ico">⚠</span>ریسک راهبردی و سناریوها</button>\n<button data-page="marketintel"><span class="ico">⌁</span>هوشمندی بازار و صادرات</button>\n<button data-page="companies"><span class="ico">▦</span>شرکت‌های گروه</button>
+<button data-page="strategy"><span class="ico">◎</span>استراتژی و عملکرد هلدینگ</button>
+<button data-page="strategicrisk"><span class="ico">⚠</span>ریسک راهبردی و سناریوها</button>\n<button data-page="marketintel"><span class="ico">⌁</span>هوشمندی بازار و صادرات</button>\n<button data-page="companies"><span class="ico">▦</span>شرکت‌های گروه</button>
 <button data-page="production"><span class="ico">⌁</span>عملیات و تولید</button>
 <button data-page="sablan"><span class="ico">🏭</span>پایش پتروشیمی سبلان</button>
 <button data-page="projects"><span class="ico">◷</span>پروژه‌ها و توسعه</button>
@@ -2614,7 +2615,50 @@ function openReportPrint(reportId,title){
  report.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
  const styles=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
  popup.document.open();
- popup.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+styles+'\n@page{size:A4;margin:12mm}body{margin:0!important;background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}.section{display:block!important}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec-actions,.cap-actions,.cap-print{display:none!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media print{body{background:#fff!important}}</style></head><body></body></html>');
+ popup.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+styles+'\n@page{size:A4;margin:12mm}body{margin:0!important;background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}.section{display:block!important}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec-actions,.cap-actions,.cap-print{display:none!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media print{body{background:#fff!important}}</style></head><body>
+<script id="orbita-final-interactions">
+(function(){
+ const pageExists=id=>!!document.getElementById(id);
+ function bindNav(){
+  document.addEventListener('click',function(e){
+   const btn=e.target.closest('.nav button[data-page]');
+   if(btn){const id=btn.getAttribute('data-page');if(pageExists(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id);}else{console.warn('Missing ORBITA page:',id);}return;}
+   const card=e.target.closest('#overview [data-orbita-target],#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card');
+   if(!card||e.target.closest('button,a,select,input,textarea,label'))return;
+   let id=card.dataset.orbitaTarget;
+   if(!id){
+    if(card.classList.contains('ov-process-card')||card.classList.contains('ov-trend-card'))id='production';
+    else if(card.classList.contains('ov-energy-card'))id='energy';
+    else if(card.classList.contains('ov-project-card'))id='projects';
+    else if(card.classList.contains('ov-logistics-card'))id='commerce';
+    else if(card.closest('.statusgrid'))id=card.querySelector('.plantname')?.textContent.includes('سبلان')?'sablan':'companies';
+    else if(card.closest('.kpis'))id=['production','production','projects','maintenance'][[...card.parentElement.children].indexOf(card)]||'production';
+   }
+   if(id&&pageExists(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id);}
+  },true);
+ }
+ function markCards(){
+  document.querySelectorAll('#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card').forEach(el=>{
+   el.style.cursor='pointer';el.setAttribute('role','link');el.setAttribute('tabindex','0');
+  });
+  document.querySelectorAll('#overview [data-orbita-target]').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','link');if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');});
+ }
+ document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest('#overview [data-orbita-target],#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card');
+  if(card){e.preventDefault();card.click();}
+ });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{markCards();bindNav();});else{markCards();bindNav();}
+})();
+</script>
+<style id="orbita-final-status-indicators">
+@keyframes orbitaRealBlink{0%,100%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 6px rgba(44,220,112,.95))}50%{opacity:.22;filter:brightness(.8) drop-shadow(0 0 1px rgba(44,220,112,.2)}}
+.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot,.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-indicator:not(.warn):not(.off),.light.green,.signal.green,.plant .trend:not(.down),[class~="green-led"],[data-status="active"],[data-state="active"]{animation:orbitaRealBlink .9s ease-in-out infinite!important}
+.nav button{cursor:pointer!important;touch-action:manipulation!important}
+#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card{cursor:pointer!important;touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.led.green,.lamp.green,.indicator.green,.state-dot.green{animation:orbitaRealBlink 1.4s ease-in-out infinite!important}}
+</style>
+</body></html>');
  popup.document.body.appendChild(popup.document.importNode(report,true));
  popup.document.close();
  popup.document.title=title;
@@ -3859,28 +3903,70 @@ $('wcPrint').addEventListener('click',()=>window.print());render();
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindOverviewCards);else bindOverviewCards();
 })();
-function exportSectionPDF(sectionId){
+async function exportSectionPDF(sectionId){
  const section=document.getElementById(sectionId);
  if(!section){alert('محتوای گزارش پیدا نشد.');return;}
- const title=sectionId==='security'?'گزارش چارچوب امنیت ORBITA ENERGY':'فهرست قابلیت‌ها و امکانات ORBITA ENERGY';
- const clone=section.cloneNode(true);
- clone.classList.remove('section','active');
- clone.style.cssText='display:block!important;visibility:visible!important;position:static!important;width:100%!important;max-width:none!important;background:#fff!important;color:#17212b!important;direction:rtl!important;';
- clone.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(x=>x.remove());
- const styles=[...document.querySelectorAll('style')].map(x=>x.outerHTML).join('\n');
- const doc='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+styles+'<style>@page{size:A4 portrait;margin:12mm}html,body{background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}body{margin:0!important;padding:0!important}.section{display:block!important}.security-page,.capabilities-page{display:block!important;visibility:visible!important;color:#17212b!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}button{display:none!important}a{color:inherit;text-decoration:none}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+clone.outerHTML+'</body></html>';
- let win=null;
- try{win=window.open('','_blank');}catch(e){}
- if(win){
-  try{let printStarted=false;const startPrint=function(){if(printStarted)return;printStarted=true;setTimeout(function(){try{win.focus();win.print();}catch(e){}},700);};win.document.open();win.document.write(doc);win.document.close();win.onload=startPrint;setTimeout(startPrint,1400);return;}catch(e){try{win.close();}catch(x){}}
+ const button=document.getElementById(sectionId==='security'?'securityPdfButton':'capPdfButton');
+ const oldLabel=button?button.textContent:'';
+ if(button){button.disabled=true;button.textContent='در حال آماده‌سازی PDF…';}
+ let clone=null;
+ try{
+  if(!window.html2pdf){
+   const loadScript=url=>new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src=url;script.async=true;
+    const timer=setTimeout(()=>{script.remove();reject(new Error('PDF library timeout'));},15000);
+    script.onload=()=>{clearTimeout(timer);resolve();};
+    script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('PDF library failed'));};
+    document.head.appendChild(script);
+   });
+   try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');}
+   catch(e){await loadScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');}
+  }
+  if(!window.html2pdf)throw new Error('PDF engine unavailable');
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  clone=section.cloneNode(true);
+  clone.classList.remove('section','active');
+  clone.removeAttribute('hidden');
+  clone.style.cssText='display:block!important;visibility:visible!important;position:relative!important;left:auto!important;top:auto!important;width:1100px!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;opacity:1!important;transform:none!important;padding:28px!important;margin:0!important;background:#fff!important;color:#17212b!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;box-sizing:border-box!important;';
+  clone.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready,button').forEach(el=>el.remove());
+  clone.querySelectorAll('*').forEach(el=>{
+   el.style.animation='none';
+   el.style.transition='none';
+   if(getComputedStyle(el).display==='none')el.style.display='block';
+  });
+  if(clone.innerText.trim().length<500)throw new Error('Report content missing');
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;left:-12000px;top:0;width:1160px;height:auto;overflow:visible;z-index:-1;background:#fff;';
+  host.appendChild(clone);document.body.appendChild(host);
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const filename=sectionId==='security'?'ORBITA-ENERGY-Security-Framework-1405.pdf':'ORBITA-ENERGY-Capabilities-1405.pdf';
+  const blob=await window.html2pdf().set({
+   margin:[8,8,10,8],filename:filename,
+   image:{type:'jpeg',quality:.96},
+   html2canvas:{scale:1.6,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:1160,scrollX:0,scrollY:0},
+   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+   pagebreak:{mode:['css','legacy'],avoid:['.sec-card','.sec-step','.cap-item']}
+  }).from(clone).outputPdf('blob');
+  host.remove();clone=null;
+  if(!blob||blob.size<10000)throw new Error('Generated PDF is empty');
+  const url=URL.createObjectURL(blob);
+  let panel=document.getElementById(sectionId+'PdfReady');
+  if(!panel){panel=document.createElement('div');panel.id=sectionId+'PdfReady';panel.className='pdf-download-ready';section.insertBefore(panel,section.firstChild);}
+  panel.innerHTML='';
+  panel.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;margin:12px 0;background:#eaf5ee;border:1px solid #8bb99a;border-radius:10px;color:#183d29;direction:rtl;';
+  const note=document.createElement('strong');note.textContent='فایل PDF آماده است ('+Math.round(blob.size/1024)+' KB).';
+  const link=document.createElement('a');link.href=url;link.download=filename;link.textContent='⬇ دانلود فایل PDF';link.style.cssText='display:inline-block;padding:10px 16px;background:#245b3c;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;';
+  link.addEventListener('click',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true});
+  panel.append(note,link);
+  try{link.click();}catch(e){}
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(error){
+  console.error('ORBITA PDF export error:',error);
+  alert('ساخت PDF انجام نشد. اتصال اینترنت را بررسی کن و صفحه را در Chrome باز کن. اگر دانلود خودکار اجرا نشد، پس از ساخت گزارش روی لینک دانلودی که نمایش داده می‌شود بزن.');
+ }finally{
+  if(clone&&clone.parentElement)clone.parentElement.remove();
+  if(button){button.disabled=false;button.textContent=oldLabel;}
  }
- const frame=document.createElement('iframe');
- frame.setAttribute('title','چاپ و ذخیره گزارش PDF');
- frame.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:.01;z-index:2147483647';
- document.body.appendChild(frame);
- frame.onload=function(){setTimeout(function(){try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){alert('مرورگر اجازه چاپ خودکار نداد. صفحه را در Chrome باز کن و از منوی مرورگر گزینه Print / Save as PDF را بزن.');}},700);};
- frame.srcdoc=doc;
- setTimeout(function(){setTimeout(()=>frame.remove(),60000);},1000);
 }
 window.exportSecurityPDF=function(){exportSectionPDF('security');};
 window.exportCapabilitiesPDF=function(){exportSectionPDF('capabilities');};
