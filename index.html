@@ -2618,7 +2618,8 @@ function openReportPrint(reportId,title){
  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;';
  const printButton=document.createElement('button');printButton.type='button';printButton.textContent='ذخیره فایل PDF';printButton.style.cssText='border:0;border-radius:8px;padding:11px 16px;background:#E8B63E;color:#06172B;font-weight:bold;';
  const closeButton=document.createElement('button');closeButton.type='button';closeButton.textContent='بازگشت به سامانه';closeButton.style.cssText='border:1px solid #9aabba;border-radius:8px;padding:11px 16px;background:transparent;color:#fff;';
- actions.append(printButton,closeButton);toolbar.append(heading,actions);
+ const downloadButton=document.createElement('button');downloadButton.type='button';downloadButton.textContent='دانلود مستقیم فایل گزارش';downloadButton.style.cssText='border:1px solid #E8B63E;border-radius:8px;padding:11px 16px;background:#fff;color:#06172B;font-weight:bold;';
+ actions.append(downloadButton,printButton,closeButton);toolbar.append(heading,actions);
  const paper=document.createElement('div');
  paper.id='orbita-report-paper';
  paper.style.cssText='background:#fff;color:#17212b;max-width:1100px;min-height:80vh;margin:0 auto;padding:24px;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
@@ -2630,6 +2631,20 @@ function openReportPrint(reportId,title){
  document.head.appendChild(printStyle);
  const close=()=>{overlay.remove();printStyle.remove();window.removeEventListener('afterprint',close);};
  closeButton.addEventListener('click',close);
+ downloadButton.addEventListener('click',()=>{
+  try{
+   const head=document.createElement('head');
+   head.innerHTML='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title.replace(/[<>&"]/g,'')+'</title>';
+   document.querySelectorAll('link[rel="stylesheet"],style').forEach(node=>{if(node.id!=='orbita-report-print-style')head.appendChild(node.cloneNode(true));});
+   const base=document.createElement('base');base.href=location.href;head.appendChild(base);
+   const html='<!doctype html><html lang="fa" dir="rtl">'+head.outerHTML+'<body style="background:#fff;color:#17212b;padding:20px;direction:rtl;font-family:Tahoma,Arial,sans-serif">'+report.outerHTML+'</body></html>';
+   const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');a.href=url;a.download=(reportId==='security'?'ORBITA-Security-Report':'ORBITA-Capabilities-Report')+'.html';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }catch(e){alert('ساخت فایل گزارش انجام نشد. لطفاً دوباره تلاش کنید.');}
+ });
  printButton.addEventListener('click',()=>{
   let frame;
   try{
