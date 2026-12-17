@@ -93,6 +93,7 @@ def test_http_site_scoped_routes_apply_database_scope(monkeypatch):
         ("/api/v1/quality/results", {}),
         ("/api/v1/assets", {}),
         ("/api/v1/assets/failures", {}),
+        ("/api/v1/assets/reliability/analysis", {}),
         ("/api/v1/energy/readings", {}),
         ("/api/v1/maintenance/work-orders", {}),
         ("/api/v1/maintenance/plans", {}),
