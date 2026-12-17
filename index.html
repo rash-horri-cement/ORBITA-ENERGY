@@ -1023,6 +1023,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="crisiscenter"><span class="ico">⚠</span>مدیریت بحران و فرماندهی رخداد</button>
 <button data-page="ermbcm"><span class="ico">⚖</span>ریسک سازمانی و تداوم کسب‌وکار</button>
 <button data-page="waterstewardship"><span class="ico">♧</span>راهبری آب و بازچرخانی</button>
+<button data-page="wastecenter"><span class="ico">♻</span>مدیریت پسماند و اقتصاد چرخشی</button>
 <button data-page="watercenter"><span class="ico">♧</span>آب و محیط‌زیست</button>
 <button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
 <button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
@@ -2303,6 +2304,48 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </div>
 <div class="ws-panel"><h3>یادداشت اجرایی</h3><p>پیش از تعیین اهداف کاهش مصرف، مرز سازمانی و فرایندی، روش محاسبه شدت آب، کیفیت محصول و مبنای تولید باید برای تمام سایت‌ها یکسان‌سازی شود. پروژه‌های بازچرخانی نیز باید پس از بررسی فنی، کیفیت موردنیاز، مجوزها و ارزیابی اثرات اجرا شوند.</p><p class="ws-muted">این صفحه به کنتور، تصفیه‌خانه، آزمایشگاه، سامانه پایش پیوسته یا منابع رسمی متصل نیست؛ هیچ داده زنده یا فرمان کنترلی ندارد.</p></div>
 </section>
+\n
+<section class="section" id="wastecenter">
+<style>
+#wastecenter .wc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
+#wastecenter .wc-card,#wastecenter .wc-panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+#wastecenter .wc-muted{color:var(--muted);font-size:12px}
+#wastecenter .wc-num{font-size:27px;font-weight:850;color:var(--deep);margin:7px 0}
+#wastecenter .wc-toolbar,#wastecenter .wc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#wastecenter select,#wastecenter input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:140px}
+#wastecenter button{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface);color:var(--text);cursor:pointer}
+#wastecenter table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
+#wastecenter th,#wastecenter td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+#wastecenter .wc-track{height:12px;background:var(--line);border-radius:20px;overflow:hidden}
+#wastecenter .wc-fill{height:100%;background:linear-gradient(90deg,#47785b,#91b59a);border-radius:20px}
+#wastecenter .wc-bars{display:grid;gap:12px}
+#wastecenter .wc-barrow{display:grid;grid-template-columns:135px 1fr 70px;gap:9px;align-items:center;font-size:12px}
+</style>
+<div class="section-head"><div><div class="eyebrow">WASTE & CIRCULAR ECONOMY INTELLIGENCE</div><h2>مرکز مدیریت پسماند و اقتصاد چرخشی</h2><p class="wc-muted">ثبت جریان‌های پسماند، رهگیری انتقال، بازیافت، دفع و عملکرد پیمانکاران در سطح هلدینگ</p></div><div class="wc-actions"><button id="wcCsv">خروجی CSV</button><button id="wcPrint">چاپ گزارش</button></div></div>
+<div class="wc-toolbar">
+<select id="wcCompany"><option value="all">تمام شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option></select>
+<select id="wcType"><option value="all">همه گروه‌ها</option><option>عادی</option><option>ویژه</option><option>بازیافتی</option></select>
+<select id="wcStatus"><option value="all">تمام وضعیت‌ها</option><option>ثبت اولیه</option><option>در انتظار تأیید</option><option>تحویل‌شده</option><option>بازیافت‌شده</option></select>
+<input id="wcSearch" placeholder="جست‌وجوی نوع یا کد رهگیری"/>
+</div>
+<div class="wc-grid">
+<div class="wc-card"><div class="wc-muted">کل پسماند ثبت‌شده</div><div class="wc-num">۲٬۴۸۰ <small>تن</small></div><div class="wc-muted">داده نمونه دوره‌ای</div></div>
+<div class="wc-card"><div class="wc-muted">نرخ بازیافت / استفاده مجدد</div><div class="wc-num">۴۲٫۶٪</div><div class="wc-muted">شاخص نمایشی</div></div>
+<div class="wc-card"><div class="wc-muted">پسماند ویژه</div><div class="wc-num">۱۸۶ <small>تن</small></div><div class="wc-muted">نیازمند رهگیری مستند</div></div>
+<div class="wc-card"><div class="wc-muted">محموله‌های در انتظار</div><div class="wc-num">۷</div><div class="wc-muted">رکورد نمونه</div></div>
+<div class="wc-card"><div class="wc-muted">پیمانکاران ارزیابی‌شده</div><div class="wc-num">۸۵٪</div><div class="wc-muted">تکمیل پرونده نمونه</div></div>
+</div>
+<div class="wc-grid">
+<div class="wc-panel"><h3>ترکیب مسیر مدیریت پسماند</h3><div id="wcRoutes" class="wc-bars"></div><p class="wc-muted">درصدها نمونه و صرفاً برای نمایش ساختار گزارش هستند.</p></div>
+<div class="wc-panel"><h3>اولویت‌های کنترلی</h3><ul><li>تطبیق وزن باسکول با رسید تحویل</li><li>تکمیل زنجیره مستندات انتقال و مقصد</li><li>بازبینی مجوزها و دامنه خدمات پیمانکار</li><li>تفکیک پسماند در مبدأ و کاهش تولید</li></ul></div>
+</div>
+<div class="wc-panel"><h3>دفتر رهگیری محموله‌ها</h3><div style="overflow:auto"><table><thead><tr><th>کد رهگیری</th><th>شرکت</th><th>جریان پسماند</th><th>گروه</th><th>وزن (تن)</th><th>مسیر مقصد</th><th>وضعیت</th></tr></thead><tbody id="wcRows"></tbody></table></div></div>
+<div class="wc-grid">
+<div class="wc-panel"><h3>شاخص عملکرد شرکت‌ها</h3><div id="wcCompanies" class="wc-bars"></div></div>
+<div class="wc-panel"><h3>برنامه اقدام اقتصاد چرخشی</h3><table><tbody><tr><td>ممیزی فرصت کاهش ضایعات در مبدأ</td><td>در برنامه</td></tr><tr><td>ارزیابی امکان بازیافت بسته‌بندی‌ها</td><td>نیازمند مطالعه</td></tr><tr><td>بررسی استفاده مجدد از جریان‌های غیرآلوده</td><td>نیازمند تأیید فنی</td></tr><tr><td>یکپارچه‌سازی اسناد حمل و تحویل</td><td>در حال پیگیری</td></tr></tbody></table></div>
+</div>
+<div class="wc-panel"><h3>حاکمیت و محدودیت داده</h3><p>طبقه‌بندی پسماند، نحوه نگهداری، حمل، بازیافت یا دفع باید بر اساس مشخصات واقعی ماده، ارزیابی تخصصی و الزامات معتبر هر سایت تعیین شود. این داشبورد جایگزین ارزیابی تخصصی، مجوزها یا اسناد تحویل نیست.</p><p class="wc-muted">تمام رکوردها و اعداد این نسخه ساختگی‌اند؛ هیچ اتصال به باسکول، پیمانکار، سامانه حمل، انبار یا مرجع قانونی وجود ندارد. این نسخه وضعیت انطباق قانونی را اثبات نمی‌کند.</p></div>
+</section>
 \n<section class="section" id="watercenter">
  <div class="pagehead"><div><h1>مرکز هوشمندی آب و محیط‌زیست</h1><p>پایش منابع آب، مصرف فرایندی، تصفیه‌خانه، پساب و انطباق شاخص‌های زیست‌محیطی</p></div><div class="date">Water & Environmental Intelligence · نسخه نمایشی</div></div>
  <div class="alert" style="margin-bottom:14px">تمام اعداد، نتایج کیفیت آب، حدود و وضعیت‌ها ساختگی و نمایشی‌اند. این صفحه به کنتورها، آزمایشگاه، تصفیه‌خانه، سامانه پایش پیوسته یا مراجع محیط‌زیستی متصل نیست و برای اثبات انطباق قانونی یا ایمنی آب قابل استفاده نیست.</div>
@@ -2429,7 +2472,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',wastecenter:'مدیریت پسماند و اقتصاد چرخشی',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -3596,6 +3639,34 @@ $('wsReuse').innerHTML=rates.map(x=>'<div class="ws-row"><span>'+x[0]+'</span><d
 ['wsCompany','wsView','wsSearch'].forEach(id=>$(id).addEventListener('input',render));
 $('wsCsv').addEventListener('click',()=>{let cols=['c','k','v','u','t','s'];let csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-water-stewardship-demo.csv';a.click();URL.revokeObjectURL(a.href);});
 $('wsPrint').addEventListener('click',()=>window.print());render();
+})();
+</script>
+\n
+<script id="orbita-wastecenter-script">
+(()=>{
+const $=id=>document.getElementById(id);
+const rows=[
+{code:'SW-1405-021',company:'پتروشیمی سبلان',stream:'ضایعات بسته‌بندی',type:'بازیافتی',weight:28,dest:'بازیافت مجاز',status:'بازیافت‌شده'},
+{code:'SW-1405-022',company:'پتروشیمی سبلان',stream:'لجن فرایندی',type:'ویژه',weight:16,dest:'مقصد تخصصی ثبت‌شده',status:'در انتظار تأیید'},
+{code:'SR-1405-014',company:'سیراف انرژی',stream:'ضایعات فلزی',type:'بازیافتی',weight:42,dest:'بازیافت مجاز',status:'تحویل‌شده'},
+{code:'SR-1405-015',company:'سیراف انرژی',stream:'پسماند عمومی',type:'عادی',weight:35,dest:'خدمات شهری',status:'ثبت اولیه'},
+{code:'LV-1405-009',company:'شیمیایی لاوان',stream:'ظروف آلوده',type:'ویژه',weight:11,dest:'مقصد تخصصی ثبت‌شده',status:'در انتظار تأیید'},
+{code:'LV-1405-010',company:'شیمیایی لاوان',stream:'پالت و چوب',type:'بازیافتی',weight:19,dest:'استفاده مجدد',status:'بازیافت‌شده'},
+{code:'SW-1405-023',company:'پتروشیمی سبلان',stream:'پسماند اداری',type:'عادی',weight:8,dest:'خدمات شهری',status:'تحویل‌شده'}
+];
+const fmt=n=>n.toLocaleString('fa-IR');
+function filtered(){const co=$('wcCompany').value,t=$('wcType').value,s=$('wcStatus').value,q=$('wcSearch').value.trim().toLowerCase();return rows.filter(r=>(co==='all'||r.company===co)&&(t==='all'||r.type===t)&&(s==='all'||r.status===s)&&(!q||(r.code+' '+r.stream+' '+r.company).toLowerCase().includes(q)));}
+function render(){
+const d=filtered();
+$('wcRows').innerHTML=d.map(r=>'<tr><td>'+r.code+'</td><td>'+r.company+'</td><td>'+r.stream+'</td><td>'+r.type+'</td><td>'+fmt(r.weight)+'</td><td>'+r.dest+'</td><td>'+r.status+'</td></tr>').join('')||'<tr><td colspan="7">موردی یافت نشد.</td></tr>';
+const routes=[['بازیافت و استفاده مجدد',42.6],['بازیابی / پردازش',18.4],['دفع نهایی',39]];
+$('wcRoutes').innerHTML=routes.map(x=>'<div class="wc-barrow"><span>'+x[0]+'</span><div class="wc-track"><div class="wc-fill" style="width:'+x[1]+'%"></div></div><b>'+fmt(x[1])+'٪</b></div>').join('');
+const companies=['پتروشیمی سبلان','سیراف انرژی','شیمیایی لاوان'];
+$('wcCompanies').innerHTML=companies.map((x,i)=>'<div class="wc-barrow"><span>'+x.replace('پتروشیمی ','')+'</span><div class="wc-track"><div class="wc-fill" style="width:'+[76,64,83][i]+'%"></div></div><b>'+[76,64,83][i]+'٪</b></div>').join('');
+}
+['wcCompany','wcType','wcStatus','wcSearch'].forEach(id=>$(id).addEventListener('input',render));
+$('wcCsv').addEventListener('click',()=>{const cols=['code','company','stream','type','weight','dest','status'];const csv=[cols.join(','),...filtered().map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-waste-tracking-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+$('wcPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
 \n</body></html>
