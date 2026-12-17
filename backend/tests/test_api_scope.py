@@ -70,3 +70,49 @@ def test_company_user_can_read_company_level_data(monkeypatch):
     main.projects(company_id=COMPANY_A, principal=principal(), limit=10)
     assert captured["wide_ids"] == [COMPANY_A]
     assert captured["selected"] == COMPANY_A
+
+
+def test_quality_query_uses_the_same_site_boundary(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    main.quality_results(company_id=None, principal=principal(), limit=10)
+    assert "s.id=ANY(CAST(:site_ids AS uuid[]))" in captured["sql"]
+    assert captured["params"]["site_ids"] == [SITE_A]
+    assert captured["params"]["wide_ids"] == []
+
+
+def test_alerts_query_does_not_expose_company_wide_rows_to_site_user(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    main.alerts(company_id=None, severity=None, status=None, principal=principal(), limit=10)
+    assert "site_id=ANY(CAST(:site_ids AS uuid[]))" in captured["sql"]
+    assert captured["params"]["site_ids"] == [SITE_A]
+    assert captured["params"]["wide_ids"] == []
+
+
+def test_company_wide_scope_does_not_include_sites_from_another_company(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A, SITE_B],
+        "company_wide_ids": [COMPANY_A],
+    })
+    monkeypatch.setattr(main, "_query", lambda sql, params: captured.update(sql=sql, params=params) or [])
+    main.production_records(company_id=COMPANY_A, principal=principal(), limit=20)
+    assert captured["params"]["wide_ids"] == [COMPANY_A]
+    assert captured["params"]["selected"] == COMPANY_A
+    assert "s.company_id=ANY(CAST(:wide_ids AS uuid[]))" in captured["sql"]
+
+
+def test_site_user_cannot_read_company_level_shipments(monkeypatch):
+    monkeypatch.setattr(main, "authorized_access", lambda *_: {
+        "company_ids": [COMPANY_A], "site_ids": [SITE_A], "company_wide_ids": [],
+    })
+    with pytest.raises(HTTPException) as error:
+        main.shipments(company_id=COMPANY_A, principal=principal(), limit=10)
+    assert error.value.status_code == 403
