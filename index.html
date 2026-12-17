@@ -2604,7 +2604,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </div></main></div>
 <script>
 const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',capabilities:'قابلیت‌ها و امکانات سامانه',security:'امنیت و معماری حفاظت اطلاعات',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',wastecenter:'مدیریت پسماند و اقتصاد چرخشی',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
-async function openReportPrint(reportId,title){
+function openReportPrint(reportId,title){
  const source=document.getElementById(reportId);if(!source){alert('محتوای گزارش پیدا نشد.');return;}
  const old=document.getElementById('orbita-print-report');if(old)old.remove();
  const report=source.cloneNode(true);report.id='orbita-print-report';report.classList.remove('section','active');
@@ -2613,14 +2613,12 @@ async function openReportPrint(reportId,title){
  const style=document.createElement('style');style.id='orbita-print-runtime-style';
  style.textContent='@page{size:A4 portrait;margin:12mm}@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;width:100%!important}body.orbita-print-mode .app,body.orbita-print-mode> :not(#orbita-print-report):not(#orbita-print-runtime-style){display:none!important}body.orbita-print-mode #orbita-print-report{display:block!important;visibility:visible!important;width:100%!important;max-width:none!important;overflow:visible!important}#orbita-print-report *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box!important;max-width:100%!important}#orbita-print-report svg{display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important}#orbita-print-report img{display:block!important;max-width:100%!important;height:auto!important;object-fit:contain!important;break-inside:avoid!important;page-break-inside:avoid!important}#orbita-print-report table{width:100%!important;max-width:100%!important;border-collapse:collapse!important;table-layout:fixed!important}#orbita-print-report tr{break-inside:avoid!important;page-break-inside:avoid!important}#orbita-print-report .sec-actions,#orbita-print-report .cap-actions,#orbita-print-report .cap-print{display:none!important}#orbita-print-report .sec-card,#orbita-print-report .sec-step,#orbita-print-report .cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}';
  document.head.appendChild(style);document.body.appendChild(report);document.body.classList.add('orbita-print-mode');
- /* Wait for embedded report assets and fonts before opening the print dialog. */
- try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}
- const reportImages=[...report.querySelectorAll('img')];
- await Promise.all(reportImages.map(img=>{if(img.complete&&img.naturalWidth>0)return Promise.resolve();return new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});setTimeout(resolve,8000);});}));
- await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ /* Keep printing in the original click gesture. Some Android in-app browsers
+    discard print requests after asynchronous font/image waits. */
  const cleanup=()=>{document.body.classList.remove('orbita-print-mode');report.remove();style.remove();window.removeEventListener('afterprint',cleanup);};
  window.addEventListener('afterprint',cleanup);
- setTimeout(()=>{try{window.focus();window.print();}catch(e){cleanup();alert('مرورگر چاپ را پشتیبانی نکرد. داشبورد را در Chrome باز کن و دوباره تلاش کن.');}},250);
+ try{window.focus();window.print();}
+ catch(e){cleanup();alert('چاپ در مرورگر فعلی پشتیبانی نمی‌شود. صفحه را در Chrome باز کنید و دوباره بزنید.');}
  setTimeout(()=>{if(document.body.classList.contains('orbita-print-mode'))cleanup();},120000);
 }
 function exportSecurityPDF(){openReportPrint('security','ORBITA ENERGY - Security Framework 1405');}
