@@ -94,6 +94,7 @@ def test_alerts_query_does_not_expose_company_wide_rows_to_site_user(monkeypatch
     assert "site_id=ANY(CAST(:site_ids AS uuid[]))" in captured["sql"]
     assert captured["params"]["site_ids"] == [SITE_A]
     assert captured["params"]["wide_ids"] == []
+    assert "owner_role,due_at,action_status,acknowledged_by,resolution_note,closed_by,escalation_level,updated_at" in captured["sql"]
 
 
 def test_company_wide_scope_does_not_include_sites_from_another_company(monkeypatch):
