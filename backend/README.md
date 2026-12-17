@@ -1,0 +1,30 @@
+# ORBITA ENERGY API — starter
+
+This is a starter implementation, not a production deployment. The GitHub Pages dashboard remains a static demo until a separately secured API host is provisioned.
+
+## Local setup
+1. Install Docker Engine and Docker Compose.
+2. Copy `.env.example` to `.env`; configure a real OIDC issuer, audience and JWKS URL from the chosen identity provider.
+3. Set `POSTGRES_PASSWORD` in the shell to a strong local-only value.
+4. Run from this directory: `docker compose up --build`.
+5. Apply the schema automatically on the first empty database volume. Existing volumes are not reinitialized.
+6. Open `http://127.0.0.1:8000/docs` only on the local machine.
+
+## Implemented starter routes
+- `/health/live`, `/health/ready`
+- `GET /api/v1/companies` — `org:read`
+- `GET /api/v1/sites` — `org:read`, company scope required
+- `GET /api/v1/production/records` — `production:read`, company scope required
+- `GET /api/v1/alerts` — `alerts:read`, company scope required
+
+Tokens must be signed with RS256 and contain standard OIDC claims. Company-limited tokens may include a `company_ids` claim containing authorized company UUIDs. The identity provider must issue the required scopes.
+
+## Before any shared or production deployment
+- Replace the placeholder identity-provider values; never disable JWT validation.
+- Add automated tests, database migrations, secret management, TLS termination, rate limiting, structured audit logging and backup/restore drills.
+- Review all SQL and authorization rules with the data owner and security team.
+- Use a read-only database role for dashboard queries. Do not expose database ports publicly.
+- Connect OT data only through an approved read-only historian/gateway in a segmented OT/DMZ design. No PLC/DCS command route is included.
+- Do not use real operational data until company/site scopes, retention, data classification and access approvals are signed off.
+
+No credentials or real company data belong in this repository.
