@@ -275,7 +275,8 @@ def alerts(
         raise HTTPException(status_code=400, detail="Invalid status")
     scope = _scope(principal, "alerts:read", company_id)
     return _collection(_query(
-        """SELECT id,company_id,site_id,unit_id,asset_id,alert_code,severity,status,title,occurred_at
+        """SELECT id,company_id,site_id,unit_id,asset_id,alert_code,severity,status,title,occurred_at,
+        owner_role,due_at,action_status,acknowledged_by,resolution_note,closed_by,escalation_level,updated_at
         FROM alerts WHERE
         ((site_id=ANY(CAST(:site_ids AS uuid[]))) OR company_id=ANY(CAST(:wide_ids AS uuid[])))
         AND (CAST(:selected AS uuid) IS NULL OR company_id=CAST(:selected AS uuid))
