@@ -247,7 +247,7 @@ def maintenance_plans(company_id: str | None = None, asset_id: UUID | None = Non
     limit: int = Query(50, ge=1, le=500)):
     if priority and priority not in {"low", "medium", "high", "critical"}:
         raise HTTPException(status_code=400, detail="Invalid priority")
-    if due_state and due_state not in {"future", "overdue", "unscheduled"}:
+    if due_state and due_state not in {"future", "due", "overdue", "unscheduled"}:
         raise HTTPException(status_code=400, detail="Invalid due_state")
     scope = _scope(principal, "maintenance:read", company_id)
     return _collection(_query(
