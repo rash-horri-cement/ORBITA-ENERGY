@@ -44,3 +44,10 @@ def authorized_access(principal: dict[str, Any], permission: str) -> dict[str, l
     if not company_ids:
         raise HTTPException(status_code=403, detail="No database role or company/site assignment grants this permission")
     return {"company_ids": company_ids, "site_ids": site_ids, "company_wide_ids": company_wide_ids}
+
+def authorized_company_ids(principal: dict[str, Any], permission: str) -> list[str]:
+    """Return only company-wide assignments; site-only grants fail closed until each query is site-filtered."""
+    access = authorized_access(principal, permission)
+    if not access["company_wide_ids"]:
+        raise HTTPException(status_code=403, detail="This endpoint currently requires company-wide scope")
+    return access["company_wide_ids"]
