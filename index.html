@@ -172,6 +172,58 @@
 .project-note{margin-top:12px;padding-top:9px;border-top:1px solid #edf1f4;color:#8999a3;font-size:8px;line-height:1.8}
 @media(max-width:1050px){.project-visual-suite{grid-template-columns:1fr 1fr}.project-gantt{grid-column:1/-1}}
 @media(max-width:620px){.project-visual-suite{grid-template-columns:1fr}.project-gantt{grid-column:auto}.gantt-head,.gantt-row{grid-template-columns:minmax(85px,1fr) 38px minmax(90px,1.3fr);gap:6px}}
+
+/* Export, shipping and commercial executive visuals */
+.commerce-visual-suite{display:grid;grid-template-columns:1.35fr 1fr 1.05fr;gap:13px;margin:0 0 13px}
+.commerce-lower-visuals{display:grid;grid-template-columns:1.25fr 1fr;gap:13px;margin:0 0 15px}
+.commerce-visual-card{padding:14px 15px;min-width:0;overflow:hidden}
+.export-route-map{width:100%;height:auto;display:block;margin:5px 0}
+.map-land{fill:#eaf1f4;stroke:#d9e4e9;stroke-width:1.5}
+.route-line{fill:none;stroke:#1686b2;stroke-width:2.5;stroke-dasharray:6 5;animation:routeDash 16s linear infinite}
+.route-line.route-two{stroke:#d6a52e}.route-line.route-three{stroke:#64a0b1}
+.route-points circle{fill:#fff;stroke:#1686b2;stroke-width:3}
+.route-labels text{font-size:10px;fill:#3d5d70;font-weight:600}
+.route-ships path{fill:#e8b63e;stroke:#a77b16;stroke-width:1}
+@keyframes routeDash{to{stroke-dashoffset:-110}}
+.route-legend{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #edf1f4;padding-top:8px;font-size:8px;color:#82939d}
+.route-legend span{display:flex;align-items:center;gap:5px}
+.route-legend i{width:14px;height:3px;background:#1686b2;border-radius:4px}
+.route-legend b{color:#244b64}
+.export-bars{height:142px;display:flex;align-items:flex-end;justify-content:space-around;gap:9px;padding:12px 4px 0;border-bottom:1px solid #e8eef2;background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#edf2f5 35px)}
+.export-bars>div{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.export-bars b{width:min(27px,75%);display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#e8b63e,#1686b2);box-shadow:0 3px 8px #1686b222}
+.export-bars small{font-size:8px;color:#81939e}
+.export-chart-foot{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;padding-top:10px;color:#8495a0;font-size:8px}
+.export-chart-foot strong{margin-right:auto;color:#17445f;font-size:12px}
+.vessel-list{display:grid;gap:9px;margin:12px 0}
+.vessel-item{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:8px 7px;border:1px solid #edf1f4;border-radius:9px}
+.vessel-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#e8f3f7;color:#1686b2;font-size:16px}
+.vessel-icon.amber{background:#fff5df;color:#c18c19}.vessel-icon.red{background:#fff0ed;color:#c76a55}
+.vessel-item>div{display:grid;gap:3px;min-width:0}
+.vessel-item b{font-size:9px;color:#34566c}
+.vessel-item small{font-size:8px;color:#83949e}
+.vessel-item strong{font-size:10px;color:#17445f}
+.vessel-summary{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #edf1f4;padding-top:9px;color:#83939e;font-size:8px}
+.vessel-summary b{color:#17445f;font-size:11px;margin-right:4px}
+.contract-funnel{display:grid;gap:13px;padding:12px 3px 4px}
+.contract-funnel>div{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center}
+.contract-funnel span{font-size:9px;color:#718796}
+.contract-funnel b{font-size:10px;color:#244b64}
+.contract-funnel i{grid-column:1/-1;height:10px;border-radius:10px;background:#edf2f5;overflow:hidden}
+.contract-funnel u{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#1686b2,#e8b63e);text-decoration:none}
+.document-status{display:flex;align-items:center;justify-content:space-evenly;gap:12px;padding:12px 0}
+.doc-ring{width:116px;height:116px;flex:0 0 116px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#1686b2 0 94%,#e8b63e 94% 97%,#c96a55 97% 100%)}
+.doc-ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:white}
+.doc-ring>div{z-index:1;display:grid;text-align:center}
+.doc-ring b{font-size:21px;color:#17445f}
+.doc-ring small{font-size:8px;color:#82939e}
+.doc-stats{display:grid;gap:12px;font-size:8px;color:#718796}
+.doc-stats span{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:6px}
+.doc-stats b{color:#244b64}
+.doc-stats i{width:7px;height:7px;border-radius:50%}
+.doc-ok{background:#1686b2}.doc-pending{background:#e8b63e}.doc-missing{background:#c96a55}
+@media(max-width:1050px){.commerce-visual-suite{grid-template-columns:1fr 1fr}.commerce-route-card{grid-column:1/-1}}
+@media(max-width:680px){.commerce-visual-suite,.commerce-lower-visuals{grid-template-columns:1fr}.commerce-route-card{grid-column:auto}.document-status{justify-content:flex-start}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -715,7 +767,29 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <tr><td>تکمیل مدارک راه‌اندازی</td><td>پتروشیمی سبلان</td><td><b>۹۱٪</b><div class="progress"><i style="width:91%"></i></div></td><td>۹۰٪</td><td><span class="tag">طبق برنامه</span></td><td><span class="tag">کم</span></td></tr>
 </tbody></table></div>
 <div class="card" style="margin-top:15px"><div class="cardhead"><h3>نقاط عطف پیش‌رو</h3><span class="sub">تقویم کنترلی نمونه</span></div><table class="table"><thead><tr><th>نقطه عطف</th><th>پروژه</th><th>تاریخ هدف</th><th>مسئول پیگیری</th><th>وضعیت</th></tr></thead><tbody><tr><td>تأیید مدارک مهندسی</td><td>سیراف انرژی</td><td>۱۴۰۵/۱۰/۰۵</td><td>مدیریت مهندسی</td><td><span class="tag warn">در انتظار تأیید</span></td></tr><tr><td>تحویل محموله تجهیزات</td><td>تأمین تجهیزات اصلی</td><td>۱۴۰۵/۱۰/۱۲</td><td>تدارکات</td><td><span class="tag red">ریسک تأخیر</span></td></tr><tr><td>تکمیل تست‌های پیش‌راه‌اندازی</td><td>پتروشیمی سبلان</td><td>۱۴۰۵/۱۰/۱۸</td><td>راه‌اندازی</td><td><span class="tag">طبق برنامه</span></td></tr></tbody></table></div></section>
-<section class="section" id="commerce"><div class="pagehead"><div><h1>بازرگانی و صادرات</h1><p>نمای تجمیعی قرارداد، فروش، حمل و اسناد صادراتی</p></div></div><div class="grid kpis"><div class="card"><div class="kpi-top">حجم قراردادهای فعال</div><div class="value">۱۲۸,۰۰۰ <span class="unit">تن</span></div></div><div class="card"><div class="kpi-top">محموله‌های در جریان</div><div class="value">۱۲</div></div><div class="card"><div class="kpi-top">تحویل تکمیل‌شده</div><div class="value">۸۷٪</div></div><div class="card"><div class="kpi-top">اسناد نیازمند اقدام</div><div class="value">۳</div></div></div><div class="grid cols">
+<section class="section" id="commerce"><div class="pagehead"><div><h1>بازرگانی و صادرات</h1><p>نمای تجمیعی قرارداد، فروش، حمل و اسناد صادراتی</p></div></div><div class="grid kpis"><div class="card"><div class="kpi-top">حجم قراردادهای فعال</div><div class="value">۱۲۸,۰۰۰ <span class="unit">تن</span></div></div><div class="card"><div class="kpi-top">محموله‌های در جریان</div><div class="value">۱۲</div></div><div class="card"><div class="kpi-top">تحویل تکمیل‌شده</div><div class="value">۸۷٪</div></div><div class="card"><div class="kpi-top">اسناد نیازمند اقدام</div><div class="value">۳</div></div></div><div class="commerce-visual-suite">
+ <div class="card commerce-visual-card commerce-route-card"><div class="cardhead"><div><h3>نقشه مسیر محموله‌ها</h3><span class="sub">نمای شماتیک مسیرهای صادراتی · غیرمکان‌محور</span></div><span class="ov-chip">LOGISTICS</span></div>
+  <svg class="export-route-map" viewBox="0 0 520 230" role="img" aria-label="نمای شماتیک مسیرهای صادراتی"><defs><linearGradient id="routeGlow" x1="0" x2="1"><stop offset="0" stop-color="#1686b2"/><stop offset="1" stop-color="#e8b63e"/></linearGradient></defs><path class="map-land" d="M25 57L63 37 100 48 124 72 112 102 83 115 69 151 42 139 28 103ZM166 31L204 22 234 43 250 76 231 99 208 87 189 112 164 93 147 61ZM275 28L326 21 369 42 402 35 445 62 481 95 460 124 423 119 399 145 359 132 338 104 302 111 282 81ZM300 151L340 143 374 160 365 195 333 207 306 187Z"/><path class="route-line" d="M218 91Q286 22 365 71"/><path class="route-line route-two" d="M218 91Q296 151 401 111"/><path class="route-line route-three" d="M218 91Q264 193 340 177"/><g class="route-points"><circle cx="218" cy="91" r="7"/><circle cx="365" cy="71" r="6"/><circle cx="401" cy="111" r="6"/><circle cx="340" cy="177" r="6"/></g><g class="route-labels"><text x="218" y="75" text-anchor="middle">مبدأ ارسال</text><text x="365" y="54" text-anchor="middle">شرق آسیا</text><text x="401" y="96" text-anchor="middle">هند</text><text x="340" y="200" text-anchor="middle">ترکیه</text></g><g class="route-ships"><path d="M276 50l10 8-10 8-10-8z"/><path d="M309 130l10 8-10 8-10-8z"/><path d="M284 157l10 8-10 8-10-8z"/></g></svg>
+  <div class="route-legend"><span><i></i> مسیر در جریان</span><span><b>۳</b> مسیر نمونه</span><span><b>۳</b> مقصد نمایشی</span></div>
+ </div>
+ <div class="card commerce-visual-card"><div class="cardhead"><div><h3>روند صادرات ماهانه</h3><span class="sub">حجم تحویل‌شده · هزار تن · نمونه</span></div><span class="ov-chip">EXPORT</span></div>
+  <div class="export-bars"><div><b style="height:48%"></b><small>تیر</small></div><div><b style="height:62%"></b><small>مرداد</small></div><div><b style="height:55%"></b><small>شهریور</small></div><div><b style="height:76%"></b><small>مهر</small></div><div><b style="height:69%"></b><small>آبان</small></div><div><b style="height:88%"></b><small>آذر</small></div></div>
+  <div class="export-chart-foot"><span>روند شش‌ماهه</span><strong>آخرین ماه: ۲۱.۶</strong><small>هزار تن</small></div>
+ </div>
+ <div class="card commerce-visual-card"><div class="cardhead"><div><h3>وضعیت ناوگان و حمل</h3><span class="sub">نمای عملیاتی محموله‌ها</span></div><span class="ov-chip">VESSELS</span></div>
+  <div class="vessel-list"><div class="vessel-item"><span class="vessel-icon">◈</span><div><b>محموله EX-021</b><small>شرق آسیا · در مسیر</small></div><strong>۷۸٪</strong></div><div class="vessel-item"><span class="vessel-icon amber">◈</span><div><b>محموله EX-022</b><small>هند · آماده بارگیری</small></div><strong>۴۵٪</strong></div><div class="vessel-item"><span class="vessel-icon red">◈</span><div><b>محموله EX-023</b><small>ترکیه · نقص اسناد</small></div><strong>۲۰٪</strong></div></div>
+  <div class="vessel-summary"><span>محموله فعال <b>۱۲</b></span><span>آماده بارگیری <b>۵</b></span></div>
+ </div>
+</div>
+<div class="commerce-lower-visuals">
+ <div class="card commerce-visual-card"><div class="cardhead"><div><h3>قیف عملکرد قراردادها</h3><span class="sub">از ظرفیت قرارداد تا تحویل · داده نمونه</span></div><span class="ov-chip">CONTRACTS</span></div>
+  <div class="contract-funnel"><div><span>حجم قرارداد فعال</span><b>۱۲۸,۰۰۰ تن</b><i><u style="width:100%"></u></i></div><div><span>برنامه فروش</span><b>۱۱۷,۷۶۰ تن</b><i><u style="width:92%"></u></i></div><div><span>تحویل تکمیل‌شده</span><b>۱۰۲,۴۰۰ تن</b><i><u style="width:80%"></u></i></div></div>
+ </div>
+ <div class="card commerce-visual-card"><div class="cardhead"><div><h3>کنترل اسناد صادراتی</h3><span class="sub">وضعیت مدارک محموله‌ها</span></div><span class="ov-chip">DOCUMENTS</span></div>
+  <div class="document-status"><div class="doc-ring"><div><b>۹۴٪</b><small>تکمیل اسناد</small></div></div><div class="doc-stats"><span><i class="doc-ok"></i>تکمیل‌شده <b>۳۱</b></span><span><i class="doc-pending"></i>در انتظار <b>۲</b></span><span><i class="doc-missing"></i>ناقص <b>۱</b></span></div></div>
+ </div>
+</div>
+<div class="grid cols">
 <div class="card"><div class="cardhead"><h3>وضعیت محموله‌های صادراتی</h3><span class="sub">نمونه شبیه‌سازی‌شده</span></div><table class="table"><thead><tr><th>محموله</th><th>محصول / مقصد</th><th>وضعیت</th><th>تحویل</th></tr></thead><tbody><tr><td>EX-1405-021</td><td>متانول · شرق آسیا</td><td><span class="tag">در مسیر</span></td><td>۷۸٪</td></tr><tr><td>EX-1405-022</td><td>محصول شیمیایی · هند</td><td><span class="tag warn">آماده بارگیری</span></td><td>۴۵٪</td></tr><tr><td>EX-1405-023</td><td>متانول · ترکیه</td><td><span class="tag red">مدرک ناقص</span></td><td>۲۰٪</td></tr></tbody></table></div>
 <div class="card"><div class="cardhead"><h3>شاخص‌های تجاری</h3><span class="sub">دوره نمونه</span></div><div class="legendlist"><div class="legendrow"><span>تحقق برنامه فروش</span><b>۹۲٪</b></div><div class="progress"><i style="width:92%"></i></div><div class="legendrow"><span>تحویل به‌موقع</span><b>۸۷٪</b></div><div class="progress"><i style="width:87%"></i></div><div class="legendrow"><span>تکمیل اسناد</span><b>۹۴٪</b></div><div class="progress"><i style="width:94%"></i></div><div class="legendrow"><span>پوشش قرارداد فعال</span><b>۸۱٪</b></div><div class="progress"><i style="width:81%"></i></div></div></div>
 </div><div class="card" style="margin-top:15px"><div class="cardhead"><h3>پیگیری قرارداد و اسناد</h3><span class="sub">اقدامات باز نمونه</span></div><table class="table"><thead><tr><th>موضوع</th><th>مسئول پیگیری</th><th>مهلت</th><th>وضعیت</th></tr></thead><tbody><tr><td>تکمیل گواهی کیفیت محموله EX-023</td><td>اسناد صادرات</td><td>۱۴۰۵/۰۹/۲۲</td><td><span class="tag red">فوری</span></td></tr><tr><td>تأیید برنامه حمل قرارداد CT-118</td><td>لجستیک</td><td>۱۴۰۵/۰۹/۲۴</td><td><span class="tag warn">در انتظار</span></td></tr><tr><td>تطبیق صورت‌حساب تحویل</td><td>مالی بازرگانی</td><td>۱۴۰۵/۰۹/۲۶</td><td><span class="tag">در حال انجام</span></td></tr></tbody></table></div></section>
