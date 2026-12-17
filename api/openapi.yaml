@@ -128,6 +128,21 @@ paths:
         '200': { $ref: '#/components/responses/Collection' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /assets/fmea:
+    get:
+      summary: List validated asset FMEA records and action tracking
+      description: Returns site/company-scoped FMEA assessments. RPN is a prioritization aid and does not replace formal safety risk assessment.
+      operationId: listAssetFmea
+      parameters:
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { name: asset_id, in: query, schema: { type: string, format: uuid } }
+        - { name: action_status, in: query, schema: { type: string, enum: [identified, planned, in_progress, implemented, verified, accepted] } }
+        - { $ref: '#/components/parameters/Limit' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /assets/reliability/analysis:
     get:
       summary: Analyze validated asset failures and downtime for maintenance screening
