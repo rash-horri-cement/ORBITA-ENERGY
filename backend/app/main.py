@@ -189,6 +189,52 @@ def assets(
     ))
 
 
+@app.get("/api/v1/assets/reliability/analysis", tags=["Assets"])
+def asset_reliability_analysis(
+    company_id: str | None = None,
+    since_days: int = Query(90, ge=7, le=365),
+    limit: int = Query(25, ge=1, le=100),
+    principal: dict = Depends(require_scope("assets:read")),
+):
+    """Read-only screening analysis; its index is not a formal safety risk assessment."""
+    scope = _scope(principal, "assets:read", company_id)
+    return _collection(_query(
+        """WITH event_rollup AS (
+            SELECT fe.asset_id,
+              COUNT(*) FILTER (WHERE fe.record_status='validated') AS failure_count,
+              COUNT(*) FILTER (WHERE fe.record_status='validated' AND fe.failure_status NOT IN ('verified','closed')) AS open_failure_count,
+              COUNT(*) FILTER (WHERE fe.record_status='validated' AND fe.severity='critical') AS critical_failure_count,
+              COALESCE(SUM(EXTRACT(EPOCH FROM (fe.downtime_end-fe.downtime_start))/3600)
+                FILTER (WHERE fe.record_status='validated' AND fe.downtime_start IS NOT NULL AND fe.downtime_end IS NOT NULL),0) AS downtime_hours,
+              MAX(fe.detected_at) FILTER (WHERE fe.record_status='validated') AS last_failure_at
+            FROM failure_events fe
+            WHERE fe.detected_at >= now() - make_interval(days => :since_days)
+            GROUP BY fe.asset_id
+        )
+        SELECT a.id AS asset_id,a.asset_tag,a.name AS asset_name,a.criticality,a.status,
+          s.company_id,s.id AS site_id,u.id AS unit_id,
+          COALESCE(er.failure_count,0) AS failure_count,
+          COALESCE(er.open_failure_count,0) AS open_failure_count,
+          COALESCE(er.critical_failure_count,0) AS critical_failure_count,
+          ROUND(COALESCE(er.downtime_hours,0)::numeric,2) AS downtime_hours,
+          er.last_failure_at,
+          CASE a.criticality WHEN 'critical' THEN 4 WHEN 'high' THEN 3 WHEN 'medium' THEN 2 ELSE 1 END AS criticality_weight,
+          ROUND((
+            CASE a.criticality WHEN 'critical' THEN 4 WHEN 'high' THEN 3 WHEN 'medium' THEN 2 ELSE 1 END
+            * (1 + COALESCE(er.failure_count,0)
+                 + COALESCE(er.downtime_hours,0)/8.0
+                 + COALESCE(er.critical_failure_count,0)*2)
+          )::numeric,2) AS screening_index
+        FROM assets a JOIN units u ON u.id=a.unit_id JOIN sites s ON s.id=u.site_id
+        LEFT JOIN event_rollup er ON er.asset_id=a.id
+        WHERE (s.id=ANY(CAST(:site_ids AS uuid[])) OR s.company_id=ANY(CAST(:wide_ids AS uuid[])))
+          AND (CAST(:selected AS uuid) IS NULL OR s.company_id=CAST(:selected AS uuid))
+        ORDER BY screening_index DESC, a.asset_tag
+        LIMIT :limit""",
+        _site_params(scope, limit, since_days=since_days),
+    ))
+
+
 @app.get("/api/v1/assets/failures", tags=["Assets"])
 def asset_failures(
     company_id: str | None = None,
