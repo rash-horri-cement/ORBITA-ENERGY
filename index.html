@@ -622,6 +622,20 @@
 
 /* ORBITA operational intelligence */
 .oi-wrap{display:grid;gap:14px}.oi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.oi-card,.oi-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.oi-muted{color:var(--muted);font-size:10px;line-height:1.9}.oi-num{font-size:24px;font-weight:800;margin:7px 0}.oi-two{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.oi-filters{display:flex;gap:8px;flex-wrap:wrap}.oi-filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px}.oi-bars{display:grid;gap:12px}.oi-bar{display:grid;grid-template-columns:120px 1fr 50px;gap:8px;align-items:center;font-size:11px}.oi-track{height:9px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}.oi-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#bd852d,#edc36a)}.oi-table{width:100%;border-collapse:collapse;min-width:680px;font-size:11px}.oi-table th,.oi-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.oi-table th{color:var(--muted);font-weight:600}.oi-tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:rgba(212,154,50,.14);color:#e7bd69}.oi-tag.good{background:rgba(63,166,117,.13);color:#6bc99a}.oi-tag.high{background:rgba(210,85,75,.14);color:#f18a80}.oi-action{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:10px;cursor:pointer}.oi-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.oi-callout{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.9}.oi-spark{display:flex;align-items:end;gap:5px;height:95px;padding:8px 0}.oi-spark i{flex:1;min-width:5px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#e7bd69,#a8782d)}@media(max-width:850px){.oi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.oi-two{grid-template-columns:1fr}.oi-bar{grid-template-columns:90px 1fr 42px}}
+
+/* ORBITA QMS / LIMS */
+#orbita-qmslims-style{}
+#qmslims .ql-good{color:#52c995}#qmslims .ql-warn{color:#e9b64f}#qmslims .ql-bad{color:#ef7777}
+#qmslims .ql-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:rgba(255,255,255,.07)}
+#qmslims .ql-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line,#26364a);font-size:12px}
+#qmslims .ql-bar{height:8px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 12px}
+#qmslims .ql-bar span{display:block;height:100%;background:var(--accent,#e8b44d)}
+#qmslims .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#qmslims .form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px}
+#qmslims .form-grid input,#qmslims .form-grid select,#qmslims .toolbar input,#qmslims .toolbar select{min-width:0;padding:9px;border-radius:8px;border:1px solid var(--line,#26364a);background:var(--panel,#101d2d);color:inherit}
+#qmslims .form-grid button{grid-column:1/-1}
+@media(max-width:700px){#qmslims .form-grid{grid-template-columns:1fr}}
+
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -989,6 +1003,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
 <button data-page="suppliers"><span class="ico">♧</span>مدیریت تأمین‌کنندگان</button>
 <button data-page="legalcontracts"><span class="ico">§</span>مدیریت قراردادها و تعهدات حقوقی</button>
 <button data-page="engineeringdocs"><span class="ico">▤</span>اسناد فنی و مهندسی</button>
@@ -1448,6 +1463,43 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="card sci-table-card"><div class="cardhead"><div><h3>دفتر موجودی و اقلام نیازمند پیگیری</h3><span class="sub">فیلتر بر اساس شرکت و گروه موجودی</span></div><span class="ov-chip">STOCK REGISTER</span></div><div class="tablewrap"><table><thead><tr><th>کد قلم</th><th>شرکت</th><th>شرح قلم</th><th>گروه</th><th>موجودی</th><th>مصرف روزانه</th><th>پوشش</th><th>نقطه سفارش</th><th>وضعیت</th></tr></thead><tbody id="sciRows"></tbody></table></div><div class="sci-foot" id="sciLog">داده‌های نمونه برای نمایش ساختار دفتر موجودی.</div></div>
  <div class="grid sci-bottom"><div class="card"><div class="cardhead"><div><h3>اولویت‌های زنجیره تأمین</h3><span class="sub">نمونه موارد نیازمند تصمیم مدیریتی</span></div></div><div class="sci-priorities"><div><b class="sci-dot red"></b><span><strong>قطعه یدکی حیاتی کمپرسور</strong><small>بررسی زمان تأمین و موجودی اطمینان — سبلان</small></span><em>بالا</em></div><div><b class="sci-dot amber"></b><span><strong>مواد اولیه با پوشش پایین</strong><small>بازبینی برنامه خرید و پیش‌بینی مصرف — سیراف</small></span><em>متوسط</em></div><div><b class="sci-dot amber"></b><span><strong>محصول آماده در انتظار حمل</strong><small>هماهنگی برنامه بارگیری و اسناد — قطب سپهر لاوان</small></span><em>متوسط</em></div></div></div>
  <div class="card"><div class="cardhead"><div><h3>چرخه کنترل موجودی</h3><span class="sub">چارچوب پیشنهادی برای اتصال آینده</span></div></div><div class="sci-flow"><span>برنامه تولید</span><i>←</i><span>پیش‌بینی مصرف</span><i>←</i><span>نقطه سفارش</span><i>←</i><span>خرید و تأمین</span><i>←</i><span>دریافت و انبار</span></div><p class="sci-note">اتصال آتی به ERP/WMS و سامانه خرید باید با کنترل دسترسی، ثبت رویداد و تطبیق کدینگ کالا انجام شود؛ این صفحه اکنون به هیچ سامانه‌ای متصل نیست.</p></div></div>
+</section>
+
+
+<section class="section" id="qmslims">
+ <div class="pagehead"><div><h1>مرکز هوشمندی کیفیت و آزمایشگاه (QMS / LIMS)</h1><p>کنترل کیفیت خوراک و محصول، نتایج آزمایشگاهی، ردیابی بچ و مدیریت عدم انطباق در سطح هلدینگ</p></div><div class="date">Quality & Laboratory Intelligence · نسخه نمایشی</div></div>
+ <div class="alert" style="margin-bottom:14px">تمام بچ‌ها، نتایج، حدود پذیرش و سوابق این مرکز ساختگی و صرفاً نمایشی‌اند. هیچ اتصال زنده‌ای به آزمایشگاه، LIMS، MES، ERP یا تجهیزات اندازه‌گیری وجود ندارد؛ نتایج این صفحه مبنای آزادسازی واقعی محصول نیستند.</div>
+ <div class="kpi-grid" id="qlKpis"></div>
+ <div class="toolbar" style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap">
+  <select id="qlCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option><option>تجارت بین‌الملل سکو</option></select>
+  <select id="qlProduct"><option value="all">همه محصولات / جریان‌ها</option><option>متانول</option><option>اوره</option><option>گوگرد</option><option>خوراک گاز</option></select>
+  <select id="qlState"><option value="all">همه وضعیت‌ها</option><option value="قبول">قبول</option><option value="در انتظار بررسی">در انتظار بررسی</option><option value="خارج از مشخصات">خارج از مشخصات</option></select>
+  <input id="qlSearch" placeholder="جست‌وجوی کد بچ، نمونه یا آزمایشگاه" />
+ </div>
+ <div class="grid-2">
+  <div class="card"><h3>وضعیت نتایج کنترل کیفیت</h3><div id="qlStatusBars"></div></div>
+  <div class="card"><h3>شاخص‌های کیفیت و آزمایشگاه</h3><div id="qlQualitySummary"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="card-head"><h3>دفتر ثبت نمونه‌ها و نتایج آزمایشگاهی</h3><button class="btn" id="qlExport">خروجی CSV</button></div><div class="table-wrap"><table><thead><tr><th>کد نمونه</th><th>شرکت</th><th>محصول</th><th>بچ / محموله</th><th>آزمون</th><th>نتیجه نمونه</th><th>واحد</th><th>حد پذیرش نمایشی</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody id="qlRows"></tbody></table></div></div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>ثبت نمونه آزمایشگاهی نمایشی</h3><form id="qlForm" class="form-grid">
+   <label>شرکت<select name="company"><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option><option>تجارت بین‌الملل سکو</option></select></label>
+   <label>محصول / جریان<select name="product"><option>متانول</option><option>اوره</option><option>گوگرد</option><option>خوراک گاز</option></select></label>
+   <label>کد بچ / محموله<input name="batch" required placeholder="مثلاً DEMO-B-104"/></label>
+   <label>نوع آزمون<input name="test" required placeholder="مثلاً خلوص"/></label>
+   <label>نتیجه نمونه<input name="result" required type="number" step="any"/></label>
+   <label>واحد<input name="unit" required placeholder="% یا ppm"/></label>
+   <label>حد پذیرش نمایشی<input name="limit" placeholder="مثلاً ≥ 99.8"/></label>
+   <label>وضعیت<select name="state"><option>در انتظار بررسی</option><option>قبول</option><option>خارج از مشخصات</option></select></label>
+   <button class="btn primary" type="submit">ثبت نمونه در نشست فعلی</button>
+  </form></div>
+  <div class="card"><h3>عدم انطباق و اقدامات اصلاحی (NCR / CAPA)</h3><div id="qlNcrList"></div><p class="muted">تغییر وضعیت‌ها فقط در همین نشست مرورگر ثبت می‌شوند؛ هیچ اقدام اصلاحی واقعی ایجاد یا ابلاغ نمی‌شود.</p></div>
+ </div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>ردیابی بچ و زنجیره کیفیت</h3><div id="qlTrace"></div><p class="muted">برای ردیابی واقعی باید شناسه یکتای بچ بین تولید، مخزن، آزمایشگاه، انبار و اسناد حمل یکسان‌سازی شود.</p></div>
+  <div class="card"><h3>کنترل‌های حاکمیتی کیفیت</h3><ul><li>تأیید و نسخه‌بندی روش‌های آزمون و مشخصات محصول</li><li>کالیبراسیون و قابلیت ردیابی تجهیزات آزمایشگاهی</li><li>تفکیک نقش نمونه‌بردار، آزمایشگر و تأییدکننده</li><li>ثبت زنجیره تحویل نمونه و زمان‌های آزمون</li><li>مدیریت OOS، انحراف، CAPA و اثربخشی اقدام</li><li>آزادسازی محصول فقط با مجوز نقش مجاز و گردش‌کار معتبر</li></ul></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>گزارش مدیریتی کیفیت</h3><p class="muted">پیشنهاد شاخص‌های واقعی: نرخ قبولی بار اول (RFT)، نرخ OOS، زمان چرخه آزمون، نمونه‌های معوق، نرخ تکرار آزمون، CAPA باز و زمان بستن عدم انطباق. تعریف مخرج، دامنه نمونه‌گیری و قواعد تجمیع باید در سطح هلدینگ مصوب شود.</p><button class="btn" id="qlPrint">چاپ گزارش</button></div>
 </section>
 
 <section class="section" id="suppliers">
@@ -2742,6 +2794,41 @@ $('oiCompany').addEventListener('change',render);$('oiHorizon').addEventListener
 $('oiRows').addEventListener('click',e=>{const b=e.target.closest('[data-oi]');if(!b)return;done.add(b.dataset.oi);render();});
 render();
 })();
+
+/* ORBITA QMS / LIMS demo module */
+(()=>{
+ const root=document.getElementById('qmslims'); if(!root)return;
+ const samples=[
+  {id:'LAB-SB-2401',company:'پتروشیمی سبلان',product:'متانول',batch:'SB-MEOH-0261',test:'خلوص',result:99.91,unit:'%',limit:'≥ 99.8',state:'قبول',date:'2026-12-15'},
+  {id:'LAB-SB-2402',company:'پتروشیمی سبلان',product:'خوراک گاز',batch:'SB-FEED-118',test:'گوگرد کل',result:7.2,unit:'ppm',limit:'≤ 5',state:'خارج از مشخصات',date:'2026-12-16'},
+  {id:'LAB-SR-1108',company:'سیراف انرژی',product:'اوره',batch:'SR-UREA-091',test:'رطوبت',result:0.42,unit:'%',limit:'≤ 0.5',state:'قبول',date:'2026-12-14'},
+  {id:'LAB-LV-0872',company:'شیمیایی لاوان',product:'گوگرد',batch:'LV-SUL-044',test:'خلوص',result:99.7,unit:'%',limit:'≥ 99.5',state:'در انتظار بررسی',date:'2026-12-16'},
+  {id:'LAB-SP-0310',company:'قطب پتروشیمی سپهر لاوان',product:'متانول',batch:'SP-MEOH-030',test:'چگالی',result:0.792,unit:'g/cm³',limit:'محدوده مصوب',state:'قبول',date:'2026-12-13'},
+  {id:'LAB-SI-0009',company:'تجارت بین‌الملل سکو',product:'گوگرد',batch:'SI-LOT-009',test:'مدارک آنالیز',result:1,unit:'وضعیت',limit:'تطبیق اسناد',state:'در انتظار بررسی',date:'2026-12-17'}
+ ];
+ const ncr=[
+  {code:'NCR-DEMO-01',title:'نتیجه خارج از مشخصات خوراک گاز',owner:'آزمایشگاه / عملیات',due:'2026-12-20',state:'در دست بررسی'},
+  {code:'CAPA-DEMO-02',title:'بازبینی روش نمونه‌برداری',owner:'تضمین کیفیت',due:'2026-12-24',state:'اقدام تعریف‌شده'}
+ ];
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const filtered=()=>samples.filter(x=>( $('qlCompany').value==='all'||x.company===$('qlCompany').value)&&( $('qlProduct').value==='all'||x.product===$('qlProduct').value)&&( $('qlState').value==='all'||x.state===$('qlState').value)&&[x.id,x.batch,x.test,x.company].join(' ').toLowerCase().includes($('qlSearch').value.toLowerCase()));
+ function render(){
+  const rows=filtered(),good=samples.filter(x=>x.state==='قبول').length,bad=samples.filter(x=>x.state==='خارج از مشخصات').length,pending=samples.filter(x=>x.state==='در انتظار بررسی').length;
+  $('qlKpis').innerHTML=[['نمونه‌های ثبت‌شده',samples.length],['قبولی نمونه‌ها',good],['خارج از مشخصات',bad],['در انتظار بررسی',pending]].map(([a,b])=>'<div class="kpi"><div class="muted">'+a+'</div><strong>'+b+'</strong><small>داده نمایشی</small></div>').join('');
+  $('qlRows').innerHTML=rows.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+esc(x.company)+'</td><td>'+esc(x.product)+'</td><td>'+esc(x.batch)+'</td><td>'+esc(x.test)+'</td><td>'+esc(x.result)+'</td><td>'+esc(x.unit)+'</td><td>'+esc(x.limit)+'</td><td><span class="ql-pill '+(x.state==='قبول'?'ql-good':x.state==='خارج از مشخصات'?'ql-bad':'ql-warn')+'">'+esc(x.state)+'</span></td><td>'+esc(x.date)+'</td></tr>').join('')||'<tr><td colspan="10">موردی مطابق فیلترها یافت نشد.</td></tr>';
+  $('qlStatusBars').innerHTML=[['قبول',good],['در انتظار بررسی',pending],['خارج از مشخصات',bad]].map(([a,b])=>'<div class="ql-line"><span>'+a+'</span><b>'+b+'</b></div><div class="ql-bar"><span style="width:'+(samples.length?b/samples.length*100:0)+'%"></span></div>').join('');
+  $('qlQualitySummary').innerHTML='<div class="ql-line"><span>نرخ قبولی در نمونه نمایشی</span><b>'+Math.round(good/Math.max(samples.length,1)*100)+'٪</b></div><div class="ql-line"><span>نسبت OOS در نمونه نمایشی</span><b>'+Math.round(bad/Math.max(samples.length,1)*100)+'٪</b></div><div class="ql-line"><span>تعداد شرکت‌های دارای رکورد</span><b>'+new Set(samples.map(x=>x.company)).size+'</b></div><div class="ql-line"><span>دامنه داده</span><b>نمونه ساختگی</b></div>';
+  $('qlNcrList').innerHTML=ncr.map((x,i)=>'<div class="ql-line" style="align-items:center"><div><b>'+esc(x.code)+'</b><br><span class="muted">'+esc(x.title)+' · '+esc(x.owner)+' · '+esc(x.due)+'</span><br><span class="ql-pill">'+esc(x.state)+'</span></div><button class="btn" data-ncr="'+i+'">تغییر وضعیت</button></div>').join('');
+  $('qlTrace').innerHTML=['شناسه بچ در تولید و نمونه آزمایشگاهی','اتصال نتیجه آزمون به مخزن یا محموله','تطبیق گواهی آنالیز با اسناد بارگیری','ثبت تأیید نهایی و سوابق تحویل'].map((x,i)=>'<div class="ql-line"><span>'+(i+1)+'. '+x+'</span><b class="ql-warn">نیازمند اتصال داده</b></div>').join('');
+ }
+ ['qlCompany','qlProduct','qlState','qlSearch'].forEach(id=>$(id).addEventListener('input',render));
+ $('qlForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);samples.unshift({id:'LAB-DEMO-'+String(samples.length+1).padStart(4,'0'),company:f.get('company'),product:f.get('product'),batch:f.get('batch'),test:f.get('test'),result:f.get('result'),unit:f.get('unit'),limit:f.get('limit')||'تعریف نشده',state:f.get('state'),date:'2026-12-17'});e.target.reset();render();});
+ $('qlNcrList').addEventListener('click',e=>{const b=e.target.closest('[data-ncr]');if(!b)return;const x=ncr[Number(b.dataset.ncr)];x.state=x.state==='در دست بررسی'?'اقدام در حال اجرا':x.state==='اقدام در حال اجرا'?'نیازمند اثربخشی':'در دست بررسی';render();});
+ $('qlExport').addEventListener('click',()=>{const cols=['id','company','product','batch','test','result','unit','limit','state','date'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-qmslims-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+ $('qlPrint').addEventListener('click',()=>window.print()); render();
+})();
+
 </script>
 <script id="orbita-revenue-cycle-script">
 (()=>{const root=document.getElementById('revenuecycle');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
