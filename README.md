@@ -18,6 +18,7 @@
 - کاتالوگ شاخص‌ها، قرارداد داده و حاکمیت KPI: [docs/KPI-DATA-GOVERNANCE.md](docs/KPI-DATA-GOVERNANCE.md)
 - مدل برنامه‌ریزی نگهداری پیشگیرانه و وضعیت سررسید PM: [docs/MAINTENANCE-PLANNING.md](docs/MAINTENANCE-PLANNING.md)
 - مهاجرت ثبت برنامه‌های PM: [database/migrations/005_maintenance_plans.sql](database/migrations/005_maintenance_plans.sql)
+- تحلیل مقایسه‌ای خرابی‌ها، توقفات و شاخص غربالگری دارایی‌ها در [مدل قابلیت اطمینان](docs/ASSET-RELIABILITY-MODEL.md).
 - مدل قابلیت اطمینان دارایی، تاریخچه خرابی، توقفات و تعاریف MTBF/MTTR: [docs/ASSET-RELIABILITY-MODEL.md](docs/ASSET-RELIABILITY-MODEL.md)
 - مهاجرت تاریخچه خرابی دارایی‌ها: [database/migrations/004_asset_reliability.sql](database/migrations/004_asset_reliability.sql)
 - مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
