@@ -16,7 +16,17 @@ ALTER TABLE user_role_scopes ALTER COLUMN id SET NOT NULL;
 ALTER TABLE user_role_scopes ALTER COLUMN company_id DROP NOT NULL;
 ALTER TABLE user_role_scopes ALTER COLUMN site_id DROP NOT NULL;
 ALTER TABLE user_role_scopes ADD CONSTRAINT user_role_scopes_pkey PRIMARY KEY(id);
-ALTER TABLE user_role_scopes ADD CONSTRAINT user_role_scopes_site_requires_company CHECK(site_id IS NULL OR company_id IS NOT NULL);
+DO $
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'user_role_scopes_site_requires_company'
+      AND conrelid = 'user_role_scopes'::regclass
+  ) THEN
+    ALTER TABLE user_role_scopes ADD CONSTRAINT user_role_scopes_site_requires_company
+      CHECK(site_id IS NULL OR company_id IS NOT NULL);
+  END IF;
+END $;
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_user_role_global ON user_role_scopes(user_id,role_id) WHERE company_id IS NULL AND site_id IS NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_user_role_company ON user_role_scopes(user_id,role_id,company_id) WHERE company_id IS NOT NULL AND site_id IS NULL;
