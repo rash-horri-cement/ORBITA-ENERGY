@@ -113,6 +113,21 @@ paths:
         '200': { $ref: '#/components/responses/Collection' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /assets/failures:
+    get:
+      summary: Query asset failure and downtime history
+      operationId: listAssetFailures
+      parameters:
+        - { $ref: '#/components/parameters/CompanyId' }
+        - { name: failure_status, in: query, schema: { type: string, enum: [open, contained, repaired, verified, closed] } }
+        - { name: severity, in: query, schema: { type: string, enum: [low, medium, high, critical] } }
+        - { name: asset_id, in: query, schema: { type: string, format: uuid } }
+        - { $ref: '#/components/parameters/Limit' }
+      responses:
+        '200': { $ref: '#/components/responses/Collection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /energy/readings:
     get:
       summary: Query energy readings
