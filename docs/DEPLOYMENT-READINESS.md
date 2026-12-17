@@ -10,7 +10,7 @@
 - [x] API routes are GET-only; no PLC/DCS command endpoint exists.
 - [x] Company and site scopes are enforced in the read API.
 - [x] HTTP-level authorization tests run through FastAPI TestClient.
-- [x] PostgreSQL integration test verifies a site-scoped production query excludes another site.
+- [ ] PostgreSQL integration test verifies a site-scoped production query excludes another site (added to CI; latest corrected run is pending).
 - [x] CI checks that the API database role has SELECT but not INSERT/UPDATE/DELETE on operational tables.
 - [x] OpenAPI YAML is parsed during CI.
 
