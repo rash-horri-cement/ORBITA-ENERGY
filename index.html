@@ -2607,13 +2607,31 @@ const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلا�
 function openReportPrint(reportId,title){
  const source=document.getElementById(reportId);
  if(!source){alert('محتوای گزارش پیدا نشد.');return;}
- const report=source.cloneNode(true);
- report.classList.remove('section','active');
+ const previous=document.getElementById('orbita-report-preview');
+ if(previous)previous.remove();
+ const overlay=document.createElement('div');
+ overlay.id='orbita-report-preview';
+ overlay.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(2,12,24,.92);overflow:auto;padding:14px;direction:rtl;';
+ const toolbar=document.createElement('div');
+ toolbar.style.cssText='position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#06172B;color:#fff;padding:12px;border-radius:10px;margin:0 auto 12px;max-width:1100px;';
+ const heading=document.createElement('strong');heading.textContent=title;
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;';
+ const printButton=document.createElement('button');printButton.type='button';printButton.textContent='چاپ / ذخیره PDF';printButton.style.cssText='border:0;border-radius:8px;padding:11px 16px;background:#E8B63E;color:#06172B;font-weight:bold;';
+ const closeButton=document.createElement('button');closeButton.type='button';closeButton.textContent='بازگشت به سامانه';closeButton.style.cssText='border:1px solid #9aabba;border-radius:8px;padding:11px 16px;background:transparent;color:#fff;';
+ actions.append(printButton,closeButton);toolbar.append(heading,actions);
+ const paper=document.createElement('div');
+ paper.id='orbita-report-paper';
+ paper.style.cssText='background:#fff;color:#17212b;max-width:1100px;min-height:80vh;margin:0 auto;padding:24px;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
+ const report=source.cloneNode(true);report.classList.remove('section','active');
  report.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
- const css='@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#17212b;font-family:Tahoma,Arial,sans-serif;direction:rtl}body{padding:12mm}h1,h2,h3{break-after:avoid;page-break-after:avoid}table{width:100%;border-collapse:collapse;table-layout:fixed}tr,article,.sec-card,.sec-step,.cap-item,svg,img{break-inside:avoid;page-break-inside:avoid}svg,img{max-width:100%;height:auto}.sec-grid,.cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.orbita-export-toolbar{position:sticky;top:0;z-index:999;background:#06172B;color:#fff;padding:12px;margin:-12mm -12mm 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}.orbita-export-toolbar button{border:0;border-radius:8px;padding:12px 18px;background:#E8B63E;color:#06172B;font-weight:bold;font-size:15px}.orbita-export-help{font-size:13px;line-height:1.8}@media print{body{padding:0}.orbita-export-toolbar{display:none!important}.sec-grid,.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
- const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><div class="orbita-export-toolbar"><div><b>'+title+'</b><div class="orbita-export-help">گزارش آماده چاپ است. برای دریافت PDF، این صفحه را در Chrome باز کنید و دکمه چاپ را بزنید.</div></div><button type="button" onclick="window.print()">چاپ / ذخیره PDF</button></div>'+report.outerHTML+'</body></html>';
- try{const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);window.location.href=url;}
- catch(e){alert('مرورگر اجازه ساخت صفحه گزارش را نداد. لطفاً لینک سامانه را مستقیماً در Chrome باز کنید.');}
+ paper.appendChild(report);overlay.append(toolbar,paper);document.body.appendChild(overlay);
+ const printStyle=document.createElement('style');printStyle.id='orbita-report-print-style';
+ printStyle.textContent='@page{size:A4 portrait;margin:12mm}@media print{body>*:not(#orbita-report-preview){display:none!important}#orbita-report-preview{position:static!important;inset:auto!important;overflow:visible!important;background:#fff!important;padding:0!important}#orbita-report-preview>div:first-child{display:none!important}#orbita-report-paper{max-width:none!important;min-height:0!important;margin:0!important;padding:0!important}#orbita-report-paper *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box!important;max-width:100%!important}#orbita-report-paper svg,#orbita-report-paper img{max-width:100%!important;height:auto!important}#orbita-report-paper table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}#orbita-report-paper tr,#orbita-report-paper .sec-card,#orbita-report-paper .sec-step,#orbita-report-paper .cap-item{break-inside:avoid!important;page-break-inside:avoid!important}.sec-grid,.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}';
+ document.head.appendChild(printStyle);
+ const close=()=>{overlay.remove();printStyle.remove();window.removeEventListener('afterprint',close);};
+ closeButton.addEventListener('click',close);
+ printButton.addEventListener('click',()=>{try{window.print();}catch(e){alert('چاپ در این مرورگر پشتیبانی نمی‌شود. گزارش روی صفحه باز است؛ آن را در Chrome باز کنید و دوباره چاپ را بزنید.');}});
+ window.addEventListener('afterprint',close);
 }
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',function(event){
