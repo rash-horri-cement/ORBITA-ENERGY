@@ -307,6 +307,16 @@
 .sablan-history-col small{font-size:8px;color:var(--muted)}
 .sablan-history-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:9px}
 .sablan-history-foot b{color:#17445f}
+
+/* Unit-linked alarms and event history */
+.sablan-event-list{display:grid;gap:9px}
+.sablan-event-row{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fbfdfb}
+.sablan-event-mark{width:8px;height:8px;border-radius:50%;background:#47785b;margin-top:5px}
+.sablan-event-mark.warn{background:#c18b3b}.sablan-event-mark.crit{background:#c65e57}
+.sablan-event-row b{display:block;font-size:10px;line-height:1.8}
+.sablan-event-row small{display:block;color:var(--muted);font-size:9px;line-height:1.8}
+.sablan-event-time{font-size:8px;color:var(--muted);white-space:nowrap}
+@media(max-width:720px){#sablanEventPanels{grid-template-columns:1fr!important}}
 </style>
 <style id="orbita-energy-theme">
 :root{
@@ -813,6 +823,10 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="sablan-history-bars" id="sablanUnitHistoryBars" role="img" aria-label="نمودار روند هفت‌بازه‌ای واحد منتخب"></div>
  <div class="sablan-history-foot"><span>بازه ۱ تا ۷</span><b id="sablanHistoryLatest">آخرین مقدار: —</b><span>بدون اتصال به تجهیزات واقعی</span></div>
 </div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin:0 0 15px" id="sablanEventPanels">
+ <div class="card"><div class="cardhead"><div><h3>هشدارهای واحد منتخب</h3><span class="sub">نمونه رخدادهای مرتبط با واحد</span></div><span class="ov-chip" id="sablanAlarmCount">۰ هشدار</span></div><div id="sablanUnitAlarms" class="sablan-event-list"></div></div>
+ <div class="card"><div class="cardhead"><div><h3>تاریخچه رخدادهای واحد</h3><span class="sub">آخرین رویدادهای ثبت‌شده در سناریوی نمونه</span></div><span class="ov-chip">EVENTS</span></div><div id="sablanUnitEvents" class="sablan-event-list"></div></div>
+</div>
 <div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
   <svg viewBox="0 0 460 150" role="img" aria-label="نمودار نمونه تولید هفت روزه"><g class="sab-grid"><path d="M32 20H445M32 55H445M32 90H445M32 125H445"/></g><path class="sab-area" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43V125H32Z"/><path class="sab-line" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43"/><g class="sab-dots"><circle cx="32" cy="91" r="4"/><circle cx="98" cy="72" r="4"/><circle cx="164" cy="80" r="4"/><circle cx="230" cy="48" r="4"/><circle cx="296" cy="60" r="4"/><circle cx="362" cy="34" r="4"/><circle cx="428" cy="43" r="4"/></g><g class="sab-value-labels"><text x="32" y="79">۲۳۸۰</text><text x="98" y="60">۲۴۲۰</text><text x="164" y="68">۲۴۰۵</text><text x="230" y="36">۲۴۶۰</text><text x="296" y="48">۲۴۳۵</text><text x="362" y="22">۲۴۹۰</text><text x="428" y="31">۲۴۸۰</text></g><g class="sab-axis"><text x="32" y="144">۱</text><text x="98" y="144">۲</text><text x="164" y="144">۳</text><text x="230" y="144">۴</text><text x="296" y="144">۵</text><text x="362" y="144">۶</text><text x="428" y="144">۷</text></g></svg>
@@ -1242,11 +1256,27 @@ updateCompanyComparison('plan');
   if(historyCaption)historyCaption.textContent=h.label+' · ۷ بازه نمونه · شبیه‌سازی‌شده';
   if(historyLatest)historyLatest.textContent='آخرین مقدار: '+String(h.values[h.values.length-1]).replace('.', '٫');
  }
+ const unitEvents=[
+  {alarms:[],events:[['ثبت دریافت خوراک در محدوده نمونه','۱۴:۲۰','normal'],['تأیید کیفیت سیگنال اندازه‌گیری','۱۳:۵۵','normal']]},
+  {alarms:[],events:[['بازبینی دوره‌ای وضعیت بستر','۱۳:۴۰','normal'],['ثبت افت فشار در محدوده نمونه','۱۲:۱۵','normal']]},
+  {alarms:[],events:[['ثبت روند دمای فرایند','۱۴:۰۵','normal'],['تطبیق نسبت بخار به کربن با برنامه نمونه','۱۱:۳۰','normal']]},
+  {alarms:[['ارتعاش کمپرسور بالاتر از آستانه نمایشی','اولویت متوسط','warn']],events:[['افزایش تدریجی ارتعاش در روند نمونه','۱۴:۱۲','warn'],['ثبت دمای یاتاقان در محدوده پایش','۱۳:۴۸','normal'],['بازبینی وضعیت تجهیز در سناریوی نمایشی','۱۲:۳۰','normal']]},
+  {alarms:[],events:[['ثبت دمای راکتور در محدوده نمونه','۱۴:۱۰','normal'],['ثبت فشار راکتور','۱۲:50','normal']]},
+  {alarms:[],events:[['ثبت شاخص خلوص محصول','۱۴:۰۰','normal'],['ثبت دمای بالاسری و ته‌برج','۱۲:۲۵','normal']]},
+  {alarms:[['سطح مخزن A نزدیک آستانه پایش نمایشی','اولویت عادی','warn']],events:[['ثبت سطح مخزن A','۱۴:۱۵','warn'],['ثبت برنامه بارگیری روزانه','۱۳:۲۰','normal']]}
+ ];
+ const alarmBox=document.getElementById('sablanUnitAlarms'),eventBox=document.getElementById('sablanUnitEvents'),alarmCount=document.getElementById('sablanAlarmCount');
+ function renderUnitEvents(i){
+  const d=unitEvents[i];if(!d)return;
+  if(alarmCount)alarmCount.textContent=d.alarms.length+' هشدار';
+  if(alarmBox)alarmBox.innerHTML=d.alarms.length?d.alarms.map(x=>'<div class="sablan-event-row"><i class="sablan-event-mark '+x[2]+'"></i><div><b>'+x[0]+'</b><small>'+x[1]+' · صرفاً نمونه</small></div><span class="tag warn">باز</span></div>').join(''):'<div class="emptyhint">برای این واحد در سناریوی نمونه هشدار فعالی ثبت نشده است.</div>';
+  if(eventBox)eventBox.innerHTML=d.events.map(x=>'<div class="sablan-event-row"><i class="sablan-event-mark '+x[2]+'"></i><div><b>'+x[0]+'</b><small>ثبت‌شده در تاریخچه نمایشی</small></div><span class="sablan-event-time">'+x[1]+'</span></div>').join('');
+ }
  const nodes=[...document.querySelectorAll('#sablan .process-node')];
  const title=document.getElementById('sablanUnitTitle'),desc=document.getElementById('sablanUnitDescription'),status=document.getElementById('sablanUnitStatus'),grid=document.getElementById('sablanInstrumentGrid');
  if(!nodes.length||!title||!grid)return;
  nodes.forEach((node,i)=>{node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label','نمایش جزئیات '+units[i].name);node.addEventListener('click',()=>select(i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});});
- function select(i){const u=units[i];renderUnitHistory(i);nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
+ function select(i){const u=units[i];renderUnitHistory(i);renderUnitEvents(i);nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
  select(0);
 })();
 </script></body></html>
