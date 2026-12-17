@@ -636,6 +636,14 @@
 #qmslims .form-grid button{grid-column:1/-1}
 @media(max-width:700px){#qmslims .form-grid{grid-template-columns:1fr}}
 
+
+/* ORBITA ENERGY & CARBON */
+#carboncenter .ec-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,#26364a);font-size:12px}
+#carboncenter .ec-track{height:9px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 12px}
+#carboncenter .ec-track span{display:block;height:100%;background:var(--accent,#e9b64f)}
+#carboncenter .ec-muted{opacity:.7;font-size:11px}
+#carboncenter .toolbar select{padding:9px;border-radius:8px;border:1px solid var(--line,#26364a);background:var(--panel,#101d2d);color:inherit}
+
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -1003,6 +1011,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
+<button data-page="carboncenter"><span class="ico">♻</span>انرژی و کربن</button>
 <button data-page="qmslims"><span class="ico">⚗</span>کیفیت و آزمایشگاه (QMS/LIMS)</button>
 <button data-page="suppliers"><span class="ico">♧</span>مدیریت تأمین‌کنندگان</button>
 <button data-page="legalcontracts"><span class="ico">§</span>مدیریت قراردادها و تعهدات حقوقی</button>
@@ -1993,6 +2002,28 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </tbody></table></div>
  <div class="oar-log" id="oarLog" aria-live="polite">نمایش ۷ دارایی نمونه از فهرست شبیه‌سازی‌شده. دکمه ایجاد دستورکار فقط یک رویداد نمایشی در همین صفحه ثبت می‌کند و به CMMS متصل نیست.</div>
 </div></section>
+
+<section class="section" id="carboncenter">
+ <div class="pagehead"><div><h1>مرکز هوشمندی انرژی و کربن</h1><p>پایش حامل‌های انرژی، شدت مصرف، انتشار گازهای گلخانه‌ای و عملکرد شرکت‌های هلدینگ</p></div><div class="date">Energy & Carbon Intelligence · نسخه نمایشی</div></div>
+ <div class="alert" style="margin-bottom:14px">تمام اعداد مصرف، ضرایب انتشار، هزینه‌ها و روندها ساختگی و نمایشی‌اند. این صفحه به کنتورها، سامانه مدیریت انرژی، صورتحساب‌ها یا منابع رسمی انتشار متصل نیست و گزارش انتشار معتبر یا قابل ارائه برای انطباق قانونی تولید نمی‌کند.</div>
+ <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+  <select id="ecCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option><option>تجارت بین‌الملل سکو</option></select>
+  <select id="ecCarrier"><option value="all">همه حامل‌ها</option><option value="برق">برق</option><option value="گاز طبیعی">گاز طبیعی</option><option value="بخار">بخار</option><option value="سوخت مایع">سوخت مایع</option></select>
+  <select id="ecPeriod"><option value="month">ماهانه</option><option value="quarter">فصلی</option><option value="year">سالانه</option></select>
+ </div>
+ <div class="kpi-grid" id="ecKpis"></div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>ترکیب مصرف حامل‌های انرژی</h3><div id="ecMix"></div></div>
+  <div class="card"><h3>شدت انرژی و انتشار</h3><div id="ecIntensity"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="card-head"><h3>مقایسه عملکرد شرکت‌ها</h3><button class="btn" id="ecExport">خروجی CSV</button></div><div class="table-wrap"><table><thead><tr><th>شرکت</th><th>مصرف برق (MWh)</th><th>گاز (هزار Nm³)</th><th>بخار (تن)</th><th>مصرف کل (GJ)</th><th>شدت انرژی (GJ/تن)</th><th>انتشار نمایشی (tCO₂e)</th><th>انحراف از هدف</th></tr></thead><tbody id="ecRows"></tbody></table></div></div>
+ <div class="grid-2" style="margin-top:14px">
+  <div class="card"><h3>روند مصرف و انتشار</h3><div id="ecTrend"></div></div>
+  <div class="card"><h3>فرصت‌های بهبود و هشدارها</h3><div id="ecActions"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>روش‌شناسی و حاکمیت داده کربن</h3><ul><li>تعریف مرز سازمانی و عملیاتی و تفکیک Scope 1، Scope 2 و در صورت نیاز Scope 3</li><li>ثبت مصرف واقعی هر حامل همراه با واحد، دوره، کنتور و کیفیت داده</li><li>استفاده از ضرایب انتشار مصوب و متناسب با کشور، سال و منبع انرژی</li><li>ثبت نسخه ضریب، منبع، تاریخ اعتبار و روش محاسبه برای قابلیت ممیزی</li><li>تفکیک داده اندازه‌گیری‌شده، صورتحسابی، برآوردی و مفقود</li><li>نرمال‌سازی شدت انرژی بر اساس تولید قابل‌مقایسه، ساعات کار و ترکیب محصول</li></ul><p class="muted">تجارت بین‌الملل سکو به‌عنوان شرکت بازرگانی در شاخص‌های شدت انرژی تولیدی کارخانه‌ها وارد نمی‌شود؛ انتشار زنجیره ارزش آن در صورت تعریف مرز و داده معتبر، جداگانه محاسبه خواهد شد.</p></div>
+</section>
+
 <section class="section" id="energy"><div class="pagehead"><div><h1>انرژی و بهره‌وری</h1><p>کنترل مصرف ویژه، شدت انرژی و انحراف از خط مبنا</p></div></div><div class="grid kpis"><div class="card"><div class="kpi-top">مصرف انرژی ماه</div><div class="value">۳۸.۴ <span class="unit">GWh</span></div></div><div class="card"><div class="kpi-top">انحراف از خط مبنا</div><div class="value">۲.۴٪</div><div class="trend down">نیازمند بررسی</div></div><div class="card"><div class="kpi-top">مصرف ویژه انرژی</div><div class="value">۰.۷۲</div><div class="unit">شاخص نمونه</div></div><div class="card"><div class="kpi-top">پوشش داده کنتورها</div><div class="value">۸۸٪</div></div></div><div class="energy-visual-suite">
 <div class="card energy-visual-card"><div class="cardhead"><div><h3>ترکیب حامل‌های انرژی</h3><span class="sub">سهم از مصرف کل · درصد</span></div><span class="ov-chip">ENERGY MIX</span></div><div class="energy-mix-layout"><div class="energy-donut"><div><b>۱۰۰٪</b><small>کل مصرف</small></div></div><div class="energy-legend"><span><i class="e-gas"></i>گاز طبیعی <b>۵۲٪</b></span><span><i class="e-power"></i>برق <b>۲۸٪</b></span><span><i class="e-steam"></i>بخار <b>۱۴٪</b></span><span><i class="e-other"></i>آب و سایر <b>۶٪</b></span></div></div><div class="energy-foot"><span>مصرف ماهانه کل</span><b>۳۸.۴ GWh</b></div></div>
 <div class="card energy-visual-card"><div class="cardhead"><div><h3>مصرف ویژه در برابر خط مبنا</h3><span class="sub">مقدار واقعی و مرجع · واحدهای مصوب سایت</span></div><span class="ov-chip">BASELINE</span></div><div class="energy-compare"><div class="energy-compare-row"><span>برق ویژه</span><div><i><u style="width:100%"></u></i><i class="baseline"><u style="width:97.7%"></u></i></div><b>۱۲۸ / ۱۲۵</b></div><div class="energy-compare-row"><span>گاز ویژه</span><div><i><u style="width:98.3%"></u></i><i class="baseline"><u style="width:100%"></u></i></div><b>۸۶۰ / ۸۷۵</b></div><div class="energy-compare-row"><span>بخار ویژه</span><div><i><u style="width:100%"></u></i><i class="baseline"><u style="width:96.8%"></u></i></div><b>۱.۲۴ / ۱.۲۰</b></div><div class="energy-compare-row"><span>آب صنعتی</span><div><i><u style="width:95%"></u></i><i class="baseline"><u style="width:100%"></u></i></div><b>۰.۳۸ / ۰.۴۰</b></div></div><div class="energy-legend-inline"><span><i></i>واقعی</span><span><i></i>خط مبنا</span></div></div>
@@ -2077,7 +2108,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="monitor-footnote">این دیوار مانیتورینگ در وضعیت فعلی یک نمای آزمایشی با داده‌های ساختگی است. ساعت نمایشگر تنها ساعت محلی مرورگر را نشان می‌دهد؛ اتصال زنده، تاریخچه روند و اعلان خودکار پس از اتصال امن و فقط‌خواندنی به منابع داده معتبر فعال خواهد شد.</div></section>
 </div></main></div>
 <script>
-const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
+const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
@@ -2827,6 +2858,43 @@ render();
  $('qlNcrList').addEventListener('click',e=>{const b=e.target.closest('[data-ncr]');if(!b)return;const x=ncr[Number(b.dataset.ncr)];x.state=x.state==='در دست بررسی'?'اقدام در حال اجرا':x.state==='اقدام در حال اجرا'?'نیازمند اثربخشی':'در دست بررسی';render();});
  $('qlExport').addEventListener('click',()=>{const cols=['id','company','product','batch','test','result','unit','limit','state','date'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+String(x[k]).replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-qmslims-demo.csv';a.click();URL.revokeObjectURL(a.href);});
  $('qlPrint').addEventListener('click',()=>window.print()); render();
+})();
+
+
+/* ORBITA ENERGY & CARBON demo */
+(()=>{
+ const root=document.getElementById('carboncenter');if(!root)return;
+ const data=[
+ {company:'پتروشیمی سبلان',power:18400,gas:8200,steam:12400,fuel:310,output:26500,base:1.04},
+ {company:'سیراف انرژی',power:13200,gas:6900,steam:8100,fuel:240,output:19800,base:1.02},
+ {company:'شیمیایی لاوان',power:9700,gas:4100,steam:6200,fuel:190,output:14300,base:1.06},
+ {company:'قطب پتروشیمی سپهر لاوان',power:7600,gas:3500,steam:4700,fuel:160,output:11200,base:1.01},
+ {company:'تجارت بین‌الملل سکو',power:0,gas:0,steam:0,fuel:0,output:0,base:1}
+ ];
+ const $=id=>document.getElementById(id);
+ const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+ const filtered=()=>data.filter(x=> $('ecCompany').value==='all'||x.company===$('ecCompany').value);
+ function render(){
+  const rows=filtered(),period={month:1,quarter:3,year:12}[$('ecPeriod').value],carrier=$('ecCarrier').value;
+  const sum=k=>rows.reduce((a,x)=>a+x[k],0)*period;
+  const power=sum('power'),gas=sum('gas'),steam=sum('steam'),fuel=sum('fuel');
+  const gj=power*3.6+gas*0.038+steam*2.75+fuel*38;
+  const co2=power*0.42+gas*1.9+fuel*2.7;
+  const plantOutput=rows.reduce((a,x)=>a+x.output,0)*period;
+  const selectedTotal=carrier==='برق'?power*3.6:carrier==='گاز طبیعی'?gas*.038:carrier==='بخار'?steam*2.75:carrier==='سوخت مایع'?fuel*38:gj;
+  const selectedName=carrier==='all'?'کل حامل‌ها':carrier;
+  $('ecKpis').innerHTML=[['مصرف انرژی دوره',fmt(selectedTotal/1000)+' GJ'],['انتشار نمایشی',fmt(co2/1000)+' tCO₂e'],['شدت انرژی نمونه',plantOutput?fmt(gj/plantOutput)+' GJ/تن':'—'],['پوشش داده نمایشی','۸۶٪']].map(([a,b])=>'<div class="kpi"><div class="muted">'+a+'</div><strong>'+b+'</strong><small>'+selectedName+' · داده شبیه‌سازی‌شده</small></div>').join('');
+  const mix=[['برق',power*3.6],['گاز طبیعی',gas*.038],['بخار',steam*2.75],['سوخت مایع',fuel*38]],mixTotal=mix.reduce((a,x)=>a+x[1],0)||1;
+  $('ecMix').innerHTML=mix.map(([n,v])=>'<div class="ec-line"><span>'+n+'</span><b>'+fmt(v/1000)+' هزار GJ</b></div><div class="ec-track"><span style="width:'+(v/mixTotal*100)+'%"></span></div>').join('');
+  $('ecIntensity').innerHTML='<div class="ec-line"><span>انتشار Scope 1 نمایشی</span><b>'+fmt((gas*1.9+fuel*2.7)/1000)+' tCO₂e</b></div><div class="ec-line"><span>انتشار Scope 2 نمایشی</span><b>'+fmt(power*.42/1000)+' tCO₂e</b></div><div class="ec-line"><span>شدت انتشار</span><b>'+ (plantOutput?fmt(co2/plantOutput):'—')+' tCO₂e/تن</b></div><div class="ec-line"><span>ضریب انتشار</span><b>فرضی و غیرقابل استناد</b></div>';
+  $('ecRows').innerHTML=rows.map(x=>{const xgj=(x.power*3.6+x.gas*.038+x.steam*2.75+x.fuel*38)*period;const xc=(x.power*.42+x.gas*1.9+x.fuel*2.7)*period;const intensity=x.output?xgj/(x.output*period):null;return '<tr><td>'+x.company+'</td><td>'+fmt(x.power*period)+'</td><td>'+fmt(x.gas*period)+'</td><td>'+fmt(x.steam*period)+'</td><td>'+fmt(xgj)+'</td><td>'+(intensity===null?'—':fmt(intensity))+'</td><td>'+fmt(xc)+'</td><td>'+(x.output?((x.base-1)*100).toFixed(1)+'٪':'—')+'</td></tr>'}).join('');
+  const trend=[['دوره قبل',.92],['ابتدای دوره',.97],['میانه دوره',1.03],['دوره جاری',1.0]];
+  $('ecTrend').innerHTML=trend.map(([n,v])=>'<div class="ec-line"><span>'+n+'</span><b>'+fmt(gj*v/1000)+' هزار GJ</b></div><div class="ec-track"><span style="width:'+(v/1.1*100)+'%"></span></div>').join('');
+  $('ecActions').innerHTML=[['مصرف ویژه برق','بازبینی بارهای پایه و ساعات اوج'],['تلفات بخار','ممیزی تله‌بخار و عایق‌کاری'],['احتراق و سوخت','بازبینی راندمان بویلر و مشعل'],['کیفیت داده کنتورها','تطبیق قرائت، صورتحساب و کالیبراسیون']].map(([a,b])=>'<div class="ec-line"><span><b>'+a+'</b><br><span class="ec-muted">'+b+'</span></span><span class="ec-muted">پیشنهاد بررسی</span></div>').join('');
+ }
+ ['ecCompany','ecCarrier','ecPeriod'].forEach(id=>$(id).addEventListener('change',render));
+ $('ecExport').addEventListener('click',()=>{const cols=['company','power','gas','steam','fuel','output'];const csv=[cols.join(','),...filtered().map(x=>cols.map(k=>'"'+x[k]+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-energy-carbon-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+ render();
 })();
 
 </script>
