@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from typing import Any
+from uuid import UUID
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -33,10 +34,14 @@ def readiness() -> dict[str, str]:
         raise HTTPException(status_code=503, detail="Database unavailable") from exc
 
 def _authorized_company_ids(principal: dict[str, Any]) -> list[str]:
-    company_ids = principal.get("company_ids")
-    if not isinstance(company_ids, list) or not company_ids:
+    raw_ids = principal.get("company_ids")
+    if not isinstance(raw_ids, list) or not raw_ids:
         raise HTTPException(status_code=403, detail="Company-scoped token is required")
-    return company_ids
+    try:
+        # Canonicalize UUIDs before passing them to PostgreSQL.
+        return [str(UUID(value)) for value in raw_ids if isinstance(value, str)]
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=403, detail="Invalid company scope claim") from exc
 
 def _collection(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
@@ -45,7 +50,8 @@ def _collection(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "request_id": "generated-by-api-gateway",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "next_cursor": None,
-            "data_status": "validated",
+            # The starter has no approved live source integration. Never imply live validation.
+            "data_status": "simulated",
             "source_systems": ["orbita-postgresql"],
         },
     }
@@ -73,6 +79,11 @@ def sites(
     limit: int = Query(50, ge=1, le=500),
 ):
     company_ids = _authorized_company_ids(principal)
+    if company_id:
+        try:
+            company_id = str(UUID(company_id))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid company_id") from exc
     if company_id and company_id not in company_ids:
         raise HTTPException(status_code=403, detail="Company outside caller scope")
     if company_id:
@@ -94,6 +105,10 @@ def production_records(
     limit: int = Query(50, ge=1, le=500),
 ):
     allowed = _authorized_company_ids(principal)
+    try:
+        company_id = str(UUID(company_id))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid company_id") from exc
     if company_id not in allowed:
         raise HTTPException(status_code=403, detail="Company outside caller scope")
     return _collection(_query(
