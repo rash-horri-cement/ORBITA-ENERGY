@@ -20,7 +20,7 @@ This is a secured-read-only API starter, not a production deployment. GitHub Pag
 - Alerts and KPIs: `GET /api/v1/alerts`, `GET /api/v1/kpis/observations`
 - Workforce: `GET /api/v1/workforce/summary` (aggregate counts only)
 
-All collection endpoints enforce both the OIDC token scope and database-backed role permission. The API resolves the caller by the exact `iss` + `sub` identity pair, checks that the account is active, then resolves permitted companies/sites through `user_role_scopes` and `role_permissions`. It fails closed if the identity is not provisioned or the authorization database is unavailable. A token-supplied `company_ids` claim is not treated as an authorization source.
+All collection endpoints enforce both the OIDC token scope and database-backed role permission. The API resolves the caller by the exact `iss` + `sub` identity pair and checks that the account is active. Company-wide assignments are enforced in the current API. Site-only assignments are recorded in the schema but deliberately denied by the current endpoint guard until every query has an explicit site filter; this is fail-closed behavior, not a missing permission workaround. A token-supplied `company_ids` claim is never treated as an authorization source.
 
 ## Role catalog
 - `holding_admin`: holding-wide read access when explicitly assigned a global scope.
