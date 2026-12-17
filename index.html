@@ -2661,13 +2661,14 @@ async function exportCapabilitiesPDF(){
   clone.style.setProperty('visibility','visible','important');
   clone.querySelectorAll('.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
   if(clone.innerText.trim().length<500)throw new Error('Capabilities report content is missing');
-  clone.style.cssText='display:block!important;position:fixed;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:34px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
+  clone.style.cssText='display:block!important;position:absolute;left:0;top:0;z-index:99999;width:1100px;max-width:none;padding:34px;visibility:visible;opacity:1;pointer-events:none;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;';
   clone.querySelectorAll('.cap-group,.cap-item').forEach(el=>{el.style.breakInside='avoid';el.style.pageBreakInside='avoid';});
   clone.querySelectorAll('h1,h2,h3,p,span,b').forEach(el=>el.style.color='#17212b');
   clone.querySelectorAll('.cap-item').forEach(el=>{el.style.background='#f5f7f8';el.style.border='1px solid #dce3e8';el.style.borderRadius='8px';el.style.padding='12px';});
   clone.querySelectorAll('.cap-number').forEach(el=>el.style.color='#a66b12');
   clone.querySelectorAll('.cap-notice').forEach(el=>{el.style.background='#fff7e8';el.style.color='#513b19';el.style.padding='14px';});
   document.body.appendChild(clone);
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const blob=await html2pdf().set({margin:[8,8,10,8],image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff',logging:false,windowWidth:1160},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.cap-item']}}).from(clone).outputPdf('blob');
   offerPdfDownload(blob,'ORBITA-ENERGY-Capabilities-1405.pdf',button);
  }catch(error){console.error(error);alert('ساخت PDF انجام نشد. اتصال اینترنت را بررسی کن و داشبورد را در Chrome باز کن.');}
