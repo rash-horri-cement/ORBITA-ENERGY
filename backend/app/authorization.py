@@ -12,32 +12,35 @@ def normalize_company_ids(values: Any) -> list[str]:
         raise ValueError("Company scope values must be strings")
     return [str(UUID(value)) for value in values]
 
-def authorized_company_ids(principal: dict[str, Any], permission: str) -> list[str]:
+def authorized_access(principal: dict[str, Any], permission: str) -> dict[str, list[str]]:
     subject = principal.get("sub")
     issuer = principal.get("iss")
     if not isinstance(subject, str) or not subject or issuer != get_settings().oidc_issuer:
         raise HTTPException(status_code=403, detail="Authenticated identity is not provisioned")
     sql = text("""
-        SELECT DISTINCT c.id::text AS company_id
-        FROM companies c
-        JOIN user_role_scopes urs
-          ON (urs.company_id = c.id OR (urs.company_id IS NULL AND urs.site_id IS NULL)
-              OR urs.site_id IN (SELECT s2.id FROM sites s2 WHERE s2.company_id = c.id))
-        JOIN app_users u ON u.id = urs.user_id AND u.is_active = TRUE
+        SELECT DISTINCT c.id::text AS company_id, s.id::text AS site_id,
+               (urs.site_id IS NULL) AS company_wide
+        FROM app_users u
+        JOIN user_role_scopes urs ON urs.user_id = u.id
         JOIN roles r ON r.id = urs.role_id
         JOIN role_permissions rp ON rp.role_id = r.id AND rp.permission_code = :permission
-        WHERE u.identity_provider = :issuer AND u.subject_id = :subject
-          AND c.is_active = TRUE
+        JOIN companies c ON c.is_active = TRUE
+          AND (urs.company_id = c.id OR (urs.company_id IS NULL AND urs.site_id IS NULL))
+        LEFT JOIN sites s ON s.company_id = c.id AND s.is_active = TRUE
+          AND (urs.site_id IS NULL OR s.id = urs.site_id)
+        WHERE u.identity_provider = :issuer AND u.subject_id = :subject AND u.is_active = TRUE
+          AND (urs.site_id IS NULL OR (urs.company_id = c.id AND urs.site_id = s.id))
     """)
     try:
         with get_engine().connect() as connection:
             rows = connection.execute(sql, {
                 "issuer": issuer, "subject": subject, "permission": permission
             }).mappings().all()
-        ids = [row["company_id"] for row in rows]
+        company_ids = sorted({row["company_id"] for row in rows})
+        site_ids = sorted({row["site_id"] for row in rows if row["site_id"]})
+        company_wide_ids = sorted({row["company_id"] for row in rows if row["company_wide"]})
     except Exception as exc:
-        # Fail closed: never fall back to token-provided company lists.
         raise HTTPException(status_code=503, detail="Authorization service unavailable") from exc
-    if not ids:
+    if not company_ids:
         raise HTTPException(status_code=403, detail="No database role or company/site assignment grants this permission")
-    return ids
+    return {"company_ids": company_ids, "site_ids": site_ids, "company_wide_ids": company_wide_ids}
