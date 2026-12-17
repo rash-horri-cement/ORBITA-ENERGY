@@ -2673,7 +2673,22 @@ function openReportPrint(reportId,title){
  });
  window.addEventListener('afterprint',close);
 }
-function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(id){
+ const target=document.getElementById(id);
+ if(!target||!target.classList.contains('section'))return;
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ document.getElementById('crumb').textContent=labels[id]||labels.overview;
+ document.getElementById('sidebar').classList.remove('open');
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+// Restore the last selected section after refresh or when opening a copied URL.
+(function(){
+ const requested=decodeURIComponent(location.hash.replace(/^#/,'')); 
+ const initial=requested&&document.getElementById(requested)&&document.getElementById(requested).classList.contains('section')?requested:'overview';
+ showPage(initial);
+})();
 document.addEventListener('click',function(event){
  const nav=event.target.closest('.nav button[data-page]');
  if(nav){const id=nav.dataset.page;if(document.getElementById(id)){event.preventDefault();event.stopImmediatePropagation();showPage(id);}return;}
