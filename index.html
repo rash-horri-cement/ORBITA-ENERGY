@@ -3871,4 +3871,71 @@ $('wcCsv').addEventListener('click',()=>{const cols=['code','company','stream','
 $('wcPrint').addEventListener('click',()=>window.print());render();
 })();
 </script>
-\n</body></html>
+\n<script id="orbita-reliability-fixes">
+(function(){
+ const routeMap=[
+  ['.kpis .card','production','all'],
+  ['.ov-process-card','production'],['.ov-trend-card','production'],['.ov-energy-card','energy'],
+  ['.ov-project-card','projects'],['.ov-logistics-card','commerce'],
+  ['#overview .cols .card:first-child','production'],['#overview .cols .card:last-child','companies'],
+  ['#overview .statusgrid','companies'],['#overview .exec-compare','companies'],
+  ['#overview #orbita-production-operations-command','operationalintelligence']
+ ];
+ function bindOverviewCards(){
+  routeMap.forEach(([selector,page,mode])=>{
+   document.querySelectorAll('#overview '+selector).forEach(el=>{
+    if(el.dataset.orbitaNavBound)return;
+    el.dataset.orbitaNavBound='1';el.dataset.orbitaTarget=page;
+    el.setAttribute('role','link');el.setAttribute('tabindex','0');
+    el.setAttribute('aria-label',(el.querySelector('h3')?.innerText||'نمایش جزئیات')+'؛ ورود به '+(document.querySelector('.nav button[data-page="'+page+'"]')?.innerText||'صفحه جزئیات'));
+   });
+  });
+ }
+ document.addEventListener('click',function(e){
+  const nav=e.target.closest('.nav button[data-page]');
+  if(nav){const id=nav.dataset.page;if(document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id);}return;}
+  const card=e.target.closest('#overview [data-orbita-target]');
+  if(card&&!e.target.closest('button,a,select,input,textarea,label')){
+   e.preventDefault();showPage(card.dataset.orbitaTarget);
+  }
+ },true);
+ document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('#overview [data-orbita-target]')){e.preventDefault();showPage(e.target.dataset.orbitaTarget);}
+ });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindOverviewCards);else bindOverviewCards();
+})();
+function exportSectionPDF(sectionId){
+ const section=document.getElementById(sectionId);
+ if(!section){alert('محتوای گزارش پیدا نشد.');return;}
+ const title=sectionId==='security'?'گزارش چارچوب امنیت ORBITA ENERGY':'فهرست قابلیت‌ها و امکانات ORBITA ENERGY';
+ const clone=section.cloneNode(true);
+ clone.classList.remove('section','active');
+ clone.style.cssText='display:block!important;visibility:visible!important;position:static!important;width:100%!important;max-width:none!important;background:#fff!important;color:#17212b!important;direction:rtl!important;';
+ clone.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(x=>x.remove());
+ const styles=[...document.querySelectorAll('style')].map(x=>x.outerHTML).join('\n');
+ const doc='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+styles+'<style>@page{size:A4 portrait;margin:12mm}html,body{background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}body{margin:0!important;padding:0!important}.section{display:block!important}.security-page,.capabilities-page{display:block!important;visibility:visible!important;color:#17212b!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}button{display:none!important}a{color:inherit;text-decoration:none}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+clone.outerHTML+'</body></html>';
+ let win=null;
+ try{win=window.open('','_blank');}catch(e){}
+ if(win){
+  try{win.document.open();win.document.write(doc);win.document.close();win.onload=function(){setTimeout(function(){win.focus();win.print();},700);};setTimeout(function(){try{if(!win.closed){win.focus();win.print();}}catch(e){}},1800);return;}catch(e){try{win.close();}catch(x){}}
+ }
+ const frame=document.createElement('iframe');
+ frame.setAttribute('title','چاپ و ذخیره گزارش PDF');
+ frame.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:.01;z-index:2147483647';
+ document.body.appendChild(frame);
+ frame.onload=function(){setTimeout(function(){try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){alert('مرورگر اجازه چاپ خودکار نداد. صفحه را در Chrome باز کن و از منوی مرورگر گزینه Print / Save as PDF را بزن.');}},700);};
+ frame.srcdoc=doc;
+ setTimeout(function(){setTimeout(()=>frame.remove(),60000);},1000);
+}
+window.exportSecurityPDF=function(){exportSectionPDF('security');};
+window.exportCapabilitiesPDF=function(){exportSectionPDF('capabilities');};
+</script>
+<style id="orbita-final-reliability-css">
+@keyframes orbitaHeartbeatFinal{0%,100%{opacity:1;filter:brightness(1) drop-shadow(0 0 1px #35b86b)}50%{opacity:.28;filter:brightness(1.7) drop-shadow(0 0 7px #35e17c)}}
+.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot,.plant .trend:not(.down),.status-indicator:not(.warn):not(.off),.led.green,.lamp.green,.indicator.green,.state-dot.green{animation:orbitaHeartbeatFinal .95s ease-in-out infinite!important}
+#overview [data-orbita-target]{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+#overview [data-orbita-target]:hover{transform:translateY(-2px);box-shadow:0 10px 24px #073b6320}
+#overview [data-orbita-target]:focus-visible,.nav button:focus-visible{outline:3px solid #e8b63e!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot,.status-indicator:not(.warn):not(.off),.led.green,.lamp.green,.indicator.green,.state-dot.green{animation:orbitaHeartbeatFinal 2.4s steps(2,end) infinite!important}}
+</style>
+</body></html>
