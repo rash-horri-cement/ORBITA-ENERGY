@@ -297,7 +297,17 @@
 .export-bars>div{justify-content:flex-end}
 .export-bars b{flex:0 0 auto}
 .export-bars small{white-space:nowrap}
-.sab-value-labels text,.ov-value-labels text{font-size:9px;font-weight:800;fill:#244b64;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.gantt-row>strong{display:grid;gap:2px}.gantt-row>strong small{font-size:7px;font-weight:500;color:#8999a3;white-space:nowrap}.gantt-row>strong.risk-text small{color:#b88a27}</style>
+.sab-value-labels text,.ov-value-labels text{font-size:9px;font-weight:800;fill:#244b64;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.gantt-row>strong{display:grid;gap:2px}.gantt-row>strong small{font-size:7px;font-weight:500;color:#8999a3;white-space:nowrap}.gantt-row>strong.risk-text small{color:#b88a27}
+/* Selected process unit history */
+.sablan-unit-history{background:linear-gradient(145deg,#fff,#f7faf8)}
+.sablan-history-bars{height:142px;display:flex;align-items:end;gap:clamp(7px,2vw,18px);padding:12px 8px 0;border-bottom:1px solid var(--line)}
+.sablan-history-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}
+.sablan-history-col b{font-size:9px;color:#17445f;font-variant-numeric:tabular-nums}
+.sablan-history-col i{display:block;width:min(34px,75%);min-height:5px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#e8b63e,#1686b2);transition:height .25s}
+.sablan-history-col small{font-size:8px;color:var(--muted)}
+.sablan-history-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:9px}
+.sablan-history-foot b{color:#17445f}
+</style>
 <style id="orbita-energy-theme">
 :root{
  --bg:#f3f7fa;--surface:#ffffff;--ink:#16364b;--muted:#6d8493;--line:#d9e6ed;
@@ -798,6 +808,11 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  <div class="sablan-detail-note">مقادیر این پنل فرضی‌اند؛ هیچ اتصال یا فرمانی به تجهیزات واقعی وجود ندارد.</div>
 </div>
 </div>
+<div class="card sablan-unit-history" style="margin:0 0 15px">
+ <div class="cardhead"><div><h3>روند هفت‌بازه‌ای واحد منتخب</h3><span class="sub" id="sablanHistoryCaption">شاخص نمونه · شبیه‌سازی‌شده</span></div><span class="ov-chip">TREND</span></div>
+ <div class="sablan-history-bars" id="sablanUnitHistoryBars" role="img" aria-label="نمودار روند هفت‌بازه‌ای واحد منتخب"></div>
+ <div class="sablan-history-foot"><span>بازه ۱ تا ۷</span><b id="sablanHistoryLatest">آخرین مقدار: —</b><span>بدون اتصال به تجهیزات واقعی</span></div>
+</div>
 <div class="sablan-analytics">
  <div class="card sablan-chart-card"><div class="cardhead"><div><h3>روند تولید متانول</h3><span class="sub">نمونه ۷ روز اخیر · تن در روز</span></div><span class="ov-chip">۷D</span></div>
   <svg viewBox="0 0 460 150" role="img" aria-label="نمودار نمونه تولید هفت روزه"><g class="sab-grid"><path d="M32 20H445M32 55H445M32 90H445M32 125H445"/></g><path class="sab-area" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43V125H32Z"/><path class="sab-line" d="M32 91L98 72L164 80L230 48L296 60L362 34L428 43"/><g class="sab-dots"><circle cx="32" cy="91" r="4"/><circle cx="98" cy="72" r="4"/><circle cx="164" cy="80" r="4"/><circle cx="230" cy="48" r="4"/><circle cx="296" cy="60" r="4"/><circle cx="362" cy="34" r="4"/><circle cx="428" cy="43" r="4"/></g><g class="sab-value-labels"><text x="32" y="79">۲۳۸۰</text><text x="98" y="60">۲۴۲۰</text><text x="164" y="68">۲۴۰۵</text><text x="230" y="36">۲۴۶۰</text><text x="296" y="48">۲۴۳۵</text><text x="362" y="22">۲۴۹۰</text><text x="428" y="31">۲۴۸۰</text></g><g class="sab-axis"><text x="32" y="144">۱</text><text x="98" y="144">۲</text><text x="164" y="144">۳</text><text x="230" y="144">۴</text><text x="296" y="144">۵</text><text x="362" y="144">۶</text><text x="428" y="144">۷</text></g></svg>
@@ -1208,11 +1223,30 @@ updateCompanyComparison('plan');
   {name:'تقطیر',desc:'نمایش شاخص‌های نمونه خالص‌سازی محصول',status:'پایدار',vals:[['دمای بالاسری','۶۴.۵','°C'],['دمای ته‌برج','۱۰۱.۲','°C'],['خلوص محصول','۹۹.۸۵','%'],['کیفیت سیگنال','Normal','']]},
   {name:'ذخیره‌سازی و بارگیری',desc:'نمایش نمونه وضعیت مخازن و ارسال محصول',status:'پایدار',vals:[['سطح مخزن A','۷۲','%'],['سطح مخزن B','۶۴','%'],['بارگیری روزانه','۱,۲۶۰','تن'],['کیفیت سیگنال','Normal','']]}
  ];
+ const histories=[
+  {label:'دبی خوراک · هزار Nm³/h',values:[26.8,27.1,27.5,27.9,28.1,28.3,28.4]},
+  {label:'دمای بستر · °C',values:[358,360,361,363,364,366,365]},
+  {label:'دمای ریفرمر · °C',values:[858,862,866,869,871,874,872]},
+  {label:'ارتعاش · mm/s',values:[3.1,3.3,3.5,3.8,4.1,4.5,4.8]},
+  {label:'نرخ گردش · هزار Nm³/h',values:[112,113,114,116,117,118,118]},
+  {label:'خلوص محصول · %',values:[99.72,99.76,99.79,99.81,99.83,99.84,99.85]},
+  {label:'بارگیری روزانه · تن',values:[980,1040,1110,1160,1190,1230,1260]}
+ ];
+ const historyBars=document.getElementById('sablanUnitHistoryBars');
+ const historyCaption=document.getElementById('sablanHistoryCaption');
+ const historyLatest=document.getElementById('sablanHistoryLatest');
+ function renderUnitHistory(i){
+  const h=histories[i];if(!h||!historyBars)return;
+  const min=Math.min(...h.values),max=Math.max(...h.values),span=max-min||1;
+  historyBars.innerHTML=h.values.map((v,j)=>'<div class="sablan-history-col"><b>'+String(v).replace('.', '٫')+'</b><i style="height:'+Math.max(12,((v-min)/span)*76+24)+'%"></i><small>'+(j+1)+'</small></div>').join('');
+  if(historyCaption)historyCaption.textContent=h.label+' · ۷ بازه نمونه · شبیه‌سازی‌شده';
+  if(historyLatest)historyLatest.textContent='آخرین مقدار: '+String(h.values[h.values.length-1]).replace('.', '٫');
+ }
  const nodes=[...document.querySelectorAll('#sablan .process-node')];
  const title=document.getElementById('sablanUnitTitle'),desc=document.getElementById('sablanUnitDescription'),status=document.getElementById('sablanUnitStatus'),grid=document.getElementById('sablanInstrumentGrid');
  if(!nodes.length||!title||!grid)return;
  nodes.forEach((node,i)=>{node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label','نمایش جزئیات '+units[i].name);node.addEventListener('click',()=>select(i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});});
- function select(i){const u=units[i];nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
+ function select(i){const u=units[i];renderUnitHistory(i);nodes.forEach((n,j)=>{n.classList.toggle('selected',j===i);n.setAttribute('aria-pressed',j===i?'true':'false');});title.textContent=u.name;desc.textContent=u.desc;status.textContent='● '+u.status;status.className='status'+(u.status==='تحت پایش'?' warn':'');grid.innerHTML=u.vals.map(v=>'<div><small>'+v[0]+'</small><b>'+v[1]+' <em>'+v[2]+'</em></b><span>نمونه شبیه‌سازی‌شده</span></div>').join('');}
  select(0);
 })();
 </script></body></html>
