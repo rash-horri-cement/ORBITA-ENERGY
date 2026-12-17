@@ -614,6 +614,11 @@
 /* ORBITA logistics & delivery intelligence */
 .lgx-wrap{display:grid;gap:14px}.lgx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.lgx-card,.lgx-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.lgx-k{font-size:11px;color:var(--muted)}.lgx-v{font-size:24px;font-weight:800;margin:7px 0}.lgx-sub{font-size:10px;color:var(--muted)}.lgx-two{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.lgx-bars{display:grid;gap:12px}.lgx-barline{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:8px;font-size:11px}.lgx-track{height:9px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}.lgx-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#d49a32,#f0c46c)}.lgx-table{width:100%;border-collapse:collapse;font-size:11px;min-width:700px}.lgx-table th,.lgx-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.lgx-table th{color:var(--muted);font-weight:600}.lgx-pill{display:inline-block;padding:4px 8px;border-radius:20px;background:rgba(212,154,50,.13);color:#e7bd69;font-size:10px}.lgx-pill.ok{background:rgba(63,166,117,.13);color:#6bc99a}.lgx-pill.warn{background:rgba(220,154,55,.14);color:#e7bd69}.lgx-pill.bad{background:rgba(210,85,75,.14);color:#f18a80}.lgx-actions{display:flex;gap:8px;flex-wrap:wrap}.lgx-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}.lgx-btn:hover{border-color:#d49a32}.lgx-note{font-size:10px;color:var(--muted);line-height:1.9}.lgx-filter{display:flex;gap:8px;flex-wrap:wrap}.lgx-filter input,.lgx-filter select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px;min-width:130px}
 @media(max-width:850px){.lgx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lgx-two{grid-template-columns:1fr}.lgx-barline{grid-template-columns:85px 1fr 35px}}
+
+/* ORBITA integrated value-chain cockpit */
+.vcc-wrap{display:grid;gap:14px}.vcc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.vcc-card,.vcc-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.vcc-muted{color:var(--muted);font-size:10px;line-height:1.9}.vcc-num{font-size:24px;font-weight:800;margin:7px 0}.vcc-filters{display:flex;gap:8px;flex-wrap:wrap}.vcc-filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px}.vcc-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;align-items:stretch}.vcc-stage{border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;position:relative;background:rgba(255,255,255,.025)}.vcc-stage:not(:last-child):after{content:'←';position:absolute;left:-10px;top:40%;z-index:2;color:#d9aa50;font-size:15px}.vcc-stage b{display:block;font-size:19px;margin:6px 0}.vcc-stage span{font-size:10px;color:var(--muted)}.vcc-two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.vcc-table{width:100%;border-collapse:collapse;min-width:700px;font-size:11px}.vcc-table th,.vcc-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.vcc-table th{color:var(--muted);font-weight:600}.vcc-track{height:9px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden}.vcc-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#bd852d,#edc36a)}.vcc-pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:rgba(212,154,50,.13);color:#e7bd69}.vcc-pill.good{background:rgba(63,166,117,.13);color:#6bc99a}.vcc-pill.risk{background:rgba(210,85,75,.14);color:#f18a80}.vcc-list{display:grid;gap:9px}.vcc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:11px}.vcc-actions{display:flex;gap:8px;flex-wrap:wrap}.vcc-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}.vcc-btn:disabled{opacity:.6;cursor:default}
+@media(max-width:900px){.vcc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vcc-two{grid-template-columns:1fr}.vcc-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.vcc-stage:nth-child(3):after{display:none}}
+@media(max-width:520px){.vcc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vcc-stage:nth-child(2n):after{display:none}}
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -977,7 +982,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
 <button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="hse"><span class="ico">✚</span>ریسک و HSE</button>
-<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button>
+<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button><button data-page="valuechaincenter"><span class="ico">⛓</span>مدیریت زنجیره ارزش</button>
 <button data-page="finance"><span class="ico">＄</span>مالی و بودجه</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
@@ -1514,7 +1519,43 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 </section>
 
 
-<section class="section" id="logisticscenter">
+
+<section class="section" id="valuechaincenter">
+ <div class="pagehead"><div><h1>مرکز یکپارچه مدیریت زنجیره ارزش هلدینگ</h1><p>نمای پیوسته خوراک، تولید، موجودی، فروش، تحویل و درآمد برای تصمیم‌گیری مدیرعامل</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">داشبورد تحلیلی نمایشی — داده‌های زنجیره ارزش، حجم‌ها، ارزش‌ها، وضعیت‌ها و ارتباط بین مراحل ساختگی هستند. این صفحه داده‌های واقعی بخش‌های دیگر را تجمیع نمی‌کند و به ERP، MES، LIMS، انبار، CRM، سامانه حمل یا بانک متصل نیست. هیچ فرمان عملیاتی صادر نمی‌شود.</div>
+ <div class="vcc-wrap">
+  <div class="vcc-filters"><select id="vccCompany"><option value="all">کل هلدینگ</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="sepehr">قطب پتروشیمی سپهر لاوان</option><option value="sitco">تجارت بین‌الملل سکو</option></select><select id="vccPeriod"><option value="month">ماه جاری</option><option value="quarter">فصل جاری</option><option value="year">سال جاری</option></select></div>
+  <div class="vcc-kpis">
+   <div class="vcc-card"><div class="vcc-muted">خوراک / ورودی تأمین‌شده</div><div class="vcc-num" id="vccFeed">۱۲۸.۴</div><div class="vcc-muted">هزار تن معادل — داده نمونه</div></div>
+   <div class="vcc-card"><div class="vcc-muted">محصول قابل عرضه</div><div class="vcc-num" id="vccOutput">۹۶.۲</div><div class="vcc-muted">هزار تن معادل — داده نمونه</div></div>
+   <div class="vcc-card"><div class="vcc-muted">ارزش فروش / سفارشات</div><div class="vcc-num" id="vccSales">۴۸.۶</div><div class="vcc-muted">میلیون دلار معادل نمایشی</div></div>
+   <div class="vcc-card"><div class="vcc-muted">تحویل کامل تا وصول</div><div class="vcc-num" id="vccRealized">۷۸٪</div><div class="vcc-muted">شاخص بلوغ چرخه ارزش نمونه</div></div>
+  </div>
+  <div class="vcc-panel"><div class="pagehead" style="margin-bottom:12px"><div><h3>نقشه جریان زنجیره ارزش</h3><p>نمای مفهومی از ورودی تا تحقق درآمد</p></div><span class="vcc-pill">مدل نمایشی</span></div>
+   <div class="vcc-flow" id="vccFlow"></div>
+   <p class="vcc-muted" style="margin-top:12px">مقادیر مراحل مستقل و نمونه‌اند؛ اختلاف بین آن‌ها به‌معنای اتلاف واقعی یا مغایرت حسابداری نیست. در نسخه عملیاتی، واحد اندازه‌گیری و دوره زمانی هر گام باید همسان‌سازی شود.</p>
+  </div>
+  <div class="vcc-two">
+   <div class="vcc-panel"><h3>عملکرد زنجیره ارزش به تفکیک شرکت</h3><div id="vccCompanyBars" class="vcc-list"></div></div>
+   <div class="vcc-panel"><h3>گلوگاه‌ها و نقاط نیازمند توجه</h3><div id="vccBottlenecks" class="vcc-list"></div><p class="vcc-muted">این اولویت‌ها صرفاً نمونه مدیریتی هستند و از رویداد واقعی استخراج نشده‌اند.</p></div>
+  </div>
+  <div class="vcc-panel"><div class="pagehead" style="margin-bottom:10px"><div><h3>دفتر پیوند زنجیره ارزش</h3><p>ردیابی ارتباط نمونه بین خوراک، تولید، سفارش و تحویل</p></div><div class="vcc-actions"><button class="vcc-btn" id="vccExport">خروجی CSV</button></div></div>
+   <div style="overflow:auto"><table class="vcc-table"><thead><tr><th>شرکت</th><th>محصول / جریان</th><th>خوراک</th><th>تولید</th><th>موجودی آماده</th><th>سفارش باز</th><th>تحویل</th><th>وضعیت پیوند</th></tr></thead><tbody id="vccRows"></tbody></table></div>
+   <p class="vcc-muted" id="vccCount" style="margin-top:8px"></p>
+  </div>
+  <div class="vcc-two">
+   <div class="vcc-panel"><h3>شاخص‌های کنترل مدیریتی</h3><div id="vccControls" class="vcc-list"></div></div>
+   <div class="vcc-panel"><h3>نقشه استقرار داده یکپارچه</h3><div class="vcc-list">
+    <div class="vcc-row"><span>لایه OT / Historian</span><span class="vcc-pill">فقط خواندنی</span></div>
+    <div class="vcc-row"><span>MES / LIMS / CMMS</span><span class="vcc-pill">تجمیع کنترل‌شده</span></div>
+    <div class="vcc-row"><span>ERP / WMS / CRM / TMS</span><span class="vcc-pill">API سازمانی</span></div>
+    <div class="vcc-row"><span>مدل داده و کیفیت اطلاعات</span><span class="vcc-pill">لایه حاکمیت</span></div>
+    <div class="vcc-row"><span>انبار داده و داشبورد CEO</span><span class="vcc-pill good">تحلیل و گزارش</span></div>
+   </div><p class="vcc-muted">معماری پیشنهادی: جداسازی شبکه OT و IT با DMZ صنعتی، درگاه امن فقط‌خواندنی، ثبت رویداد و کنترل دسترسی مبتنی بر نقش. هیچ مسیر فرمان از داشبورد مدیریتی به PLC/DCS تعریف نمی‌شود.</p></div>
+  </div>
+ </div>
+</section>
+\n<section class="section" id="logisticscenter">
  <div class="pagehead"><div><h1>مرکز هوشمندی لجستیک، حمل و تحویل</h1><p>کنترل برنامه بارگیری، گردش محموله، اسناد حمل، تحویل و عملکرد ناوگان</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
  <div class="alert" style="margin-bottom:14px">محیط نمایشی ORBITA — تمام محموله‌ها، مسیرها، شرکت‌های حمل، زمان‌ها و شاخص‌ها ساختگی هستند. هیچ موقعیت‌یابی زنده، ارتباط GPS، سامانه بندری، گمرک، شرکت حمل یا سند واقعی متصل نیست.</div>
  <div class="lgx-wrap">
@@ -2430,6 +2471,42 @@ $('lgxCarriers').innerHTML=[['ناوگان الف','۹۶٪'],['ناوگان ب',
 ['lgxSearch','lgxCompany','lgxStatus'].forEach(id=>$(id).addEventListener('input',render));
 $('lgxRows').addEventListener('click',e=>{const b=e.target.closest('[data-lgx-follow]');if(!b)return;b.textContent='پیگیری ثبت شد';b.disabled=true;b.title='صرفاً در همین نشست مرورگر';});
 $('lgxExport').addEventListener('click',()=>{const rows=[['کد','شرکت','محصول','مقصد','روش حمل','وضعیت','تحویل برنامه‌ای'],...shipments.map(x=>[x.code,x.company,x.product,x.dest,x.mode,x.status,x.eta])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-logistics-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+render();
+})();
+
+/* ORBITA Integrated Value Chain — synthetic analytics only */
+(function(){
+const root=document.getElementById('valuechaincenter');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const fmt=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1});
+const base=[
+{id:'sablan',name:'پتروشیمی سبلان',product:'متانول',feed:52.4,out:39.8,stock:8.2,orders:31.5,delivered:26.4,link:86},
+{id:'siraf',name:'سیراف انرژی',product:'خوراک و میعانات',feed:28.6,out:21.3,stock:5.1,orders:18.2,delivered:14.8,link:79},
+{id:'lavan',name:'شیمیایی لاوان',product:'محصولات شیمیایی',feed:19.2,out:14.7,stock:3.8,orders:12.4,delivered:9.6,link:74},
+{id:'sepehr',name:'قطب پتروشیمی سپهر لاوان',product:'محصولات پتروشیمی',feed:18.2,out:13.6,stock:4.4,orders:10.1,delivered:8.7,link:82},
+{id:'sitco',name:'تجارت بین‌الملل سکو',product:'تجارت و صادرات',feed:10,out:6.8,stock:1.9,orders:22.6,delivered:18.3,link:91}
+];
+let period='month';
+function render(){
+const selected=$('vccCompany').value,scale=period==='month'?1:period==='quarter'?2.85:10.7;
+const rows=base.filter(x=>selected==='all'||x.id===selected);
+const sum=k=>rows.reduce((a,x)=>a+x[k],0);
+const feed=sum('feed')*scale,out=sum('out')*scale,sales=rows.reduce((a,x)=>a+x.orders,0)*scale*0.68,delivered=sum('delivered'),orders=sum('orders');
+$('vccFeed').textContent=fmt(feed);$('vccOutput').textContent=fmt(out);$('vccSales').textContent=fmt(sales);$('vccRealized').textContent=fmt(orders?delivered/orders*100:0)+'٪';
+const stages=[['تأمین خوراک',feed,'هزار تن'],['تولید',out,'هزار تن'],['موجودی آماده',sum('stock')*scale,'هزار تن'],['سفارش',orders*scale,'هزار تن معادل'],['تحویل',delivered*scale,'هزار تن معادل'],['تحقق درآمد',sales,'میلیون دلار']];
+$('vccFlow').innerHTML=stages.map((x,i)=>'<div class="vcc-stage"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b><span>'+x[2]+'</span></div>').join('');
+const max=Math.max(...rows.map(x=>x.link),1);
+$('vccCompanyBars').innerHTML=rows.map(x=>'<div><div class="vcc-row"><b>'+x.name+'</b><span>'+fmt(x.link)+'٪</span></div><div class="vcc-track"><div class="vcc-fill" style="width:'+x.link/max*100+'%"></div></div></div>').join('');
+$('vccRows').innerHTML=rows.map(x=>'<tr><td>'+x.name+'</td><td>'+x.product+'</td><td>'+fmt(x.feed*scale)+'</td><td>'+fmt(x.out*scale)+'</td><td>'+fmt(x.stock*scale)+'</td><td>'+fmt(x.orders*scale)+'</td><td>'+fmt(x.delivered*scale)+'</td><td><span class="vcc-pill '+(x.link>=85?'good':x.link<78?'risk':'')+'">'+(x.link>=85?'پیوند نمونه مناسب':x.link<78?'نیازمند بازبینی':'قابل پایش')+'</span></td></tr>').join('');
+$('vccCount').textContent='تعداد شرکت‌های نمایش‌داده‌شده: '+fmt(rows.length)+' — اعداد با انتخاب دوره به‌صورت نمایشی مقیاس می‌شوند.';
+const blockers=[['تطبیق برنامه تولید با سفارش',selected==='all'?'۳ مورد نمونه':'۱ مورد نمونه','risk'],['همسان‌سازی واحدهای اندازه‌گیری', '۲ مورد نمونه',''],['تکمیل رویداد تحویل و رسید مشتری','۴ پرونده نمونه','risk'],['تطبیق موجودی قابل فروش با رزرو سفارش','۲ مورد نمونه','']];
+$('vccBottlenecks').innerHTML=blockers.map(x=>'<div class="vcc-row"><span>'+x[0]+'</span><span class="vcc-pill '+x[2]+'">'+x[1]+'</span></div>').join('');
+const controls=[['پوشش ردیابی از خوراک تا محصول', '۹۴٪'],['تطبیق تولید و موجودی', '۸۸٪'],['کامل‌بودن اسناد تحویل','۸۱٪'],['تطبیق تحویل و صورتحساب','۷۸٪']];
+$('vccControls').innerHTML=controls.map(x=>'<div><div class="vcc-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div class="vcc-track"><div class="vcc-fill" style="width:'+parseInt(x[1])+'%"></div></div></div>').join('');
+}
+$('vccCompany').addEventListener('change',render);
+$('vccPeriod').addEventListener('change',e=>{period=e.target.value;render();});
+$('vccExport').addEventListener('click',()=>{const rows=[['شرکت','محصول','خوراک','تولید','موجودی','سفارش','تحویل','درصد پیوند'],...base.map(x=>[x.name,x.product,x.feed,x.out,x.stock,x.orders,x.delivered,x.link])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-value-chain-demo.csv';a.click();URL.revokeObjectURL(a.href);});
 render();
 })();
 </script>
