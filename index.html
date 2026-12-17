@@ -441,6 +441,42 @@
 #orbita-production-operations-command .poc-foot{font-size:10px;color:#91a7b5;margin-top:12px;line-height:1.8}
 @media(max-width:850px){#orbita-production-operations-command .poc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#orbita-production-operations-command .poc-layout{grid-template-columns:1fr}}
 @media(min-width:1200px){#orbita-production-operations-command .poc-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* ORBITA supply-chain intelligence center */
+.sci-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px;padding:12px;background:#0d2940;border:1px solid #23475f;border-radius:12px}
+.sci-toolbar label{display:flex;align-items:center;gap:9px;color:#c3d5df;font-size:11px}
+.sci-toolbar select{background:#173a53;color:#f1f6f8;border:1px solid #41627a;border-radius:7px;padding:8px 11px;font:inherit;min-width:145px}
+.sci-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin:13px 0}
+.sci-chart-card,.sci-table-card{background:#102d45;border:1px solid #284b63;border-radius:12px;padding:14px;min-width:0}
+.sci-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;min-height:180px;padding:18px 5px 5px}
+.sci-barcol{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;height:160px}
+.sci-barcol b{font-size:12px;color:#f6c56a;font-variant-numeric:tabular-nums}
+.sci-barcol i{width:min(48px,70%);height:var(--h);min-height:5px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#f3bd55,#bd8533);display:block}
+.sci-barcol small{font-size:9px;color:#c5d5df;text-align:center}
+.sci-forecast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 12px}
+.sci-forecast>div{background:#173a53;border:1px solid #31566d;border-radius:9px;padding:12px;text-align:center}
+.sci-forecast small,.sci-forecast span{display:block;color:#a9bfcc;font-size:9px}
+.sci-forecast b{display:block;color:#f4c56a;font-size:21px;margin:9px 0}
+.sci-note{font-size:9px;line-height:1.9;color:#9eb4c2}
+.sci-table-card{margin-bottom:13px}
+.sci-table-card table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}
+.sci-table-card th,.sci-table-card td{padding:10px 8px;border-bottom:1px solid #29475b;text-align:right}
+.sci-table-card th{color:#9fb7c6;font-weight:600}
+.sci-table-card td{color:#e0eaf0}
+.sci-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#234b43;color:#9ee0bd;font-size:9px}
+.sci-status.warn{background:#5b4829;color:#ffd17b}.sci-status.danger{background:#5a3037;color:#ffb1b1}
+.sci-foot{font-size:9px;color:#93aab8;padding-top:10px}
+.sci-bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.sci-bottom>.card{background:#102d45;border:1px solid #284b63;border-radius:12px;padding:14px;min-width:0}
+.sci-priorities{display:grid;gap:13px;margin-top:12px}
+.sci-priorities>div{display:flex;align-items:center;gap:9px}
+.sci-priorities span{display:grid;gap:4px;flex:1}.sci-priorities strong{font-size:11px;color:#e5edf2}.sci-priorities small{font-size:9px;color:#9fb4c1}.sci-priorities em{font-size:9px;color:#f3c36a;font-style:normal}
+.sci-dot{width:8px;height:8px;border-radius:50%;display:block}.sci-dot.red{background:#ef7777}.sci-dot.amber{background:#eebd57}
+.sci-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:18px 0}
+.sci-flow span{background:#193e57;border:1px solid #365a70;border-radius:7px;padding:8px;color:#d9e7ee;font-size:9px}.sci-flow i{color:#efbd5b;font-style:normal}
+@media(max-width:850px){.sci-layout,.sci-bottom{grid-template-columns:1fr}}
+@media(max-width:600px){.sci-bars{gap:4px}.sci-barcol small{font-size:8px}.sci-toolbar label{width:100%;justify-content:space-between}.sci-toolbar select{flex:1}}
+
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -797,6 +833,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="projects"><span class="ico">◷</span>پروژه‌ها و توسعه</button>
 <button data-page="commerce"><span class="ico">⇄</span>بازرگانی و صادرات</button>
 <button data-page="people"><span class="ico">♙</span>سرمایه انسانی</button>
+<button data-page="supplychain"><span class="ico">▤</span>زنجیره تأمین و موجودی</button>
 <button data-page="maintenance"><span class="ico">⚙</span>دارایی و تعمیرات</button>
 <button data-page="energy"><span class="ico">ϟ</span>انرژی و بهره‌وری</button>
 <button data-page="reports"><span class="ico">▤</span>گزارش‌ها و هشدارها</button>
@@ -1194,6 +1231,25 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <div class="card people-visual-card"><div class="cardhead"><div><h3>ترکیب نیروی انسانی</h3><span class="sub">تعداد نفر به تفکیک حوزه · نمونه</span></div><span class="ov-chip">WORKFORCE</span></div><div class="people-mix"><div class="people-donut"><div><b>۱,۲۸۰</b><small>نفر فعال</small></div></div><div class="people-legend"><span><i class="p-blue"></i>بهره‌برداری <b>۵۲۰</b><em>۴۰.۶٪</em></span><span><i class="p-amber"></i>تعمیرات <b>۲۴۰</b><em>۱۸.۸٪</em></span><span><i class="p-teal"></i>پشتیبانی <b>۳۱۰</b><em>۲۴.۲٪</em></span><span><i class="p-slate"></i>پروژه و پیمانکار <b>۲۱۰</b><em>۱۶.۴٪</em></span></div></div><div class="people-foot"><span>مبنای نمایش: نیروی انسانی فعال</span><b>۱,۲۸۰ نفر</b></div></div>
 <div class="card people-visual-card"><div class="cardhead"><div><h3>پوشش برنامه شیفت</h3><span class="sub">درصد پوشش به تفکیک حوزه</span></div><span class="ov-chip">SHIFT</span></div><div class="people-bars"><div><span>بهره‌برداری</span><b>۹۹٪</b><i><u style="width:99%"></u></i></div><div><span>تعمیرات</span><b>۹۷٪</b><i><u style="width:97%"></u></i></div><div><span>پشتیبانی و اداری</span><b>۹۶٪</b><i><u style="width:96%"></u></i></div><div><span>پروژه و پیمانکار</span><b>۹۴٪</b><i><u style="width:94%"></u></i></div></div><div class="people-foot"><span>پوشش کل حضور و غیاب</span><b>۹۷.۸٪</b></div></div>
 <div class="card people-visual-card"><div class="cardhead"><div><h3>عملکرد خدمات مشترک</h3><span class="sub">درصد تکمیل خدمات نمونه</span></div><span class="ov-chip">SERVICES</span></div><div class="service-rings"><div><div class="service-ring r86"><b>۸۶٪</b></div><small>درخواست بسته‌شده</small></div><div><div class="service-ring r98"><b>۹۸٪</b></div><small>غذای شیفت</small></div><div><div class="service-ring r93"><b>۹۳٪</b></div><small>حمل‌ونقل</small></div><div><div class="service-ring r89"><b>۸۹٪</b></div><small>آموزش</small></div></div><div class="people-foot"><span>درخواست خدمات باز</span><b>۲۴ مورد</b></div></div></div><div class="grid cols"><div class="card"><div class="cardhead"><h3>پوشش نیروی انسانی به تفکیک حوزه</h3><span class="sub">نمونه شبیه‌سازی‌شده</span></div><table class="table"><thead><tr><th>حوزه</th><th>تعداد</th><th>پوشش شیفت</th><th>وضعیت</th></tr></thead><tbody><tr><td>بهره‌برداری</td><td>۵۲۰</td><td>۹۹٪</td><td><span class="tag">پایدار</span></td></tr><tr><td>تعمیرات</td><td>۲۴۰</td><td>۹۷٪</td><td><span class="tag">پایدار</span></td></tr><tr><td>پشتیبانی و اداری</td><td>۳۱۰</td><td>۹۶٪</td><td><span class="tag warn">نیازمند تکمیل</span></td></tr><tr><td>پروژه و پیمانکار</td><td>۲۱۰</td><td>۹۴٪</td><td><span class="tag warn">تحت پایش</span></td></tr></tbody></table></div><div class="card"><div class="cardhead"><h3>خدمات مشترک</h3><span class="sub">عملکرد نمونه</span></div><div class="legendlist"><div class="legendrow"><span>درخواست‌های بسته‌شده</span><b>۸۶٪</b></div><div class="progress"><i style="width:86%"></i></div><div class="legendrow"><span>تحویل غذای شیفت</span><b>۹۸٪</b></div><div class="progress"><i style="width:98%"></i></div><div class="legendrow"><span>سرویس حمل‌ونقل</span><b>۹۳٪</b></div><div class="progress"><i style="width:93%"></i></div><div class="legendrow"><span>تکمیل آموزش اجباری</span><b>۸۹٪</b></div><div class="progress"><i style="width:89%"></i></div></div></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h3>درخواست‌های خدمات باز</h3><span class="sub">نمونه گردش کار</span></div><table class="table"><thead><tr><th>شناسه</th><th>خدمت</th><th>واحد درخواست‌کننده</th><th>اولویت</th><th>وضعیت</th></tr></thead><tbody><tr><td>HR-204</td><td>اصلاح برنامه سرویس</td><td>بهره‌برداری</td><td><span class="tag warn">متوسط</span></td><td>ارجاع‌شده</td></tr><tr><td>HR-211</td><td>تأمین غذای شیفت</td><td>تعمیرات</td><td><span class="tag red">بالا</span></td><td>در حال اقدام</td></tr><tr><td>HR-216</td><td>ثبت دوره آموزشی</td><td>ایمنی</td><td><span class="tag">عادی</span></td><td>در انتظار تأیید</td></tr></tbody></table></div></section>
+
+<section class="section" id="supplychain">
+ <div class="pagehead"><div><h1>مرکز هوشمندی زنجیره تأمین و موجودی</h1><p>پایش مواد اولیه، قطعات یدکی، محصول آماده، پوشش موجودی و ریسک تأمین در سطح هلدینگ</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">نسخه نمایشی مدیریتی — تمام ارقام، اقلام، آستانه‌ها و پیش‌بینی‌ها شبیه‌سازی‌شده‌اند و نباید مبنای سفارش‌گذاری یا تصمیم عملیاتی واقعی قرار گیرند.</div>
+ <div class="sci-toolbar"><label>شرکت <select id="sciCompany"><option value="all">همه شرکت‌ها</option><option value="sablan">پتروشیمی سبلان</option><option value="siraf">سیراف انرژی</option><option value="lavan">شیمیایی لاوان</option><option value="pole">قطب پتروشیمی سپهر لاوان</option></select></label><label>گروه موجودی <select id="sciGroup"><option value="all">همه گروه‌ها</option><option value="raw">مواد اولیه</option><option value="spare">قطعات یدکی</option><option value="finished">محصول آماده</option><option value="utility">مواد و ملزومات</option></select></label><label>افق پیش‌بینی <select id="sciHorizon"><option value="30">۳۰ روز</option><option value="60">۶۰ روز</option><option value="90">۹۰ روز</option></select></label></div>
+ <div class="grid kpis sci-kpis">
+  <div class="card"><div class="kpi-top">ارزش/حجم اقلام نمونه</div><div class="value" id="sciItems">۲۴ قلم</div><div class="trend">فهرست نمایشی تجمیعی</div></div>
+  <div class="card"><div class="kpi-top">اقلام زیر نقطه سفارش</div><div class="value" id="sciLow">۴</div><div class="trend down">نیازمند بررسی تأمین</div></div>
+  <div class="card"><div class="kpi-top">میانگین پوشش موجودی</div><div class="value" id="sciCover">۲۸ روز</div><div class="trend">بر اساس مصرف نمونه</div></div>
+  <div class="card"><div class="kpi-top">اقلام با ریسک تأخیر</div><div class="value" id="sciRisk">۳</div><div class="trend down">ریسک لجستیکی نمایشی</div></div>
+ </div>
+ <div class="sci-layout">
+  <div class="card sci-chart-card"><div class="cardhead"><div><h3>پوشش موجودی به تفکیک شرکت</h3><span class="sub">روز پوشش برآوردی · مقادیر نمونه</span></div><span class="ov-chip">INVENTORY COVER</span></div><div class="sci-bars" id="sciBars"></div></div>
+  <div class="card sci-chart-card"><div class="cardhead"><div><h3>پیش‌بینی سطح موجودی</h3><span class="sub">سناریوی مصرف ثابت و بدون سفارش جدید</span></div><span class="ov-chip">FORECAST</span></div><div class="sci-forecast" id="sciForecast"></div><p class="sci-note">پیش‌بینی صرفاً نمایشی است؛ زمان تأمین، حداقل سفارش، کیفیت ورودی و برنامه تولید واقعی در آن لحاظ نشده‌اند.</p></div>
+ </div>
+ <div class="card sci-table-card"><div class="cardhead"><div><h3>دفتر موجودی و اقلام نیازمند پیگیری</h3><span class="sub">فیلتر بر اساس شرکت و گروه موجودی</span></div><span class="ov-chip">STOCK REGISTER</span></div><div class="tablewrap"><table><thead><tr><th>کد قلم</th><th>شرکت</th><th>شرح قلم</th><th>گروه</th><th>موجودی</th><th>مصرف روزانه</th><th>پوشش</th><th>نقطه سفارش</th><th>وضعیت</th></tr></thead><tbody id="sciRows"></tbody></table></div><div class="sci-foot" id="sciLog">داده‌های نمونه برای نمایش ساختار دفتر موجودی.</div></div>
+ <div class="grid sci-bottom"><div class="card"><div class="cardhead"><div><h3>اولویت‌های زنجیره تأمین</h3><span class="sub">نمونه موارد نیازمند تصمیم مدیریتی</span></div></div><div class="sci-priorities"><div><b class="sci-dot red"></b><span><strong>قطعه یدکی حیاتی کمپرسور</strong><small>بررسی زمان تأمین و موجودی اطمینان — سبلان</small></span><em>بالا</em></div><div><b class="sci-dot amber"></b><span><strong>مواد اولیه با پوشش پایین</strong><small>بازبینی برنامه خرید و پیش‌بینی مصرف — سیراف</small></span><em>متوسط</em></div><div><b class="sci-dot amber"></b><span><strong>محصول آماده در انتظار حمل</strong><small>هماهنگی برنامه بارگیری و اسناد — قطب سپهر لاوان</small></span><em>متوسط</em></div></div></div>
+ <div class="card"><div class="cardhead"><div><h3>چرخه کنترل موجودی</h3><span class="sub">چارچوب پیشنهادی برای اتصال آینده</span></div></div><div class="sci-flow"><span>برنامه تولید</span><i>←</i><span>پیش‌بینی مصرف</span><i>←</i><span>نقطه سفارش</span><i>←</i><span>خرید و تأمین</span><i>←</i><span>دریافت و انبار</span></div><p class="sci-note">اتصال آتی به ERP/WMS و سامانه خرید باید با کنترل دسترسی، ثبت رویداد و تطبیق کدینگ کالا انجام شود؛ این صفحه اکنون به هیچ سامانه‌ای متصل نیست.</p></div></div>
+</section>
 <section class="section" id="maintenance"><div class="pagehead"><div><h1>مدیریت دارایی و تعمیرات</h1><p>پایش قابلیت اطمینان، تعمیرات پیشگیرانه و توقفات</p></div></div><div class="grid kpis"><div class="card"><div class="kpi-top">MTBF</div><div class="value">۴۲۰ <span class="unit">ساعت</span></div></div><div class="card"><div class="kpi-top">MTTR</div><div class="value">۵.۶ <span class="unit">ساعت</span></div></div><div class="card"><div class="kpi-top">تعمیرات برنامه‌ریزی‌شده</div><div class="value">۸۹٪</div></div><div class="card"><div class="kpi-top">دستورکار باز</div><div class="value">۱۸</div></div></div><div class="maintenance-visual-suite">
 <div class="card maintenance-visual-card"><div class="cardhead"><div><h3>شاخص‌های قابلیت اطمینان</h3><span class="sub">مقادیر نمونه در بازه گزارش</span></div><span class="ov-chip">RELIABILITY</span></div><div class="reliability-metrics"><div><small>MTBF</small><b>۴۲۰</b><em>ساعت</em><i><u style="width:84%"></u></i><span>هدف نمایشی: ۵۰۰ ساعت</span></div><div><small>MTTR</small><b>۵.۶</b><em>ساعت</em><i><u style="width:70%"></u></i><span>هدف نمایشی: حداکثر ۸ ساعت</span></div><div><small>آمادگی تجهیزات حیاتی</small><b>۹۷.۴٪</b><i><u style="width:97.4%"></u></i><span>هدف: ۹۸٪</span></div></div></div>
 <div class="card maintenance-visual-card"><div class="cardhead"><div><h3>وضعیت دستورکارها</h3><span class="sub">توزیع تعداد · کل ۱۰۰٪</span></div><span class="ov-chip">WORK ORDERS</span></div><div class="wo-donut"><div class="wo-ring"><div><b>۱۸</b><small>باز</small></div></div><div class="wo-legend"><span><i class="wo-blue"></i>برنامه‌ریزی‌شده <b>۴۶٪</b></span><span><i class="wo-amber"></i>در حال اجرا <b>۲۸٪</b></span><span><i class="wo-red"></i>در انتظار قطعه <b>۱۶٪</b></span><span><i class="wo-slate"></i>تکمیل‌شده <b>۱۰٪</b></span></div></div><div class="maintenance-foot"><span>دستورکار باز</span><b>۱۸ مورد</b></div></div>
@@ -1699,6 +1755,44 @@ root.querySelector('#oarLog').textContent='نمایش '+fa(rows.length)+' دار
 root.querySelectorAll('[data-wo]').forEach(btn=>btn.addEventListener('click',()=>{orders++;root.querySelector('#oarOpen').textContent=fa(orders);root.querySelector('#oarLog').textContent='دستورکار نمایشی WO-DEMO-'+String(orders).padStart(3,'0')+' برای تجهیز '+btn.dataset.wo+' در همین صفحه ثبت شد؛ هیچ پیام یا فرمانی به تجهیز ارسال نشده است.';}));
 }
 ['#oarSearch','#oarCompany','#oarState'].forEach(sel=>root.querySelector(sel).addEventListener(sel==='#oarSearch'?'input':'change',render));render();})();
+
+/* Supply-chain demo intelligence: local-only filters and forecast */
+(function(){const root=document.getElementById('supplychain');if(!root)return;
+const names={sablan:'پتروشیمی سبلان',siraf:'سیراف انرژی',lavan:'شیمیایی لاوان',pole:'قطب پتروشیمی سپهر لاوان'};
+const groupNames={raw:'مواد اولیه',spare:'قطعات یدکی',finished:'محصول آماده',utility:'مواد و ملزومات'};
+const items=[
+{code:'RM-SB-01',co:'sablan',name:'گاز خوراک',g:'raw',stock:24,unit:'هزار واحد',use:1.1,rop:18,lead:12},
+{code:'SP-SB-14',co:'sablan',name:'کیت آب‌بندی کمپرسور',g:'spare',stock:3,unit:'دستگاه',use:.12,rop:4,lead:28},
+{code:'FG-SB-02',co:'sablan',name:'متانول آماده',g:'finished',stock:6200,unit:'تن',use:180,rop:2500,lead:4},
+{code:'UT-SB-08',co:'sablan',name:'مواد شیمیایی تصفیه',g:'utility',stock:42,unit:'تن',use:1.5,rop:35,lead:10},
+{code:'RM-SR-02',co:'siraf',name:'خوراک فرایندی',g:'raw',stock:16,unit:'هزار واحد',use:.8,rop:14,lead:18},
+{code:'SP-SR-06',co:'siraf',name:'یاتاقان تجهیز دوار',g:'spare',stock:5,unit:'عدد',use:.08,rop:6,lead:35},
+{code:'FG-SR-03',co:'siraf',name:'محصول نهایی',g:'finished',stock:2100,unit:'تن',use:95,rop:1200,lead:6},
+{code:'UT-SR-09',co:'siraf',name:'مواد مصرفی آزمایشگاه',g:'utility',stock:18,unit:'بسته',use:.4,rop:12,lead:14},
+{code:'RM-LV-01',co:'lavan',name:'مواد پایه تولید',g:'raw',stock:31,unit:'تن',use:1.2,rop:22,lead:9},
+{code:'SP-LV-11',co:'lavan',name:'موتور پمپ انتقال',g:'spare',stock:2,unit:'عدد',use:.04,rop:2,lead:42},
+{code:'FG-LV-04',co:'lavan',name:'محصول بسته‌بندی‌شده',g:'finished',stock:980,unit:'تن',use:38,rop:500,lead:5},
+{code:'UT-LV-07',co:'lavan',name:'ملزومات بسته‌بندی',g:'utility',stock:9,unit:'هزار عدد',use:.5,rop:11,lead:16},
+{code:'RM-PL-02',co:'pole',name:'مواد خوراک مجتمع',g:'raw',stock:19,unit:'هزار واحد',use:.9,rop:17,lead:20},
+{code:'SP-PL-08',co:'pole',name:'شیر کنترلی یدکی',g:'spare',stock:1,unit:'عدد',use:.03,rop:2,lead:38},
+{code:'FG-PL-01',co:'pole',name:'محصول آماده ارسال',g:'finished',stock:3400,unit:'تن',use:120,rop:1800,lead:7},
+{code:'UT-PL-05',co:'pole',name:'روغن و روانکار',g:'utility',stock:26,unit:'بشکه',use:.7,rop:20,lead:13}];
+const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1});
+function render(){const co=root.querySelector('#sciCompany').value,g=root.querySelector('#sciGroup').value,h=Number(root.querySelector('#sciHorizon').value);
+const rows=items.filter(x=>(co==='all'||x.co===co)&&(g==='all'||x.g===g));
+const low=rows.filter(x=>x.stock<=x.rop),risk=rows.filter(x=>x.lead>30);
+const covers=rows.map(x=>x.stock/x.use).filter(Number.isFinite),avg=covers.length?covers.reduce((a,b)=>a+b,0)/covers.length:0;
+root.querySelector('#sciItems').textContent=fa(rows.length)+' قلم';root.querySelector('#sciLow').textContent=fa(low.length);root.querySelector('#sciCover').textContent=fa(avg)+' روز';root.querySelector('#sciRisk').textContent=fa(risk.length);
+const companyRows=Object.keys(names).map(k=>{const a=rows.filter(x=>x.co===k),cv=a.map(x=>x.stock/x.use);return {k,n:names[k],v:cv.length?cv.reduce((p,c)=>p+c,0)/cv.length:0};}).filter(x=>x.v>0);
+const max=Math.max(1,...companyRows.map(x=>x.v));
+root.querySelector('#sciBars').innerHTML=companyRows.length?companyRows.map(x=>'<div class="sci-barcol"><b>'+fa(x.v)+' روز</b><i style="--h:'+Math.max(4,x.v/max*100)+'%"></i><small>'+x.n.replace('پتروشیمی ','').replace('شیمیایی ','')+'</small></div>').join(''):'<p class="sci-note">برای این فیلتر داده‌ای وجود ندارد.</p>';
+const factors=[1,.82,.65],periods=[0,Math.round(h/2),h];
+root.querySelector('#sciForecast').innerHTML=periods.map((d,i)=>'<div><small>'+(d===0?'امروز':d+' روز آینده')+'</small><b>'+fa(Math.max(0,avg-d*(1-factors[i])*0.22))+'</b><span>روز پوشش نمونه</span></div>').join('');
+root.querySelector('#sciRows').innerHTML=rows.map(x=>{const c=x.stock/x.use,state=x.stock<=x.rop?'danger':c<x.lead?'warn':'';return '<tr><td>'+x.code+'</td><td>'+names[x.co]+'</td><td>'+x.name+'</td><td>'+groupNames[x.g]+'</td><td>'+fa(x.stock)+' '+x.unit+'</td><td>'+fa(x.use)+'</td><td>'+fa(c)+' روز</td><td>'+fa(x.rop)+'</td><td><span class="sci-status '+state+'">'+(state==='danger'?'زیر نقطه سفارش':state==='warn'?'نیازمند پایش':'عادی')+'</span></td></tr>';}).join('')||'<tr><td colspan="9">موردی برای نمایش وجود ندارد.</td></tr>';
+root.querySelector('#sciLog').textContent='نمایش '+fa(rows.length)+' قلم از '+fa(items.length)+' قلم نمونه؛ '+fa(low.length)+' قلم زیر نقطه سفارش و '+fa(risk.length)+' قلم با زمان تأمین طولانی در این فیلتر.';
+}
+['#sciCompany','#sciGroup','#sciHorizon'].forEach(sel=>root.querySelector(sel).addEventListener('change',render));render();})();
+
 function updatePoc(){
  const company=document.getElementById('pocCompany')?.value||'all';
  const period=document.getElementById('pocPeriod')?.value||'month';
