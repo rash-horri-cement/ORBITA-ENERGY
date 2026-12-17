@@ -610,6 +610,10 @@
 
 /* Market intelligence and export opportunity center */
 .mkt-wrap{display:grid;gap:14px}.mkt-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.mkt-toolbar label{display:grid;gap:6px;color:var(--muted);font-size:12px}.mkt-toolbar select{min-width:145px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}.mkt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mkt-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.mkt-value{font-size:27px;font-weight:800;margin:8px 0}.mkt-muted{font-size:12px;color:var(--muted)}.mkt-columns{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.mkt-table-wrap{overflow:auto}.mkt-table{border-collapse:collapse;width:100%;min-width:680px;font-size:12px}.mkt-table th,.mkt-table td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}.mkt-table th{color:var(--muted)}.mkt-bars{display:grid;gap:12px}.mkt-bar-row{display:grid;grid-template-columns:105px minmax(60px,1fr) 58px;gap:9px;align-items:center;font-size:12px}.mkt-bar{height:10px;border-radius:20px;background:var(--bg2);overflow:hidden}.mkt-bar i{height:100%;display:block;background:linear-gradient(90deg,#bd8b35,#f0c46a)}.mkt-pill{display:inline-block;border:1px solid var(--line);border-radius:18px;padding:4px 8px;white-space:nowrap;color:var(--muted);font-size:11px}.mkt-scenario{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mkt-scenario .mkt-card{background:var(--bg2)}.mkt-opportunity{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.mkt-btn{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:7px;padding:6px 9px;cursor:pointer}.mkt-btn:disabled{opacity:.55;cursor:default}@media(max-width:850px){.mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mkt-columns{grid-template-columns:1fr}}@media(max-width:520px){.mkt-grid{grid-template-columns:1fr 1fr}.mkt-scenario{grid-template-columns:1fr}.mkt-bar-row{grid-template-columns:85px minmax(50px,1fr) 48px}}
+
+/* ORBITA logistics & delivery intelligence */
+.lgx-wrap{display:grid;gap:14px}.lgx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.lgx-card,.lgx-panel{background:var(--panel,rgba(255,255,255,.035));border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.lgx-k{font-size:11px;color:var(--muted)}.lgx-v{font-size:24px;font-weight:800;margin:7px 0}.lgx-sub{font-size:10px;color:var(--muted)}.lgx-two{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.lgx-bars{display:grid;gap:12px}.lgx-barline{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:8px;font-size:11px}.lgx-track{height:9px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}.lgx-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#d49a32,#f0c46c)}.lgx-table{width:100%;border-collapse:collapse;font-size:11px;min-width:700px}.lgx-table th,.lgx-table td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.lgx-table th{color:var(--muted);font-weight:600}.lgx-pill{display:inline-block;padding:4px 8px;border-radius:20px;background:rgba(212,154,50,.13);color:#e7bd69;font-size:10px}.lgx-pill.ok{background:rgba(63,166,117,.13);color:#6bc99a}.lgx-pill.warn{background:rgba(220,154,55,.14);color:#e7bd69}.lgx-pill.bad{background:rgba(210,85,75,.14);color:#f18a80}.lgx-actions{display:flex;gap:8px;flex-wrap:wrap}.lgx-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:8px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}.lgx-btn:hover{border-color:#d49a32}.lgx-note{font-size:10px;color:var(--muted);line-height:1.9}.lgx-filter{display:flex;gap:8px;flex-wrap:wrap}.lgx-filter input,.lgx-filter select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:11px;min-width:130px}
+@media(max-width:850px){.lgx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lgx-two{grid-template-columns:1fr}.lgx-barline{grid-template-columns:85px 1fr 35px}}
 </style></style></style></style></style>
 </style>
 <style id="orbita-energy-theme">
@@ -973,7 +977,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
 <button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="hse"><span class="ico">✚</span>ریسک و HSE</button>
-<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>
+<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>\n<button data-page="logisticscenter"><span class="ico">⇢</span>لجستیک، حمل و تحویل</button>
 <button data-page="finance"><span class="ico">＄</span>مالی و بودجه</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
@@ -1509,7 +1513,45 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
  </div>
 </section>
 
-<section class="section" id="revenuecycle">
+
+<section class="section" id="logisticscenter">
+ <div class="pagehead"><div><h1>مرکز هوشمندی لجستیک، حمل و تحویل</h1><p>کنترل برنامه بارگیری، گردش محموله، اسناد حمل، تحویل و عملکرد ناوگان</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">محیط نمایشی ORBITA — تمام محموله‌ها، مسیرها، شرکت‌های حمل، زمان‌ها و شاخص‌ها ساختگی هستند. هیچ موقعیت‌یابی زنده، ارتباط GPS، سامانه بندری، گمرک، شرکت حمل یا سند واقعی متصل نیست.</div>
+ <div class="lgx-wrap">
+  <div class="lgx-grid">
+   <div class="lgx-card"><div class="lgx-k">محموله‌های در جریان</div><div class="lgx-v" id="lgxActive">۲۸</div><div class="lgx-sub">در مسیر یا در انتظار تخلیه</div></div>
+   <div class="lgx-card"><div class="lgx-k">تحویل به‌موقع</div><div class="lgx-v" id="lgxOnTime">۹۲٪</div><div class="lgx-sub">شاخص نمونه عملکرد تحویل</div></div>
+   <div class="lgx-card"><div class="lgx-k">در انتظار اسناد</div><div class="lgx-v" id="lgxDocs">۶</div><div class="lgx-sub">پرونده‌های نیازمند تکمیل</div></div>
+   <div class="lgx-card"><div class="lgx-k">ریسک تأخیر</div><div class="lgx-v" id="lgxRisk">۴</div><div class="lgx-sub">محموله‌های نیازمند پیگیری</div></div>
+  </div>
+  <div class="lgx-two">
+   <div class="lgx-panel"><h3>ترکیب وضعیت محموله‌ها</h3><div class="lgx-bars">
+    <div class="lgx-barline"><span>در حال حمل</span><div class="lgx-track"><div class="lgx-fill" style="width:68%"></div></div><b>۲۸</b></div>
+    <div class="lgx-barline"><span>بارگیری</span><div class="lgx-track"><div class="lgx-fill" style="width:34%"></div></div><b>۱۴</b></div>
+    <div class="lgx-barline"><span>تحویل‌شده</span><div class="lgx-track"><div class="lgx-fill" style="width:82%"></div></div><b>۳۴</b></div>
+    <div class="lgx-barline"><span>توقف / تأخیر</span><div class="lgx-track"><div class="lgx-fill" style="width:10%;background:#c96c58"></div></div><b>۴</b></div>
+   </div><p class="lgx-note">تعدادها برای نمایش گردش عملیات ساخته شده‌اند و با آمار KPIها لزوماً جمع‌پذیر نیستند.</p></div>
+   <div class="lgx-panel"><h3>گلوگاه‌های لجستیکی</h3><div id="lgxBottlenecks"></div><p class="lgx-note">اولویت‌ها نمونه‌اند؛ در نسخه عملیاتی باید بر اساس SLA، قرارداد حمل و رویدادهای ثبت‌شده محاسبه شوند.</p></div>
+  </div>
+  <div class="lgx-panel">
+   <div class="pagehead" style="margin-bottom:12px"><div><h3>دفتر کنترل محموله‌ها</h3><p>جستجو و فیلتر وضعیت برای بررسی پرونده‌های نمونه</p></div><div class="lgx-actions"><button class="lgx-btn" id="lgxExport">خروجی CSV</button></div></div>
+   <div class="lgx-filter" style="margin-bottom:12px"><input id="lgxSearch" placeholder="جستجوی کد، محصول یا مقصد…"><select id="lgxCompany"><option value="">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>تجارت بین‌الملل سکو</option></select><select id="lgxStatus"><option value="">همه وضعیت‌ها</option><option>در حال حمل</option><option>در انتظار بارگیری</option><option>نیازمند اسناد</option><option>تحویل‌شده</option><option>دارای تأخیر</option></select></div>
+   <div style="overflow:auto"><table class="lgx-table"><thead><tr><th>کد محموله</th><th>شرکت</th><th>محصول</th><th>مقصد</th><th>روش حمل</th><th>وضعیت</th><th>تحویل برنامه‌ای</th><th>اقدام</th></tr></thead><tbody id="lgxRows"></tbody></table></div>
+   <div class="lgx-note" id="lgxCount" style="margin-top:9px"></div>
+  </div>
+  <div class="lgx-two">
+   <div class="lgx-panel"><h3>چک‌لیست آمادگی تحویل</h3><div id="lgxChecklist"></div></div>
+   <div class="lgx-panel"><h3>شاخص عملکرد پیمانکاران حمل</h3><div id="lgxCarriers"></div></div>
+  </div>
+  <div class="lgx-panel"><h3>گردش استاندارد محموله</h3><div class="lgx-grid">
+   <div><span class="lgx-pill">مرحله ۱</span><h4>آماده‌سازی</h4><p class="lgx-note">تأیید سفارش، موجودی، کیفیت و ظرفیت بارگیری</p></div>
+   <div><span class="lgx-pill">مرحله ۲</span><h4>بارگیری</h4><p class="lgx-note">تخصیص وسیله حمل، توزین، پلمب و ثبت خروج</p></div>
+   <div><span class="lgx-pill">مرحله ۳</span><h4>حمل و اسناد</h4><p class="lgx-note">ثبت رویدادهای مسیر، بیمه و اسناد صادراتی</p></div>
+   <div><span class="lgx-pill">مرحله ۴</span><h4>تحویل و بستن</h4><p class="lgx-note">رسید تحویل، مغایرت، هزینه نهایی و تأیید صورتحساب</p></div>
+  </div></div>
+ </div>
+</section>
+\n<section class="section" id="revenuecycle">
  <div class="pagehead"><div><h1>مرکز فروش، قرارداد و چرخه درآمد هلدینگ</h1><p>پایش مسیر سفارش تا قرارداد، تحویل، صورتحساب، وصول و سودآوری</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
  <div class="alert" style="margin-bottom:14px">نسخه نمایشی چرخه درآمد — تمام مشتریان، سفارش‌ها، مبالغ، قراردادها، موعدها و شاخص‌ها ساختگی و صرفاً برای نمایش هستند. این بخش به CRM، ERP، سامانه قراردادها، انبار، حمل، صورتحساب یا بانک متصل نیست و هیچ سند یا تراکنش واقعی ثبت نمی‌کند.</div>
  <style>
@@ -2360,6 +2402,36 @@ $('mktMarketRows').innerHTML=rows.map(x=>'<tr><td>'+products[x.p]+'</td><td>'+re
 const scenarios=[['سناریوی پایه','تداوم نسبی عرضه و تقاضا','شاخص ۱۰۰'],['سناریوی فشار','افزایش هزینه حمل یا محدودیت عرضه','شاخص ۹۲'],['سناریوی رشد','تقویت تقاضا و بهبود دسترسی بازار','شاخص ۱۱۰']];$('mktScenarios').innerHTML=scenarios.map((x,i)=>'<div class="mkt-card"><b>'+x[0]+'</b><div class="mkt-value" style="font-size:19px">'+x[2]+'</div><div class="mkt-muted">'+x[1]+'</div></div>').join('');
 const opp=opportunities.filter(x=>(p==='all'||x[1].includes(products[p]))&&(r==='all'||x[2]===regions[r]));$('mktOpportunityList').innerHTML=(opp.length?opp:opportunities.slice(0,2)).map((x,i)=>'<div class="mkt-opportunity"><span><b>'+x[0]+' · '+x[1]+'</b><div class="mkt-muted">'+x[2]+' · '+x[3]+'</div></span><span class="mkt-pill">سرنخ نمایشی</span></div>').join('');}
 ['mktProduct','mktRegion','mktHorizon'].forEach(id=>$(id).addEventListener('change',render));render();})();
+
+/* ORBITA Logistics Intelligence — illustrative client-side module */
+(function(){
+const $=id=>document.getElementById(id);
+const shipments=[
+{code:'LG-1405-021',company:'پتروشیمی سبلان',product:'متانول',dest:'چین',mode:'دریایی',status:'در حال حمل',eta:'۱۴۰۵/۰۹/۲۸'},
+{code:'LG-1405-022',company:'سیراف انرژی',product:'میعانات',dest:'امارات',mode:'دریایی',status:'در انتظار بارگیری',eta:'۱۴۰۵/۰۹/۲۴'},
+{code:'LG-1405-023',company:'شیمیایی لاوان',product:'محصول شیمیایی',dest:'ترکیه',mode:'زمینی',status:'نیازمند اسناد',eta:'۱۴۰۵/۰۹/۲۶'},
+{code:'LG-1405-024',company:'تجارت بین‌الملل سکو',product:'قیر',dest:'هند',mode:'دریایی',status:'دارای تأخیر',eta:'۱۴۰۵/۰۹/۲۱'},
+{code:'LG-1405-025',company:'پتروشیمی سبلان',product:'متانول',dest:'عمان',mode:'دریایی',status:'تحویل‌شده',eta:'۱۴۰۵/۰۹/۱۸'},
+{code:'LG-1405-026',company:'سیراف انرژی',product:'خوراک مایع',dest:'بندرعباس',mode:'جاده‌ای',status:'در حال حمل',eta:'۱۴۰۵/۰۹/۲۵'},
+{code:'LG-1405-027',company:'شیمیایی لاوان',product:'گوگرد',dest:'آفریقا',mode:'دریایی',status:'نیازمند اسناد',eta:'۱۴۰۵/۰۹/۲۹'},
+{code:'LG-1405-028',company:'تجارت بین‌الملل سکو',product:'قیر',dest:'کنیا',mode:'دریایی',status:'در حال حمل',eta:'۱۴۰۵/۰۹/۳۰'}
+];
+const safe=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pill(st){let c=st==='تحویل‌شده'?'ok':st==='دارای تأخیر'?'bad':st==='نیازمند اسناد'?'warn':'';return '<span class="lgx-pill '+c+'">'+safe(st)+'</span>'}
+function render(){
+const q=$('lgxSearch').value.trim().toLowerCase(),co=$('lgxCompany').value,st=$('lgxStatus').value;
+const rows=shipments.filter(x=>(!q||(x.code+' '+x.product+' '+x.dest).toLowerCase().includes(q))&&(!co||x.company===co)&&(!st||x.status===st));
+$('lgxRows').innerHTML=rows.map((x,i)=>'<tr><td><b>'+safe(x.code)+'</b></td><td>'+safe(x.company)+'</td><td>'+safe(x.product)+'</td><td>'+safe(x.dest)+'</td><td>'+safe(x.mode)+'</td><td>'+pill(x.status)+'</td><td>'+safe(x.eta)+'</td><td><button class="lgx-btn" data-lgx-follow="'+safe(x.code)+'">ثبت پیگیری</button></td></tr>').join('')||'<tr><td colspan="8">موردی مطابق فیلترها یافت نشد.</td></tr>';
+$('lgxCount').textContent='نمایش '+rows.length+' پرونده از '+shipments.length+' پرونده نمونه';
+}
+$('lgxBottlenecks').innerHTML=[['تکمیل اسناد صادراتی','۳ پرونده','warn'],['هماهنگی پنجره بارگیری','۲ پرونده','warn'],['تأیید رسید تحویل','۱ پرونده','bad']].map(x=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)"><span>'+x[0]+'</span><span class="lgx-pill '+x[2]+'">'+x[1]+'</span></div>').join('');
+$('lgxChecklist').innerHTML=['تأیید سفارش و شرایط تحویل','تأیید موجودی و کنترل کیفیت','رزرو ظرفیت بارگیری و وسیله حمل','بیمه، بارنامه و اسناد صادراتی','رسید تحویل و ثبت مغایرت'].map((x,i)=>'<label style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px"><input type="checkbox" '+(i<2?'checked':'')+' disabled> '+x+'</label>').join('');
+$('lgxCarriers').innerHTML=[['ناوگان الف','۹۶٪'],['ناوگان ب','۹۱٪'],['پیمانکار ج','۸۷٪']].map(x=>'<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px"><b>'+x[0]+'</b><span>'+x[1]+'</span></div><div class="lgx-track"><div class="lgx-fill" style="width:'+x[1]+'"></div></div></div>').join('');
+['lgxSearch','lgxCompany','lgxStatus'].forEach(id=>$(id).addEventListener('input',render));
+$('lgxRows').addEventListener('click',e=>{const b=e.target.closest('[data-lgx-follow]');if(!b)return;b.textContent='پیگیری ثبت شد';b.disabled=true;b.title='صرفاً در همین نشست مرورگر';});
+$('lgxExport').addEventListener('click',()=>{const rows=[['کد','شرکت','محصول','مقصد','روش حمل','وضعیت','تحویل برنامه‌ای'],...shipments.map(x=>[x.code,x.company,x.product,x.dest,x.mode,x.status,x.eta])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='orbita-logistics-demo.csv';a.click();URL.revokeObjectURL(a.href);});
+render();
+})();
 </script>
 <script id="orbita-revenue-cycle-script">
 (()=>{const root=document.getElementById('revenuecycle');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
