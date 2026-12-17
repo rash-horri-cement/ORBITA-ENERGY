@@ -9,6 +9,8 @@ This is a starter implementation, not a production deployment. The GitHub Pages 
 4. Run from this directory: `docker compose up --build`.
 5. Apply the schema automatically on the first empty database volume. Existing volumes are not reinitialized.
 6. Open `http://127.0.0.1:8000/docs` only on the local machine.
+7. The API connects as `orbita_api`, a dedicated PostgreSQL role granted SELECT only. The database owner credentials are used only by the database container during first-time initialization.
+
 
 ## Implemented starter routes
 - `/health/live`, `/health/ready`
@@ -23,7 +25,7 @@ Tokens must be signed with RS256 and contain standard OIDC claims. Company-limit
 - Replace the placeholder identity-provider values; never disable JWT validation.
 - Add automated tests, database migrations, secret management, TLS termination, rate limiting, structured audit logging and backup/restore drills.
 - Review all SQL and authorization rules with the data owner and security team.
-- Use a read-only database role for dashboard queries. Do not expose database ports publicly.
+- Keep the API on its dedicated SELECT-only database role. Do not expose database ports publicly.
 - Connect OT data only through an approved read-only historian/gateway in a segmented OT/DMZ design. No PLC/DCS command route is included.
 - Do not use real operational data until company/site scopes, retention, data classification and access approvals are signed off.
 
