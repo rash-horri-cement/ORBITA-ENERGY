@@ -38,8 +38,10 @@ def _authorized_company_ids(principal: dict[str, Any]) -> list[str]:
     if not isinstance(raw_ids, list) or not raw_ids:
         raise HTTPException(status_code=403, detail="Company-scoped token is required")
     try:
-        # Canonicalize UUIDs before passing them to PostgreSQL.
-        return [str(UUID(value)) for value in raw_ids if isinstance(value, str)]
+        # Reject the entire claim if any entry is malformed; never silently widen or alter scope.
+        if not all(isinstance(value, str) for value in raw_ids):
+            raise ValueError("company_ids must contain only strings")
+        return [str(UUID(value)) for value in raw_ids]
     except (ValueError, TypeError) as exc:
         raise HTTPException(status_code=403, detail="Invalid company scope claim") from exc
 
