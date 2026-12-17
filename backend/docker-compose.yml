@@ -1,13 +1,16 @@
 services:
   db:
-    image: postgres:16
+    build:
+      context: .
+      dockerfile: db/Dockerfile
     environment:
       POSTGRES_DB: orbita
       POSTGRES_USER: orbita
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your shell}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Set API_DB_PASSWORD in backend/.env}
     volumes:
       - orbita_pgdata:/var/lib/postgresql/data
-      - ../database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U orbita -d orbita"]
       interval: 10s
