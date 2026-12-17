@@ -973,6 +973,7 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <button data-page="monitor"><span class="ico">▣</span>مانیتورینگ کامل</button>
 <button data-page="procurement"><span class="ico">▣</span>خرید و قراردادها</button>
 <button data-page="hse"><span class="ico">✚</span>ریسک و HSE</button>
+<button data-page="revenuecycle"><span class="ico">⇄</span>فروش، قرارداد و درآمد</button>
 <button data-page="finance"><span class="ico">＄</span>مالی و بودجه</button>
 <button data-page="datahub"><span class="ico">▧</span>معماری و بانک داده</button>
 </nav><div class="sidefoot">ORBITA ENERGY<br>نسخه نمایشی مدیریتی · ۱۴۰۵<br>تمام داده‌ها در این نسخه آزمایشی هستند.</div></aside>
@@ -1507,6 +1508,59 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
   <div class="mkt-card"><h3 style="margin-top:0">چک‌لیست ارزیابی فرصت صادراتی</h3><div class="mkt-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>۱. اعتبارسنجی بازار</b><div class="mkt-muted">تقاضا، رقبا، مشخصات محصول و محدودیت‌های وارداتی</div></div><div><b>۲. امکان‌سنجی تحویل</b><div class="mkt-muted">ظرفیت قابل تعهد، بسته‌بندی، حمل، بیمه و اسناد</div></div><div><b>۳. ارزیابی تجاری</b><div class="mkt-muted">شرایط پرداخت، اعتبار طرف مقابل، ریسک قرارداد و حاشیه مشارکت</div></div></div></div>
  </div>
 </section>
+
+<section class="section" id="revenuecycle">
+ <div class="pagehead"><div><h1>مرکز فروش، قرارداد و چرخه درآمد هلدینگ</h1><p>پایش مسیر سفارش تا قرارداد، تحویل، صورتحساب، وصول و سودآوری</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
+ <div class="alert" style="margin-bottom:14px">نسخه نمایشی چرخه درآمد — تمام مشتریان، سفارش‌ها، مبالغ، قراردادها، موعدها و شاخص‌ها ساختگی و صرفاً برای نمایش هستند. این بخش به CRM، ERP، سامانه قراردادها، انبار، حمل، صورتحساب یا بانک متصل نیست و هیچ سند یا تراکنش واقعی ثبت نمی‌کند.</div>
+ <style>
+ #revenuecycle .rc-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 16px}
+ #revenuecycle .rc-toolbar label{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+ #revenuecycle select,#revenuecycle input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px;font:inherit}
+ #revenuecycle .rc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+ #revenuecycle .rc-card,#revenuecycle .rc-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+ #revenuecycle .rc-k{font-size:11px;color:var(--muted)} #revenuecycle .rc-v{font-size:22px;font-weight:800;margin:6px 0} #revenuecycle .rc-sub{font-size:10px;color:var(--muted)}
+ #revenuecycle .rc-columns{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:12px 0}
+ #revenuecycle .rc-panel h3{font-size:13px;margin:0 0 12px}
+ #revenuecycle .rc-stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #revenuecycle .rc-stage div{background:var(--mint);border-radius:9px;padding:10px 5px;text-align:center}
+ #revenuecycle .rc-stage b{display:block;font-size:19px;color:var(--green)} #revenuecycle .rc-stage span{font-size:10px}
+ #revenuecycle .rc-bar{height:9px;background:var(--mint);border-radius:8px;overflow:hidden;margin:6px 0 12px}
+ #revenuecycle .rc-bar i{display:block;height:100%;background:var(--amber);border-radius:8px}
+ #revenuecycle .rc-tablewrap{overflow:auto} #revenuecycle table{width:100%;border-collapse:collapse;min-width:720px;font-size:11px}
+ #revenuecycle th,#revenuecycle td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+ #revenuecycle th{color:var(--muted);font-weight:600;background:var(--bg)}
+ #revenuecycle .rc-pill{padding:4px 7px;border-radius:20px;background:var(--mint);font-size:10px}
+ #revenuecycle .rc-action{border:1px solid var(--line);background:transparent;color:var(--green);border-radius:7px;padding:5px 8px;font:inherit}
+ #revenuecycle .rc-note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:10px}
+ @media(max-width:900px){#revenuecycle .rc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#revenuecycle .rc-columns{grid-template-columns:1fr}}
+ @media(max-width:520px){#revenuecycle .rc-stage{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ </style>
+ <div class="rc-toolbar">
+  <label>شرکت <select id="rcCompany"><option value="all">همه شرکت‌ها</option><option>پتروشیمی سبلان</option><option>سیراف انرژی</option><option>شیمیایی لاوان</option><option>قطب پتروشیمی سپهر لاوان</option><option>تجارت بین‌الملل سکو</option></select></label>
+  <label>محصول <select id="rcProduct"><option value="all">همه محصولات</option><option>متانول</option><option>اوره</option><option>گوگرد</option><option>قیر</option></select></label>
+  <label>وضعیت <select id="rcStatus"><option value="all">همه وضعیت‌ها</option><option>در مذاکره</option><option>قرارداد فعال</option><option>در تحویل</option><option>صورتحساب صادرشده</option><option>در انتظار وصول</option><option>تسویه‌شده</option></select></label>
+  <label>جستجو <input id="rcSearch" placeholder="شماره سفارش یا خریدار" /></label>
+ </div>
+ <div class="rc-grid">
+  <div class="rc-card"><div class="rc-k">ارزش سفارش‌های نمونه</div><div class="rc-v" id="rcOrders">۰</div><div class="rc-sub">میلیارد تومان · نمایشی</div></div>
+  <div class="rc-card"><div class="rc-k">ارزش قراردادهای فعال</div><div class="rc-v" id="rcContracts">۰</div><div class="rc-sub">میلیارد تومان · نمایشی</div></div>
+  <div class="rc-card"><div class="rc-k">مطالبات باز</div><div class="rc-v" id="rcReceivable">۰</div><div class="rc-sub">میلیارد تومان · نمایشی</div></div>
+  <div class="rc-card"><div class="rc-k">نرخ وصول صورتحساب</div><div class="rc-v" id="rcCollection">۰٪</div><div class="rc-sub">نسبت وصول‌شده به صورتحساب‌شده</div></div>
+ </div>
+ <div class="rc-panel"><h3>قیف چرخه درآمد</h3><div class="rc-stage" id="rcStages">
+  <div><b>۰</b><span>سفارش</span></div><div><b>۰</b><span>قرارداد</span></div><div><b>۰</b><span>برنامه تحویل</span></div><div><b>۰</b><span>تحویل تأییدشده</span></div><div><b>۰</b><span>صورتحساب</span></div><div><b>۰</b><span>وصول</span></div>
+ </div><div class="rc-note">تعداد پرونده‌ها در هر مرحله از داده‌های نمونه محاسبه می‌شود؛ عبور از مراحل در این نسخه صرفاً نمایشی است.</div></div>
+ <div class="rc-columns">
+  <div class="rc-panel"><h3>وضعیت ارزش مالی در چرخه</h3><div id="rcWaterfall"></div></div>
+  <div class="rc-panel"><h3>کنترل‌های کلیدی درآمد</h3><div id="rcControls"></div></div>
+ </div>
+ <div class="rc-panel"><h3>دفتر سفارش‌ها و قراردادهای نمونه</h3><div class="rc-tablewrap"><table><thead><tr><th>شماره پرونده</th><th>شرکت</th><th>خریدار نمونه</th><th>محصول</th><th>ارزش (میلیارد تومان)</th><th>مرحله</th><th>موعد اقدام</th><th>پیگیری</th></tr></thead><tbody id="rcRows"></tbody></table></div><div class="rc-note">دکمه پیگیری فقط برچسب همان ردیف را در مرورگر تغییر می‌دهد؛ هیچ ایمیل، اعلان، تأیید قرارداد، تحویل یا ثبت مالی واقعی انجام نمی‌شود.</div></div>
+ <div class="rc-columns">
+  <div class="rc-panel"><h3>ماتریس کنترل اسناد و تطبیق</h3><div class="rc-note">پیش از شناسایی درآمد، تطبیق سفارش خرید مشتری، نسخه نهایی قرارداد، مشخصات محصول و کیفیت، مقدار تحویل تأییدشده، بارنامه/اسناد حمل، صورتحساب و رسید وصول ضروری است. شناسایی درآمد باید طبق سیاست حسابداری مصوب و شرایط انتقال کنترل بررسی شود.</div><div id="rcDocChecks"></div></div>
+  <div class="rc-panel"><h3>اولویت‌های مدیریتی</h3><div id="rcPriorities"></div></div>
+ </div>
+</section>
+
 <section class="section" id="finance">
  <div class="pagehead"><div><h1>مرکز مدیریت مالی و بودجه هلدینگ</h1><p>پایش بودجه، هزینه‌های عملیاتی، جریان نقدینگی، مطالبات و تعهدات شرکت‌های گروه</p></div><div class="date">دوره نمونه: آذر ۱۴۰۵</div></div>
  <div class="alert" style="margin-bottom:14px">محیط نمایشی مالی — همه ارقام، نسبت‌ها، مانده‌ها و شرکت‌ها نمونه‌سازی شده‌اند. این صفحه به ERP، حسابداری، بانک یا سامانه مالی متصل نیست و مبنای تصمیم یا ثبت حسابداری واقعی نیست.</div>
@@ -2306,4 +2360,31 @@ $('mktMarketRows').innerHTML=rows.map(x=>'<tr><td>'+products[x.p]+'</td><td>'+re
 const scenarios=[['سناریوی پایه','تداوم نسبی عرضه و تقاضا','شاخص ۱۰۰'],['سناریوی فشار','افزایش هزینه حمل یا محدودیت عرضه','شاخص ۹۲'],['سناریوی رشد','تقویت تقاضا و بهبود دسترسی بازار','شاخص ۱۱۰']];$('mktScenarios').innerHTML=scenarios.map((x,i)=>'<div class="mkt-card"><b>'+x[0]+'</b><div class="mkt-value" style="font-size:19px">'+x[2]+'</div><div class="mkt-muted">'+x[1]+'</div></div>').join('');
 const opp=opportunities.filter(x=>(p==='all'||x[1].includes(products[p]))&&(r==='all'||x[2]===regions[r]));$('mktOpportunityList').innerHTML=(opp.length?opp:opportunities.slice(0,2)).map((x,i)=>'<div class="mkt-opportunity"><span><b>'+x[0]+' · '+x[1]+'</b><div class="mkt-muted">'+x[2]+' · '+x[3]+'</div></span><span class="mkt-pill">سرنخ نمایشی</span></div>').join('');}
 ['mktProduct','mktRegion','mktHorizon'].forEach(id=>$(id).addEventListener('change',render));render();})();
-</script></body></html>
+</script>
+<script id="orbita-revenue-cycle-script">
+(()=>{const root=document.getElementById('revenuecycle');if(!root||root.dataset.ready)return;root.dataset.ready='1';const $=id=>document.getElementById(id);
+const deals=[
+{id:'RC-1405-021',company:'پتروشیمی سبلان',buyer:'خریدار منطقه‌ای الف',product:'متانول',value:420,status:'در انتظار وصول',due:'۱۴۰۵/۰۹/۲۸',invoice:300,paid:180,stage:5},
+{id:'RC-1405-022',company:'سیراف انرژی',buyer:'مشتری صنعتی ب',product:'متانول',value:310,status:'در تحویل',due:'۱۴۰۵/۱۰/۰۵',invoice:0,paid:0,stage:3},
+{id:'RC-1405-023',company:'شیمیایی لاوان',buyer:'خریدار منطقه‌ای پ',product:'گوگرد',value:95,status:'قرارداد فعال',due:'۱۴۰۵/۱۰/۱۲',invoice:0,paid:0,stage:2},
+{id:'RC-1405-024',company:'قطب پتروشیمی سپهر لاوان',buyer:'مشتری نمونه ت',product:'اوره',value:260,status:'صورتحساب صادرشده',due:'۱۴۰۵/۰۹/۲۵',invoice:210,paid:70,stage:4},
+{id:'RC-1405-025',company:'تجارت بین‌الملل سکو',buyer:'خریدار صادراتی ث',product:'قیر',value:180,status:'در مذاکره',due:'۱۴۰۵/۱۰/۱۸',invoice:0,paid:0,stage:1},
+{id:'RC-1405-026',company:'پتروشیمی سبلان',buyer:'خریدار منطقه‌ای ج',product:'متانول',value:150,status:'تسویه‌شده',due:'۱۴۰۵/۰۹/۲۰',invoice:150,paid:150,stage:5}
+];
+const money=n=>Math.round(n).toLocaleString('fa-IR');const pct=n=>Math.round(n).toLocaleString('fa-IR')+'٪';
+function render(){const c=$('rcCompany').value,p=$('rcProduct').value,st=$('rcStatus').value,q=$('rcSearch').value.trim().toLowerCase();
+const rows=deals.filter(d=>(c==='all'||d.company===c)&&(p==='all'||d.product===p)&&(st==='all'||d.status===st)&&(!q||(d.id+' '+d.buyer).toLowerCase().includes(q)));
+const sum=k=>rows.reduce((a,d)=>a+d[k],0),orders=sum('value'),contracts=rows.filter(d=>d.stage>=2).reduce((a,d)=>a+d.value,0),invoice=sum('invoice'),paid=sum('paid'),receivable=invoice-paid;
+$('rcOrders').textContent=money(orders);$('rcContracts').textContent=money(contracts);$('rcReceivable').textContent=money(receivable);$('rcCollection').textContent=pct(invoice?paid/invoice*100:0);
+const stageLabels=['سفارش','قرارداد','برنامه تحویل','تحویل تأییدشده','صورتحساب','وصول'];$('rcStages').innerHTML=stageLabels.map((x,i)=>'<div><b>'+rows.filter(d=>d.stage>=i+1).length.toLocaleString('fa-IR')+'</b><span>'+x+'</span></div>').join('');
+const metrics=[['ارزش کل سفارش',orders],['ارزش قراردادهای فعال',contracts],['صورتحساب صادرشده',invoice],['وصول‌شده',paid],['مطالبات باز',receivable]];
+$('rcWaterfall').innerHTML=metrics.map((x,i)=>'<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:11px"><span>'+x[0]+'</span><b>'+money(x[1])+'</b></div><div class="rc-bar"><i style="width:'+Math.min(100,orders?x[1]/orders*100:0)+'%"></i></div></div>').join('');
+const overdue=rows.filter(d=>d.status==='در انتظار وصول'||d.status==='صورتحساب صادرشده').length;
+$('rcControls').innerHTML=[['پرونده‌های نیازمند پیگیری وصول',overdue],['قرارداد و مراحل بعد از مذاکره',rows.filter(d=>d.stage>=2).length],['پرونده‌های در مرحله مذاکره',rows.filter(d=>d.stage===1).length],['پرونده‌های تسویه‌شده',rows.filter(d=>d.status==='تسویه‌شده').length]].map(x=>'<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px"><span>'+x[0]+'</span><b>'+x[1].toLocaleString('fa-IR')+'</b></div>').join('');
+$('rcRows').innerHTML=rows.map(d=>'<tr><td>'+d.id+'</td><td>'+d.company+'</td><td>'+d.buyer+'</td><td>'+d.product+'</td><td>'+money(d.value)+'</td><td><span class="rc-pill">'+d.status+'</span></td><td>'+d.due+'</td><td><button class="rc-action" data-rc-follow="'+d.id+'">ثبت پیگیری</button></td></tr>').join('')||'<tr><td colspan="8">موردی با این فیلترها یافت نشد.</td></tr>';
+$('rcDocChecks').innerHTML=['تطبیق سفارش و قرارداد','تأیید مقدار و کیفیت تحویل','تکمیل اسناد حمل و تحویل','صدور صورتحساب مطابق قرارداد','ثبت و تطبیق رسید بانکی'].map((x,i)=>'<div style="display:flex;gap:8px;align-items:center;padding:7px 0;font-size:11px"><span style="color:var(--amber)">●</span>'+x+' <span style="margin-right:auto;color:var(--muted)">کنترل نمونه '+(i+1)+'</span></div>').join('');
+$('rcPriorities').innerHTML=['تمرکز بر وصول مطالبات سررسیدشده و تطبیق صورتحساب با رسید بانکی','کنترل تعهدات تحویل و ظرفیت قابل تعهد پیش از امضای قرارداد','پایش حاشیه مشارکت پس از هزینه محصول، حمل، بیمه و هزینه‌های مالی','تفکیک درآمد تحقق‌یافته از سفارش، پیش‌فاکتور و قرارداد امضاشده'].map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.8">• '+x+'</div>').join('');
+}
+root.addEventListener('click',e=>{const b=e.target.closest('[data-rc-follow]');if(b){b.textContent='پیگیری ثبت شد';b.disabled=true;}});['rcCompany','rcProduct','rcStatus','rcSearch'].forEach(id=>$(id).addEventListener('input',render));render();})();
+</script>
+</body></html>
