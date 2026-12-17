@@ -83,3 +83,27 @@ def test_missing_database_assignment_is_denied(monkeypatch):
     with pytest.raises(HTTPException) as error:
         authorization.authorized_access(principal(), "org:read")
     assert error.value.status_code == 403
+
+
+def test_extract_scopes_normalizes_string_and_list_claims():
+    from app.security import extract_scopes
+    assert extract_scopes({"scope": "production:read alerts:read"}) == {
+        "production:read", "alerts:read"
+    }
+    assert extract_scopes({"scope": ["production:read", "alerts:read"]}) == {
+        "production:read", "alerts:read"
+    }
+
+
+@pytest.mark.parametrize("claim", [None, 42, {"value": "production:read"}, ["production:read", 42]])
+def test_extract_scopes_fails_closed_for_malformed_claims(claim):
+    from app.security import extract_scopes
+    assert extract_scopes({"scope": claim}) == set()
+
+
+def test_scope_dependency_rejects_missing_permission():
+    from app.security import require_scope
+    dependency = require_scope("production:read")
+    with pytest.raises(HTTPException) as error:
+        dependency({"iss": ISSUER, "sub": "user-123", "scope": "alerts:read"})
+    assert error.value.status_code == 403
