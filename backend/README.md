@@ -7,7 +7,7 @@ This is a secured-read-only API starter, not a production deployment. GitHub Pag
 2. Copy `.env.example` to `.env`; configure the real OIDC issuer, audience and JWKS URL.
 3. Set strong local-only values for `POSTGRES_PASSWORD` and `API_DB_PASSWORD`.
 4. Run `docker compose up --build` from this directory.
-5. The schema is initialized automatically only when PostgreSQL starts with an empty data volume. Existing volumes require a reviewed migration; changing `database/schema.sql` does not update an existing database.
+5. The schema is initialized automatically only when PostgreSQL starts with an empty data volume. Existing volumes require a reviewed migration; changing `database/schema.sql` does not update an existing database. Migration 002 is at `database/migrations/002_rbac.sql`; take a backup and obtain change approval before applying it to an existing database.
 6. Open `http://127.0.0.1:8000/docs` locally. The API port is bound to loopback only.
 
 ## Read-only API
@@ -31,7 +31,7 @@ All collection endpoints enforce both the OIDC token scope and database-backed r
 - `people_analyst`: aggregate workforce data only.
 - `auditor`: organization, KPI and alert read access.
 
-The SQL schema seeds role definitions and permission mappings. It does not create users or assign roles automatically. An authorized database administrator must provision the user's OIDC issuer and subject in `app_users`, then assign the least-privilege role and company/site scope in `user_role_scopes`. Never grant global scope by default. Review assignments with the organization's security owner before enabling accounts.
+The SQL schema seeds role definitions and permission mappings. The role/access guide is in `docs/ROLE-ACCESS-MATRIX.md`. It does not create users or assign roles automatically. An authorized database administrator must provision the user's OIDC issuer and subject in `app_users`, then assign the least-privilege role and company/site scope in `user_role_scopes`. Never grant global scope by default. Review assignments with the organization's security owner before enabling accounts.
 
 Example provisioning pattern (replace placeholders with verified values; execute only through an approved DBA process):
 ```sql
@@ -50,7 +50,7 @@ ON CONFLICT(identity_provider, subject_id) DO NOTHING;
 - API exposes GET only and contains no PLC/DCS command route.
 - Workforce endpoint returns aggregate data only.
 - All API response metadata remains `simulated` until a reviewed live ingestion pipeline is enabled.
-- Company/site access is checked server-side on every business endpoint.
+- Company-level access is checked server-side on every business endpoint. Site-only assignments are currently denied by the API until all endpoint queries have explicit site-level predicates.
 
 ## Tests and CI
 Run from this directory:
