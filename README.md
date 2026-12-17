@@ -16,6 +16,8 @@
 - مهاجرت افزودن چرخه عمر هشدارها: [database/migrations/003_alert_lifecycle.sql](database/migrations/003_alert_lifecycle.sql)
 - استاندارد کنترل کیفیت داده، قرنطینه رکوردهای نامعتبر و آزمون‌های پذیرش ورود داده: [docs/DATA-QUALITY-CONTROLS.md](docs/DATA-QUALITY-CONTROLS.md)
 - کاتالوگ شاخص‌ها، قرارداد داده و حاکمیت KPI: [docs/KPI-DATA-GOVERNANCE.md](docs/KPI-DATA-GOVERNANCE.md)
+- مدل برنامه‌ریزی نگهداری پیشگیرانه و وضعیت سررسید PM: [docs/MAINTENANCE-PLANNING.md](docs/MAINTENANCE-PLANNING.md)
+- مهاجرت ثبت برنامه‌های PM: [database/migrations/005_maintenance_plans.sql](database/migrations/005_maintenance_plans.sql)
 - مدل قابلیت اطمینان دارایی، تاریخچه خرابی، توقفات و تعاریف MTBF/MTTR: [docs/ASSET-RELIABILITY-MODEL.md](docs/ASSET-RELIABILITY-MODEL.md)
 - مهاجرت تاریخچه خرابی دارایی‌ها: [database/migrations/004_asset_reliability.sql](database/migrations/004_asset_reliability.sql)
 - مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
