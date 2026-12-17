@@ -54,10 +54,10 @@ def test_production_query_returns_only_the_authorized_site(monkeypatch):
             "company_ids": [company_id], "site_ids": [site_a], "company_wide_ids": [],
         })
         result = main.production_records(company_id=company_id, principal={"iss": "test", "sub": "site-a"}, limit=100)
-        returned_ids = {row["id"] for row in result["data"]}
+        returned_ids = {str(row["id"]) for row in result["data"]}
         assert record_a in returned_ids
         assert record_b not in returned_ids
-        assert {row["site_id"] for row in result["data"]} == {site_a}
+        assert {str(row["site_id"]) for row in result["data"]} == {site_a}
     finally:
         with engine.begin() as conn:
             conn.execute(text("DELETE FROM production_records WHERE id IN (:a,:b)"),
