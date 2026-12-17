@@ -14,6 +14,8 @@
 - سند تفصیلی معماری پیشنهادی: [docs/DATA-ARCHITECTURE.md](docs/DATA-ARCHITECTURE.md)
 - مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
 - قرارداد API فقط‌خواندنی: [docs/API-CONTRACT.md](docs/API-CONTRACT.md)
+- ماتریس نقش‌ها و روش تخصیص دسترسی: [docs/ROLE-ACCESS-MATRIX.md](docs/ROLE-ACCESS-MATRIX.md)
+- مهاجرت افزودن RBAC به پایگاه‌های موجود: [database/migrations/002_rbac.sql](database/migrations/002_rbac.sql)
 - مشخصات استاندارد OpenAPI 3.1: [api/openapi.yaml](api/openapi.yaml)
 - اسکلت اولیه Backend مبتنی بر FastAPI، احراز هویت OIDC/JWT و Docker Compose: [backend/README.md](backend/README.md)
 - تمام ارقام، نمودارها و هشدارهای فعلی **شبیه‌سازی‌شده** هستند و داده واقعی هیچ شرکت یا کارخانه‌ای را نمایش نمی‌دهند.
