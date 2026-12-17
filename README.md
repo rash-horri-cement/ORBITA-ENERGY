@@ -17,6 +17,9 @@
 - ماتریس نقش‌ها و روش تخصیص دسترسی: [docs/ROLE-ACCESS-MATRIX.md](docs/ROLE-ACCESS-MATRIX.md)
 - مهاجرت افزودن RBAC به پایگاه‌های موجود: [database/migrations/002_rbac.sql](database/migrations/002_rbac.sql)
 - مشخصات استاندارد OpenAPI 3.1: [api/openapi.yaml](api/openapi.yaml)
+- طراحی ثبت رویدادهای امنیتی و ممیزی: [docs/AUDIT-LOG-DESIGN.md](docs/AUDIT-LOG-DESIGN.md)
+- راهنمای کنترل‌شده آماده‌سازی استقرار: [docs/PRODUCTION-RUNBOOK.md](docs/PRODUCTION-RUNBOOK.md)
+- چک‌لیست آمادگی استقرار و موانع بهره‌برداری: [docs/DEPLOYMENT-READINESS.md](docs/DEPLOYMENT-READINESS.md)
 - اسکلت اولیه Backend مبتنی بر FastAPI، احراز هویت OIDC/JWT و Docker Compose: [backend/README.md](backend/README.md)
 - تمام ارقام، نمودارها و هشدارهای فعلی **شبیه‌سازی‌شده** هستند و داده واقعی هیچ شرکت یا کارخانه‌ای را نمایش نمی‌دهند.
 - این نسخه به هیچ PLC، DCS، SCADA، ERP یا سامانه عملیاتی متصل نیست.
