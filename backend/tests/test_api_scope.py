@@ -123,6 +123,7 @@ def test_site_user_cannot_read_company_level_shipments(monkeypatch):
     (main.assets, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.asset_failures, "assets:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.energy_readings, "energy:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
+    (main.maintenance_plans, "maintenance:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.work_orders, "maintenance:read", "s.id=ANY(CAST(:site_ids AS uuid[]))"),
     (main.workforce_summary, "people:read", "site_id=ANY(CAST(:site_ids AS uuid[]))"),
 ])
