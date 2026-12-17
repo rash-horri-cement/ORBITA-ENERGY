@@ -12,6 +12,8 @@
 - مرکز هشدارهای قابل جست‌وجو و فیلتر، چاپ گزارش و خروجی CSV
 - صفحه معماری داده و بانک اطلاعاتی مرکزی شامل لایه‌های یکپارچه‌سازی، کاتالوگ KPI، کنترل کیفیت داده و اصول امنیت OT/IT
 - سند تفصیلی معماری پیشنهادی: [docs/DATA-ARCHITECTURE.md](docs/DATA-ARCHITECTURE.md)
+- مدل گردش‌کار هشدارها، مسئولیت اقدام و تشدید پیگیری: [docs/ALERT-RESPONSE-MODEL.md](docs/ALERT-RESPONSE-MODEL.md)
+- مهاجرت افزودن چرخه عمر هشدارها: [database/migrations/003_alert_lifecycle.sql](database/migrations/003_alert_lifecycle.sql)
 - استاندارد کنترل کیفیت داده، قرنطینه رکوردهای نامعتبر و آزمون‌های پذیرش ورود داده: [docs/DATA-QUALITY-CONTROLS.md](docs/DATA-QUALITY-CONTROLS.md)
 - کاتالوگ شاخص‌ها، قرارداد داده و حاکمیت KPI: [docs/KPI-DATA-GOVERNANCE.md](docs/KPI-DATA-GOVERNANCE.md)
 - مدل اولیه پایگاه داده PostgreSQL: [database/schema.sql](database/schema.sql)
