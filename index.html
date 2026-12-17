@@ -3870,8 +3870,8 @@ async function exportSectionPDF(sectionId){
  if(!section){alert('محتوای گزارش پیدا نشد.');return;}
  const button=document.getElementById(sectionId==='security'?'securityPdfButton':'capPdfButton');
  const oldLabel=button?button.textContent:'';
- if(button){button.disabled=true;button.textContent='در حال آماده‌سازی PDF…';}
- let clone=null;
+ if(button){button.disabled=true;button.textContent='در حال صفحه‌بندی و ساخت PDF…';}
+ let host=null;
  try{
   if(!window.html2pdf){
    const loadScript=url=>new Promise((resolve,reject)=>{
@@ -3886,64 +3886,150 @@ async function exportSectionPDF(sectionId){
   }
   if(!window.html2pdf)throw new Error('PDF engine unavailable');
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  clone=section.cloneNode(true);
-  clone.classList.remove('section','active');
-  clone.removeAttribute('hidden');
-  /* A4 portrait content width: keep the full report inside printable page bounds. */
-  clone.style.cssText='display:block!important;visibility:visible!important;position:relative!important;left:auto!important;top:auto!important;width:760px!important;max-width:760px!important;min-width:0!important;height:auto!important;min-height:100px!important;max-height:none!important;overflow:visible!important;opacity:1!important;transform:none!important;contain:none!important;padding:24px!important;margin:0 auto!important;background:#fff!important;color:#17212b!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;box-sizing:border-box!important;';
-  clone.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready,button').forEach(el=>el.remove());
-  clone.querySelectorAll('*').forEach(el=>{
-   el.style.animation='none';
-   el.style.transition='none';
-   el.style.maxWidth='100%';
-   el.style.minWidth='0';
-   el.style.boxSizing='border-box';
-   el.style.overflowWrap='anywhere';
-   el.style.wordBreak='normal';
+
+  const source=section.cloneNode(true);
+  source.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready,button').forEach(el=>el.remove());
+  source.querySelectorAll('*').forEach(el=>{
+   el.style.animation='none';el.style.transition='none';
+   el.style.boxSizing='border-box';el.style.maxWidth='100%';
+   el.style.minWidth='0';el.style.overflowWrap='anywhere';
   });
-  clone.querySelectorAll('table').forEach(el=>{el.style.width='100%';el.style.maxWidth='100%';el.style.tableLayout='fixed';});
-  clone.querySelectorAll('img,svg,canvas').forEach(el=>{el.style.maxWidth='100%';el.style.height='auto';});
-  clone.querySelectorAll('[style*="min-width"],[style*="width:"]').forEach(el=>{el.style.minWidth='0';el.style.maxWidth='100%';});
-  /* Real document pagination: start major chapters on fresh A4 pages and keep
-     headings/cards/list rows together instead of rasterizing one long sheet. */
-  const pageStyle=document.createElement('style');
-  pageStyle.textContent=`
-   *{box-sizing:border-box!important}
-   html,body{width:100%!important;margin:0!important;padding:0!important}
-   .sec-hero,.cap-head,.cap-notice{break-inside:avoid!important;page-break-inside:avoid!important}
-   .sec-section-title{break-before:page!important;page-break-before:always!important;break-after:avoid!important;page-break-after:avoid!important;margin-top:0!important;padding-top:5mm!important}
-   .sec-card,.sec-step,.cap-item,.sec-diagram,.sec-callout{break-inside:avoid!important;page-break-inside:avoid!important}
-   .cap-group{break-inside:auto!important;page-break-inside:auto!important}
-   .cap-group+.cap-group{break-before:page!important;page-break-before:always!important}
-   .cap-group h2,.sec-grid h3{break-after:avoid!important;page-break-after:avoid!important}
-   .sec-grid,.cap-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-   .sec-diagram svg{display:block!important;width:100%!important;height:auto!important;max-height:180mm!important}
-   p,li{orphans:3;widows:3}
-   table{break-inside:auto!important;page-break-inside:auto!important}
-   tr{break-inside:avoid!important;page-break-inside:avoid!important}
-  `;
-  clone.prepend(pageStyle);
-  if(clone.innerText.trim().length<500)throw new Error('Report content missing');
-  const host=document.createElement('div');
-  host.style.cssText='position:fixed;left:0;top:0;width:780px;height:auto;min-height:100px;overflow:visible;z-index:-1;opacity:1;visibility:visible;pointer-events:none;background:#fff;';
-  host.appendChild(clone);document.body.appendChild(host);
+  source.querySelectorAll('table').forEach(t=>{t.style.width='100%';t.style.tableLayout='fixed';t.style.borderCollapse='collapse';});
+  source.querySelectorAll('img,svg,canvas').forEach(el=>{el.style.maxWidth='100%';el.style.height='auto';});
+
+  /* Build actual A4-sized page elements. Content is measured and packed page
+     by page; tables repeat their header and never split an individual row. */
+  const root=document.createElement('div');
+  root.id='orbita-pdf-paginated-root';
+  root.style.cssText='width:760px;margin:0;padding:0;background:#fff;direction:rtl;font-family:Tahoma,Arial,sans-serif;color:#172b24;';
+  const pageHeight=1075, pageWidth=760, contentLimit=930;
+  let pages=[], page=null, content=null, pageNo=0;
+  const reportTitle=sectionId==='security'?'مرکز امنیت و حفاظت اطلاعات':'قابلیت‌ها و امکانات سامانه';
+  function newPage(){
+   pageNo++;
+   page=document.createElement('div');page.className='orbita-pdf-page';
+   page.style.cssText='width:'+pageWidth+'px;height:'+pageHeight+'px;position:relative;overflow:hidden;background:#fff;padding:27px 32px 48px;box-sizing:border-box;page-break-after:always;break-after:page;direction:rtl;';
+   const head=document.createElement('div');
+   head.style.cssText='height:42px;border-bottom:2px solid #47785b;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:8px;color:#173d32;font-size:12px;font-weight:700;';
+   const brand=document.createElement('span');brand.textContent='ORBITA ENERGY';
+   brand.style.cssText='direction:ltr;letter-spacing:1px;color:#47785b;';
+   const title=document.createElement('span');title.textContent=reportTitle;
+   head.append(brand,title);
+   content=document.createElement('div');content.className='orbita-pdf-page-content';
+   content.style.cssText='height:'+contentLimit+'px;max-height:'+contentLimit+'px;overflow:hidden;width:100%;';
+   const foot=document.createElement('div');
+   foot.className='orbita-pdf-page-footer';
+   foot.style.cssText='position:absolute;bottom:18px;left:32px;right:32px;border-top:1px solid #dce8df;padding-top:8px;display:flex;justify-content:space-between;color:#718178;font-size:9px;';
+   const footLabel=document.createElement('span');footLabel.textContent='گزارش مدیریتی · نسخه نمایشی';
+   const footNum=document.createElement('span');footNum.textContent='صفحه '+pageNo;
+   foot.append(footLabel,footNum);
+   page.append(head,content,foot);root.append(page);pages.push(page);
+  }
+  function fits(unit){
+   content.append(unit);
+   const ok=content.scrollHeight<=contentLimit;
+   if(!ok)content.removeChild(unit);
+   return ok;
+  }
+  function addUnit(unit){
+   if(!page)newPage();
+   if(fits(unit))return;
+   if(content.children.length)newPage();
+   if(!fits(unit)){
+    unit.style.transformOrigin='top right';
+    unit.style.transform='scale(.88)';
+    unit.style.width='113.64%';
+    if(!fits(unit))throw new Error('A single report block exceeds printable A4 page height');
+   }
+  }
+  function makeRow(items,cols){
+   const row=document.createElement('div');
+   row.style.cssText='display:grid;grid-template-columns:repeat('+cols+',minmax(0,1fr));gap:10px;width:100%;margin:0 0 10px;align-items:stretch;';
+   items.forEach(item=>{item.style.minWidth='0';item.style.breakInside='avoid';item.style.pageBreakInside='avoid';row.append(item);});
+   return row;
+  }
+  function splitCards(container,selector,cols,heading){
+   const items=[...container.querySelectorAll(':scope > '+selector)];
+   for(let i=0;i<items.length;i+=cols){
+    const row=makeRow(items.slice(i,i+cols),cols);
+    if(i===0&&heading)row.prepend(heading);
+    addUnit(row);
+   }
+   if(!items.length&&heading)addUnit(heading);
+  }
+  function splitTable(table,heading){
+   const thead=table.querySelector('thead');
+   const rows=[...table.querySelectorAll('tbody tr')];
+   if(!rows.length){const wrap=document.createElement('div');if(heading)wrap.append(heading);wrap.append(table);addUnit(wrap);return;}
+   rows.forEach((tr,i)=>{
+    const t=document.createElement('table');
+    t.className=table.className;
+    t.style.cssText='width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:9px;margin:0 0 8px;';
+    if(thead)t.append(thead.cloneNode(true));
+    const body=document.createElement('tbody');body.append(tr);
+    t.append(body);
+    const wrap=document.createElement('div');wrap.style.cssText='width:100%;margin:0 0 6px;';
+    if(i===0&&heading)wrap.append(heading);
+    wrap.append(t);addUnit(wrap);
+   });
+  }
+  function styledHeading(node){
+   node.style.cssText+=';break-after:avoid!important;page-break-after:avoid!important;margin:12px 0 8px!important;color:#173d32!important;';
+   return node;
+  }
+  if(sectionId==='capabilities'){
+   const head=source.querySelector('.cap-head');if(head)addUnit(head);
+   const notice=source.querySelector('.cap-notice');if(notice)addUnit(notice);
+   source.querySelectorAll('.cap-group').forEach(group=>{
+    const heading=group.querySelector(':scope > h2');
+    const cards=[...group.querySelectorAll(':scope .cap-grid > .cap-item')];
+    for(let i=0;i<cards.length;i+=2){
+     const row=makeRow(cards.slice(i,i+2),2);
+     if(i===0&&heading)row.prepend(styledHeading(heading.cloneNode(true)));
+     addUnit(row);
+    }
+    if(!cards.length&&heading)addUnit(styledHeading(heading.cloneNode(true)));
+   });
+   const footer=source.querySelector('.cap-footer');if(footer)addUnit(footer);
+  }else{
+   const children=[...source.children];
+   let pendingHeading=null;
+   for(const node of children){
+    if(node.classList.contains('sec-actions'))continue;
+    if(node.matches('h2.sec-section-title')){pendingHeading=styledHeading(node);continue;}
+    if(node.classList.contains('sec-grid')){splitCards(node,'.sec-card',2,pendingHeading);pendingHeading=null;continue;}
+    if(node.classList.contains('sec-steps')){splitCards(node,'.sec-step',2,pendingHeading);pendingHeading=null;continue;}
+    if(node.matches('table.sec-table')){splitTable(node,pendingHeading);pendingHeading=null;continue;}
+    if(pendingHeading){
+     const wrap=document.createElement('div');wrap.style.cssText='width:100%;';
+     wrap.append(pendingHeading,node);addUnit(wrap);pendingHeading=null;
+    }else addUnit(node);
+   }
+   if(pendingHeading)addUnit(pendingHeading);
+  }
+  if(!pages.length)throw new Error('No printable report pages created');
+  pages[pages.length-1].style.breakAfter='auto';pages[pages.length-1].style.pageBreakAfter='auto';
+  pages.forEach((p,i)=>{const n=p.querySelector('.orbita-pdf-page-footer span:last-child');if(n)n.textContent='صفحه '+(i+1)+' از '+pages.length;});
+  host=document.createElement('div');
+  host.style.cssText='position:fixed;left:0;top:0;width:760px;height:auto;overflow:visible;z-index:-1;opacity:1;visibility:visible;pointer-events:none;background:#fff;';
+  host.append(root);document.body.append(host);
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const filename=sectionId==='security'?'ORBITA-ENERGY-Security-Framework-1405.pdf':'ORBITA-ENERGY-Capabilities-1405.pdf';
   const blob=await window.html2pdf().set({
-   margin:[8,8,10,8],filename:filename,
-   image:{type:'jpeg',quality:.96},
-   html2canvas:{scale:1.5,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0},
+   margin:0,filename:filename,
+   image:{type:'jpeg',quality:.98},
+   html2canvas:{scale:1.5,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:760,windowHeight:pageHeight,scrollX:0,scrollY:0},
    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-   pagebreak:{mode:['css','legacy'],before:['.sec-section-title','.cap-group+.cap-group'],avoid:['.sec-card','.sec-step','.cap-item','.sec-diagram','.sec-callout','.cap-head','.cap-notice']}
-  }).from(clone).outputPdf('blob');
-  host.remove();clone=null;
+   pagebreak:{mode:['css'],avoid:['.orbita-pdf-page-content','.sec-card','.sec-step','.cap-item','tr']}
+  }).from(root).outputPdf('blob');
+  host.remove();host=null;
   if(!blob||blob.size<10000)throw new Error('Generated PDF is empty');
   const url=URL.createObjectURL(blob);
   let panel=document.getElementById(sectionId+'PdfReady');
   if(!panel){panel=document.createElement('div');panel.id=sectionId+'PdfReady';panel.className='pdf-download-ready';section.insertBefore(panel,section.firstChild);}
   panel.innerHTML='';
   panel.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;margin:12px 0;background:#eaf5ee;border:1px solid #8bb99a;border-radius:10px;color:#183d29;direction:rtl;';
-  const note=document.createElement('strong');note.textContent='فایل PDF آماده است ('+Math.round(blob.size/1024)+' KB).';
+  const note=document.createElement('strong');note.textContent='فایل PDF صفحه‌بندی‌شده آماده است · '+pages.length+' صفحه · '+Math.round(blob.size/1024)+' KB';
   const link=document.createElement('a');link.href=url;link.download=filename;link.textContent='⬇ دانلود فایل PDF';link.style.cssText='display:inline-block;padding:10px 16px;background:#245b3c;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;';
   link.addEventListener('click',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true});
   panel.append(note,link);
@@ -3951,9 +4037,9 @@ async function exportSectionPDF(sectionId){
   panel.scrollIntoView({behavior:'smooth',block:'center'});
  }catch(error){
   console.error('ORBITA PDF export error:',error);
-  alert('ساخت PDF انجام نشد. اتصال اینترنت را بررسی کن و صفحه را در Chrome باز کن. اگر دانلود خودکار اجرا نشد، پس از ساخت گزارش روی لینک دانلودی که نمایش داده می‌شود بزن.');
+  alert('ساخت PDF صفحه‌بندی‌شده انجام نشد. لطفاً اتصال اینترنت و بازکردن صفحه در Chrome را بررسی کن. اگر پیام خطا ادامه داشت، از لینک دانلودی که پس از ساخت نمایش داده می‌شود استفاده کن.');
  }finally{
-  if(clone&&clone.parentElement)clone.parentElement.remove();
+  if(host&&host.parentElement)host.remove();
   if(button){button.disabled=false;button.textContent=oldLabel;}
  }
 }
