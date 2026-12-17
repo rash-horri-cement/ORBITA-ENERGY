@@ -2605,69 +2605,31 @@ body{background:radial-gradient(ellipse at 78% -15%,#102E48 0%,#091F35 43%,#0617
 <script>
 const labels={monitor:'مانیتورینگ کامل',overview:'نمای کلان هلدینگ',companies:'شرکت‌های گروه',production:'عملیات و تولید',sablan:'پایش پتروشیمی سبلان',projects:'پروژه‌ها و توسعه',commerce:'بازرگانی و صادرات',people:'سرمایه انسانی',maintenance:'دارایی و تعمیرات',energy:'انرژی و بهره‌وری',reports:'گزارش‌ها و هشدارها',datahub:'معماری و بانک داده',capabilities:'قابلیت‌ها و امکانات سامانه',security:'امنیت و معماری حفاظت اطلاعات',procurement:'مدیریت خرید و قراردادها',finance:'مدیریت مالی و بودجه',hse:'مدیریت ریسک و HSE هلدینگ',strategy:'استراتژی و عملکرد هلدینگ',strategicrisk:'ریسک راهبردی و سناریوها',marketintel:'هوشمندی بازار و صادرات',logisticscenter:'لجستیک، حمل و تحویل',valuechaincenter:'مدیریت زنجیره ارزش',operationalintelligence:'هوشمندی عملیاتی و پیش‌نگر','bi-center':'هوش تجاری و تحلیل مدیرعامل',governance:'اسناد و مصوبات هیئت‌مدیره',crm:'مدیریت مشتریان و فرصت‌های تجاری',watercenter:'آب و محیط‌زیست',wastecenter:'مدیریت پسماند و اقتصاد چرخشی',waterstewardship:'راهبری آب و بازچرخانی',ermbcm:'ریسک سازمانی و تداوم کسب‌وکار',crisiscenter:'مدیریت بحران و فرماندهی رخداد',reliabilitycenter:'قابلیت اطمینان و نگهداری تجهیزات',utilitiescenter:'مدیریت انرژی و یوتیلیتی',carboncenter:'انرژی و کربن',qmslims:'کیفیت و آزمایشگاه (QMS/LIMS)',suppliers:'مدیریت تأمین‌کنندگان',legalcontracts:'مدیریت قراردادها و تعهدات حقوقی',engineeringdocs:'اسناد فنی و مهندسی',pmo:'دفتر مدیریت پروژه‌ها (PMO)'};
 function openReportPrint(reportId,title){
- const source=document.getElementById(reportId);
- if(!source){alert('محتوای گزارش پیدا نشد.');return;}
- const popup=window.open('','_blank');
- if(!popup){alert('مرورگر پنجره گزارش را مسدود کرده است. اجازه بازشدن پنجره جدید (Pop-ups) را برای این سایت فعال کن و دوباره بزن.');return;}
- const report=source.cloneNode(true);
- report.classList.remove('section','active');
- report.style.cssText='display:block!important;visibility:visible!important;width:100%;max-width:none;margin:0;padding:18px;background:#fff;color:#17212b;direction:rtl;font-family:Tahoma,Arial,sans-serif;';
+ const source=document.getElementById(reportId);if(!source){alert('محتوای گزارش پیدا نشد.');return;}
+ const old=document.getElementById('orbita-print-report');if(old)old.remove();
+ const report=source.cloneNode(true);report.id='orbita-print-report';report.classList.remove('section','active');
+ report.style.cssText='display:block!important;visibility:visible!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;padding:12mm!important;background:#fff!important;color:#17212b!important;direction:rtl!important;font-family:Tahoma,Arial,sans-serif!important;box-sizing:border-box!important;';
  report.querySelectorAll('.sec-actions,.cap-actions,.cap-print,.pdf-download-ready').forEach(el=>el.remove());
- const styles=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
- popup.document.open();
- popup.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+styles+'\n@page{size:A4;margin:12mm}body{margin:0!important;background:#fff!important;color:#17212b!important;font-family:Tahoma,Arial,sans-serif!important}.section{display:block!important}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec-actions,.cap-actions,.cap-print{display:none!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media print{body{background:#fff!important}}</style></head><body>
-<script id="orbita-final-interactions">
-(function(){
- const pageExists=id=>!!document.getElementById(id);
- function bindNav(){
-  document.addEventListener('click',function(e){
-   const btn=e.target.closest('.nav button[data-page]');
-   if(btn){const id=btn.getAttribute('data-page');if(pageExists(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id);}else{console.warn('Missing ORBITA page:',id);}return;}
-   const card=e.target.closest('#overview [data-orbita-target],#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card');
-   if(!card||e.target.closest('button,a,select,input,textarea,label'))return;
-   let id=card.dataset.orbitaTarget;
-   if(!id){
-    if(card.classList.contains('ov-process-card')||card.classList.contains('ov-trend-card'))id='production';
-    else if(card.classList.contains('ov-energy-card'))id='energy';
-    else if(card.classList.contains('ov-project-card'))id='projects';
-    else if(card.classList.contains('ov-logistics-card'))id='commerce';
-    else if(card.closest('.statusgrid'))id=card.querySelector('.plantname')?.textContent.includes('سبلان')?'sablan':'companies';
-    else if(card.closest('.kpis'))id=['production','production','projects','maintenance'][[...card.parentElement.children].indexOf(card)]||'production';
-   }
-   if(id&&pageExists(id)){e.preventDefault();e.stopImmediatePropagation();showPage(id);}
-  },true);
- }
- function markCards(){
-  document.querySelectorAll('#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card').forEach(el=>{
-   el.style.cursor='pointer';el.setAttribute('role','link');el.setAttribute('tabindex','0');
-  });
-  document.querySelectorAll('#overview [data-orbita-target]').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','link');if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');});
- }
- document.addEventListener('keydown',function(e){
-  if(e.key!=='Enter'&&e.key!==' ')return;
-  const card=e.target.closest('#overview [data-orbita-target],#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card');
-  if(card){e.preventDefault();card.click();}
- });
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{markCards();bindNav();});else{markCards();bindNav();}
-})();
-</script>
-<style id="orbita-final-status-indicators">
-@keyframes orbitaRealBlink{0%,100%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 6px rgba(44,220,112,.95))}50%{opacity:.22;filter:brightness(.8) drop-shadow(0 0 1px rgba(44,220,112,.2))}}
-.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot,.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-indicator:not(.warn):not(.off),.light.green,.signal.green,.plant .trend:not(.down),[class~="green-led"],[data-status="active"],[data-state="active"]{animation:orbitaRealBlink .9s ease-in-out infinite!important}
-.nav button{cursor:pointer!important;touch-action:manipulation!important}
-#overview .ov-process-card,#overview .ov-trend-card,#overview .ov-energy-card,#overview .ov-project-card,#overview .ov-logistics-card,#overview .statusgrid .plant,#overview .kpis>.card{cursor:pointer!important;touch-action:manipulation}
-@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.led.green,.lamp.green,.indicator.green,.state-dot.green{animation:orbitaRealBlink 1.4s ease-in-out infinite!important}}
-</style>
-</body></html>');
- popup.document.body.appendChild(popup.document.importNode(report,true));
- popup.document.close();
- popup.document.title=title;
- popup.onload=()=>setTimeout(()=>{try{popup.focus();popup.print();}catch(e){alert('گزارش باز شد. از منوی چاپ مرورگر گزینه Save as PDF را انتخاب کن.');}},500);
- setTimeout(()=>{try{if(!popup.closed&&popup.document.readyState==='complete'){popup.focus();popup.print();}}catch(e){}},1200);
+ const style=document.createElement('style');style.id='orbita-print-runtime-style';
+ style.textContent='@page{size:A4 portrait;margin:10mm}@media print{html,body{background:#fff!important;margin:0!important;padding:0!important}body.orbita-print-mode .app,body.orbita-print-mode> :not(#orbita-print-report):not(#orbita-print-runtime-style){display:none!important}body.orbita-print-mode #orbita-print-report{display:block!important;visibility:visible!important}#orbita-print-report *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.sec-actions,.cap-actions,.cap-print{display:none!important}.sec-card,.sec-step,.cap-item{break-inside:avoid;page-break-inside:avoid}.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}';
+ document.head.appendChild(style);document.body.appendChild(report);document.body.classList.add('orbita-print-mode');
+ const cleanup=()=>{document.body.classList.remove('orbita-print-mode');report.remove();style.remove();window.removeEventListener('afterprint',cleanup);};
+ window.addEventListener('afterprint',cleanup);
+ setTimeout(()=>{try{window.focus();window.print();}catch(e){cleanup();alert('مرورگر چاپ را پشتیبانی نکرد. داشبورد را در Chrome باز کن و دوباره تلاش کن.');}},250);
+ setTimeout(()=>{if(document.body.classList.contains('orbita-print-mode'))cleanup();},120000);
 }
 function exportSecurityPDF(){openReportPrint('security','ORBITA ENERGY - Security Framework 1405');}
 function exportCapabilitiesPDF(){openReportPrint('capabilities','ORBITA ENERGY - Capabilities 1405');}
 function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||labels.overview;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',function(event){
+ const nav=event.target.closest('.nav button[data-page]');
+ if(nav){const id=nav.dataset.page;if(document.getElementById(id)){event.preventDefault();event.stopImmediatePropagation();showPage(id);}return;}
+ const card=event.target.closest('#overview .card');
+ if(!card||event.target.closest('button,a,select,input,textarea,label'))return;
+ const t=(card.innerText||'').toLowerCase();let id='';
+ if(/سبلان|متانول/.test(t))id='sablan';else if(/تولید|عملیات|فرایند/.test(t))id='production';else if(/پروژه|پیشرفت/.test(t))id='projects';else if(/انرژی|برق|بخار|یوتیلیتی/.test(t))id='energy';else if(/صادرات|حمل|محموله|تجارت/.test(t))id='commerce';else if(/تعمیر|نگهداری|آمادگی تجهیزات/.test(t))id='maintenance';else if(/ریسک/.test(t))id='strategicrisk';else if(/شرکت|هلدینگ/.test(t))id='companies';else if(/فروش|درآمد/.test(t))id='revenuecycle';
+ if(id&&document.getElementById(id)){event.preventDefault();event.stopImmediatePropagation();showPage(id);}
+},true);
 document.addEventListener('click',event=>{
  const button=event.target.closest('.nav button[data-page]');
  if(button){event.preventDefault();const page=button.getAttribute('data-page');if(document.getElementById(page)){showPage(page);}else{console.error('ORBITA missing navigation target:',page);}return;}
@@ -3978,5 +3940,12 @@ window.exportCapabilitiesPDF=function(){exportSectionPDF('capabilities');};
 #overview [data-orbita-target]:hover{transform:translateY(-2px);box-shadow:0 10px 24px #073b6320}
 #overview [data-orbita-target]:focus-visible,.nav button:focus-visible{outline:3px solid #e8b63e!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot,.status-indicator:not(.warn):not(.off),.led.green,.lamp.green,.indicator.green,.state-dot.green{animation:orbitaHeartbeatFinal 2.4s steps(2,end) infinite!important}}
+</style>
+<style id="orbita-final-status-indicators">
+@keyframes orbitaRealBlink{0%,100%{opacity:1;filter:brightness(1.25) drop-shadow(0 0 5px rgba(44,220,112,.85))}50%{opacity:.28;filter:brightness(.85) drop-shadow(0 0 1px rgba(44,220,112,.15))}}
+.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.account-state-dot:not(.warning):not(.critical),.led.green,.lamp.green,.indicator.green,.state-dot.green,.status-indicator:not(.warn):not(.off),.light.green,.signal.green,.plant .trend:not(.down),.pulse-dot:not(.amber):not(.red),[class~="green-led"],[data-status="active"],[data-state="active"]{animation:orbitaRealBlink 1s ease-in-out infinite!important}
+.nav button{cursor:pointer!important;touch-action:manipulation!important}
+#overview .card{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.status:not(.warn):not(.off),.dot:not(.alt),.ov-live i,.ov-ok,.led.green,.lamp.green,.indicator.green,.state-dot.green,.pulse-dot:not(.amber):not(.red){animation:orbitaRealBlink 1s ease-in-out infinite!important}}
 </style>
 </body></html>
